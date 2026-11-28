@@ -100,11 +100,17 @@ for (const url of urls) {
   if (!description || description.length < 80) {
     errors.push(`${route}: missing or short meta description`);
   }
-  if (!html.includes('<meta name="author" content="Foldora AI">') && !html.includes('<meta name="author" content="Foldora AI" />')) {
+  const author = getAttribute(html, /<meta\b[^>]*name=["']author["'][^>]*content=["']([^"']+)["']/i);
+  if (author !== "Foldora AI") {
     errors.push(`${route}: missing author metadata`);
   }
   const ownLanguage = french ? "fr" : "en";
-  if (!new RegExp(`<link rel="alternate" href[Ll]ang="${ownLanguage}" href="${url}"`).test(html)) {
+  const selfAlternate = [...html.matchAll(/<link\b[^>]*>/gi)].some(([tag]) =>
+    getAttribute(tag, /\brel=["']([^"']+)["']/i) === "alternate" &&
+    getAttribute(tag, /\bhreflang=["']([^"']+)["']/i) === ownLanguage &&
+    getAttribute(tag, /\bhref=["']([^"']+)["']/i) === url,
+  );
+  if (!selfAlternate) {
     errors.push(`${route}: missing self-language alternate link`);
   }
   if (route === "/fr/organisateur-fichiers-ia/" && !html.includes('<link rel="alternate" hreflang="en" href="https://foldoraai.com/ai-file-organizer/">')) {

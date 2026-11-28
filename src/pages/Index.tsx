@@ -13,7 +13,7 @@ import ProductNarrativeSection from "@/components/ProductNarrativeSection";
 import AnalyticsSection from "@/components/AnalyticsSection";
 import SeoHead from "@/components/SeoHead";
 import { absoluteUrl, product } from "@/config/product";
-import { homepageSchema } from "@/lib/seo";
+import { homepageSchema, homepageMetadata } from "@/lib/seo";
 import { trackEvent } from "@/lib/analytics";
 import { useEffect } from "react";
 import { homepageFaqs } from "@/content/homepageFaqs";
@@ -30,8 +30,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Foldora AI File Organizer for Windows and macOS | Local & Private"
-        description="Foldora organizes, categorizes, and renames files with local AI. Clean Downloads, Desktop, PDFs, and work folders on Windows and macOS."
+        title={homepageMetadata.title}
+        description={homepageMetadata.description}
         canonical={absoluteUrl()}
         schema={homepageSchema(homepageFaqs)}
       />

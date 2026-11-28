@@ -5,6 +5,12 @@ export interface FaqItem {
   a: string;
 }
 
+export const homepageMetadata = {
+  title: "Foldora AI File Organizer for Windows and macOS | Local & Private",
+  description:
+    "Foldora organizes, categorizes, and renames files with local AI. Clean Downloads, Desktop, PDFs, and work folders on Windows and macOS.",
+};
+
 export function organizationSchema() {
   return {
     "@type": "Organization",
@@ -65,9 +71,8 @@ export function homepagePageSchema() {
     "@type": "WebPage",
     "@id": `${site.url}/#webpage`,
     url: `${site.url}/`,
-    name: "Foldora AI File Organizer for Windows and macOS | Local & Private",
-    description:
-      "Foldora organizes, categorizes, and renames files with local AI. Clean Downloads, Desktop, PDFs, and work folders on Windows and macOS.",
+    name: homepageMetadata.title,
+    description: homepageMetadata.description,
     isPartOf: { "@id": `${site.url}/#website` },
     about: { "@id": `${site.url}/#software` },
     primaryImageOfPage: `${site.url}/foldora-social-preview.png`,
@@ -75,9 +80,10 @@ export function homepagePageSchema() {
   };
 }
 
-export function faqSchema(faqs: FaqItem[]) {
+export function faqSchema(faqs: FaqItem[], id?: string) {
   return {
     "@type": "FAQPage",
+    ...(id ? { "@id": id } : {}),
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.q,
@@ -109,7 +115,7 @@ export function homepageSchema(faqs: FaqItem[]) {
       websiteSchema(),
       homepagePageSchema(),
       softwareApplicationSchema(),
-      faqSchema(faqs),
+      { ...faqSchema(faqs, `${site.url}/#faq`), isPartOf: { "@id": `${site.url}/#webpage` } },
     ],
   };
 }
