@@ -222,7 +222,7 @@ export const seoPages: SeoPage[] = [
   ],
   "evidence": {
     "title": "Observed Windows result and real app preview",
-    "summary": "In a separate isolated Windows test, Foldora's reviewed plan moved and renamed two synthetic TXT files. The existing app recording shows folder choice, the proposed structure, and processing after approval; it stops before the final folder appears.",
+    "summary": "A documented isolated Windows check moved and renamed two synthetic TXT files with matching sizes and SHA-256 hashes. The separate app recording shows the proposed structure and reaches a completion screen; it does not establish output-file integrity or demonstrate restoration.",
     "facts": [
       {
         "label": "Test input",
@@ -246,7 +246,7 @@ export const seoPages: SeoPage[] = [
         "kind": "video",
         "src": "/foldora-demo.mp4",
         "alt": "Recorded Foldora AI desktop file-organization workflow",
-        "caption": "Existing app recording: choose a folder, inspect the proposed structure, then start applying changes. The clip ends during processing; the verified two-file result came from a separate test."
+        "caption": "Recorded app walkthrough: folder selection, the proposed structure, processing and the completion screen. The two-file integrity result came from a separate check; the recording does not demonstrate an undo being performed."
       }
     ],
     "note": "The two-file result does not establish accuracy for other files or formats. The review screenshot and recording are from a different session. See the separate runtime benchmark for classifier and file-discovery measurements; those are not end-to-end AI speed or accuracy results."

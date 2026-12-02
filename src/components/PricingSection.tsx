@@ -10,7 +10,7 @@ import {
 import { trackEvent } from "@/lib/analytics";
 
 const included = [
-  "Foldora desktop app for Windows and macOS",
+  "Foldora desktop app",
   "Local AI organization workflow",
   "Smart renaming suggestions",
   "Preview before applying file moves or filename changes",
@@ -47,28 +47,25 @@ const PricingSection = () => {
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-bold text-foreground md:text-5xl">
-            Simple <span className="text-gradient">pricing</span>
+            Ready to organize a folder <span className="text-gradient">you've been putting off?</span>
           </h2>
           <p className="mt-4 text-muted-foreground md:text-lg">
-            Pay once, use forever. No subscriptions.
+            Start with a focused batch, review Foldora's suggestions and apply the plan when it matches how you want to find your files.
           </p>
         </div>
 
         <div className="mx-auto mt-12 grid max-w-5xl gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="rounded-xl border border-primary/30 bg-card p-8">
             <div className="text-sm font-semibold uppercase tracking-wide text-primary-readable">
-              {product.price.label}
+              One-time purchase
             </div>
             <div className="mt-4 flex items-end gap-2">
               <span className="text-5xl font-extrabold text-foreground">
                 {product.price.display}
               </span>
-              <del className="pb-2 text-2xl font-bold text-muted-foreground">
-                {product.price.referenceDisplay}
-              </del>
             </div>
             <p className="mt-3 text-sm text-muted-foreground">
-              Lifetime access at the early-adopter price. One payment, no subscription.
+              One payment, no subscription. Review the plan before applying changes.
             </p>
 
             <div className="mt-8 flex flex-col gap-3">
@@ -80,7 +77,7 @@ const PricingSection = () => {
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-gradient-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
               >
                 <CreditCard className="h-5 w-5" />
-                Get Foldora — {product.price.display}
+                Buy Foldora — {product.price.display} once
               </a>
 
               <a
@@ -97,15 +94,18 @@ const PricingSection = () => {
             <div className="mt-6 flex items-start gap-2 text-sm text-muted-foreground">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               <p>
-                Checkout happens through the linked payment providers. Foldora does not need your file names or file contents for checkout.
+                Checkout on Gumroad or PayPal. File analysis runs locally; activation and periodic license validation need internet access.
               </p>
             </div>
 
             <p className="mt-4 text-center text-xs text-muted-foreground">
-              After payment, use the download and license instructions supplied by the checkout provider.
+              Questions about your download or activation instructions? Contact team.foldora@outlook.com with your order details privately.
             </p>
             <p className="mt-3 text-center text-xs text-muted-foreground">
               <a href="/docs/install/" className="underline underline-offset-4">Windows and macOS installation guide</a>
+            </p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Using a Mac? <a href={`mailto:${site.supportEmail}?subject=Foldora%20Mac%20compatibility`} className="underline underline-offset-4">Confirm package delivery and license compatibility before paying.</a>
             </p>
           </div>
 
@@ -136,7 +136,7 @@ const PricingSection = () => {
                 <h3 className="text-lg font-semibold text-foreground">After purchase</h3>
                 <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
                   <li>Complete checkout through the selected provider.</li>
-                  <li>Download and install Foldora on a supported Windows or macOS device.</li>
+                  <li>Follow the download and activation instructions for your order. Ask support if either is missing.</li>
                   <li>Start with a small folder, review suggestions, then apply approved changes.</li>
                 </ol>
               </div>
@@ -172,7 +172,7 @@ const PricingSection = () => {
             <div className="rounded-xl border border-border bg-card p-6">
               <h3 className="text-lg font-semibold text-foreground">Support and purchase issues</h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Need installation help or have a checkout issue? Contact Foldora support.
+                Questions about your files or setup? Ask before buying. If Foldora does not work on your system, contact support first. Unresolved system-compatibility issues are covered by Gumroad's posted 14-day refund policy; read the full terms at checkout.
               </p>
               <div className="mt-4 flex flex-col gap-3 sm:flex-row">
                 <a

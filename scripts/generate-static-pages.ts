@@ -798,7 +798,7 @@ ${analyticsHead()}
       <h1>${escapeHtml(page.h1)}</h1>
       <p class="lede">${escapeHtml(page.description)}</p>
 ${page.route === "ai-file-organizer" ? `      <p><a href="/${FRENCH_ROUTE}/" lang="fr" hreflang="fr">Lire cette page en français</a></p>` : ""}
-${page.route === "ai-file-organizer" ? `      <div class="hero-cta"><a class="button" href="${trackedCheckout("seo-page", "ai-file-organizer-hero")}" ${checkoutTrackingAttributes("ai-file-organizer-hero")}>Get Foldora - ${escapeHtml(product.price.display)}</a><p>One-time purchase. Windows 10/11 and macOS on Intel or Apple Silicon.</p><p><a href="/docs/install/">Windows and macOS installation guide</a></p></div>` : ""}
+${page.route === "ai-file-organizer" ? `      <div class="hero-cta"><a class="button" href="${trackedCheckout("seo-page", "ai-file-organizer-hero")}" ${checkoutTrackingAttributes("ai-file-organizer-hero")}>Buy Foldora — ${escapeHtml(product.price.display)} once</a><p>Windows 10/11 on x64 PCs. Local file analysis; activation and periodic license validation need internet.</p><p><a href="/docs/install/">Windows and macOS installation guide</a></p><p>Using a Mac? <a href="mailto:${escapeHtml(site.supportEmail)}?subject=Foldora%20Mac%20compatibility">Confirm package delivery and license compatibility before buying.</a></p></div>` : ""}
     </div>
   </section>
   <main class="container">
@@ -962,10 +962,11 @@ ${page.route === "organize-files-mac" ? `    <section>
       <p>Follow the installation guide for your operating system, or <a href="mailto:${escapeHtml(site.supportEmail)}">ask Foldora support</a> for setup help.</p>
     </section>` : ""}
 ${page.route === "best-file-organizer-windows" ? "" : `    <section class="cta">
-      <h2>Organize a folder with Foldora</h2>
-      <p>${isDownloadsChecklist ? "For a mixed Downloads batch of supported PDFs, documents, spreadsheets, presentations, images, and ZIP files, Foldora can suggest folders and names from local analysis. Review its plan before approving moves or renames. It does not delete files or detect duplicates. The individual license costs $14.99 once; purchase, download, activation, periodic validation, and updates need internet access." : page.route === "organize-files-mac" ? "Use the macOS installation guide, then review proposed folders and filenames before applying changes." : "Run local AI on Windows or macOS, review the proposed structure and filenames, then apply the changes you approve."}</p>
-      <a class="button" href="${trackedCheckout("seo-page", campaign)}" ${checkoutTrackingAttributes(page.route)}>${hideBundle ? `Get Foldora - ${escapeHtml(product.price.display)}` : "Get Foldora"}</a>
+      <h2>${page.route === "ai-file-organizer" ? "Ready to organize a folder you've been putting off?" : "Organize a folder with Foldora"}</h2>
+      <p>${page.route === "ai-file-organizer" ? "Start with a focused batch, review Foldora's suggestions and apply the plan when it matches how you want to find your files. $14.99 USD once, with no subscription." : isDownloadsChecklist ? "For a mixed Downloads batch of supported PDFs, documents, spreadsheets, presentations, images, and ZIP files, Foldora can suggest folders and names from local analysis. Review its plan before approving moves or renames. It does not delete files or detect duplicates. The individual license costs $14.99 once; purchase, download, activation, periodic validation, and updates need internet access." : page.route === "organize-files-mac" ? "Use the macOS installation guide, then review proposed folders and filenames before applying changes." : "Run local AI on Windows or macOS, review the proposed structure and filenames, then apply the changes you approve."}</p>
+      <a class="button" href="${trackedCheckout("seo-page", campaign)}" ${checkoutTrackingAttributes(page.route)}>${page.route === "ai-file-organizer" ? `Buy Foldora — ${escapeHtml(product.price.display)} once` : hideBundle ? `Get Foldora - ${escapeHtml(product.price.display)}` : "Get Foldora"}</a>
 ${hideBundle ? "" : `      <a class="button secondary" href="${BUNDLE_URL}" target="_blank" rel="noopener noreferrer">Get the complete bundle</a>`}
+${page.route === "ai-file-organizer" ? `      <p>Questions about your files or setup? <a href="mailto:${escapeHtml(site.supportEmail)}">Ask before buying.</a> <a href="/docs/supported-file-types/">Check supported formats.</a> Mac buyers should confirm package delivery and license compatibility before paying.</p>` : ""}
     </section>`}
   </main>
   ${renderPageFooter(!singleOffer && !isDownloadsChecklist)}

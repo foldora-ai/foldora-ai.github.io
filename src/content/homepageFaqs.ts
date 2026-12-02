@@ -11,7 +11,7 @@ export const homepageFaqs = [
   },
   {
     q: "Can I undo changes?",
-    a: "Foldora emphasizes preview before applying changes. Keep a current backup before large move or rename operations; the current product page does not advertise a guaranteed one-click undo workflow.",
+    a: "Keep a current backup before bulk moves or renames. If guaranteed recovery is essential to your workflow, confirm the current release's recovery limits with support before purchasing.",
   },
   {
     q: "Does it require a subscription?",
@@ -19,7 +19,7 @@ export const homepageFaqs = [
   },
   {
     q: "Which operating systems are supported?",
-    a: `Foldora supports ${product.platforms.supported.join(", ")}.`,
+    a: `The released Windows 1.0.4 app is for Windows 10/11 on x64 PCs. A separate Mac package is published; contact ${site.supportEmail} before paying to confirm package delivery and license compatibility for your Mac.`,
   },
   {
     q: "Which languages does Foldora currently support?",
@@ -39,6 +39,6 @@ export const homepageFaqs = [
   },
   {
     q: "What happens if it does not work on my device?",
-    a: `Check the installation and troubleshooting pages, then contact ${site.supportEmail} with your operating-system version, downloaded filename, and exact error message. Purchase issues are handled through support and the checkout provider.`,
+    a: `Contact ${site.supportEmail} with your operating-system version, downloaded filename and exact error message. If your download or activation instructions are missing, include order details privately. Gumroad's posted 14-day refund policy covers unresolved system-compatibility issues after contacting support; read its full terms at checkout.`,
   },
 ];

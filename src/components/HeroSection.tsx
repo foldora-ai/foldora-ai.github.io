@@ -36,17 +36,17 @@ const HeroSection = () => {
         >
           <div className="mx-auto inline-flex items-center gap-2 rounded-md border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-sm font-medium text-emerald-200">
             <span className="h-2 w-2 rounded-full bg-emerald-300" />
-            Local AI file organizer for Windows and macOS
+            Local file organization for Windows 10/11
           </div>
 
           <h1 className="mx-auto max-w-4xl text-5xl font-extrabold leading-[1.1] tracking-tight text-foreground md:text-7xl">
-            Clean and organize
+            Organize your file backlog.
             <br />
-            <span className="text-gradient">your messy files automatically</span>
+            <span className="text-gradient">Review the plan first.</span>
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            Foldora AI suggests organized folders and clearer filenames, then lets you review the plan before changing your files.
+            Foldora suggests folders and clearer filenames for supported documents, spreadsheets and images. Review the proposed changes before approving moves or renames.
           </p>
 
           <div className="mt-10 flex flex-col items-center gap-4">
@@ -67,37 +67,31 @@ const HeroSection = () => {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M2 3l9-1v10H2V3zm11-1l9-1v11h-9V2zM2 13h9v10l-9-1V13zm11 0h9v11l-9-1V13z" />
                 </svg>
-                Get Foldora for Windows
+                Buy Foldora — {product.price.display} once
               </a>
 
               <a
-                href={checkout}
-                target="_blank"
-                rel="noopener noreferrer"
-                {...checkoutTrackingAttributes("gumroad", "hero-macos", "macos")}
-                onClick={() => {
-                  trackEvent("platform_download_cta_clicked", {
-                    platform: "macos",
-                    location: "hero",
-                  });
-                }}
+                href="#demo"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-gradient-to-r from-[#111] to-[#222] px-8 py-4 text-lg font-semibold text-white transition-all hover:border-white/20 hover:bg-[#1a1a1a]"
               >
-                <span aria-hidden="true">🍎</span>
-                Get Foldora for macOS
+                Watch the app walkthrough
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
 
             <div className="mt-4 text-sm text-white/70">
-              Windows 10/11 | macOS Intel and Apple Silicon
+              Windows 10/11 on x64 PCs · One-time purchase · No subscription
             </div>
 
             <div className="mt-3 text-sm text-white/60">
-              Secure checkout - PayPal accepted - One-time purchase
+              Checkout on Gumroad. Internet is needed for activation and periodic license validation.
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            {product.price.display} one-time purchase. Windows 10/11 and macOS Intel or Apple Silicon.
+            Using a Mac?{' '}
+            <a href="mailto:team.foldora@outlook.com?subject=Foldora%20Mac%20compatibility" className="underline underline-offset-4">
+              Confirm package delivery and license compatibility before buying.
+            </a>
           </p>
           <p className="mt-3 text-sm text-muted-foreground">
             <a href="/ai-file-organizer/" className="underline underline-offset-4 transition-colors hover:text-foreground">
@@ -125,7 +119,7 @@ const HeroSection = () => {
         </motion.div>
 
         <motion.div
-          id="demo"
+          id="illustrative-demo"
           initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25 }}

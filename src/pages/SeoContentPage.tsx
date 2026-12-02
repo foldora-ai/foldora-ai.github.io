@@ -125,13 +125,16 @@ const SeoContentPage = () => {
                   {...checkoutTrackingAttributes("gumroad", "ai-file-organizer-hero")}
                   className="content-primary-button"
                 >
-                  Get Foldora - {product.price.display}
+                  Buy Foldora — {product.price.display} once
                 </a>
                 <p className="text-sm text-muted-foreground">
-                  One-time purchase. Windows 10/11 and macOS on Intel or Apple Silicon.
+                  Windows 10/11 on x64 PCs. Local file analysis; activation and periodic license validation need internet.
                 </p>
                 <p className="text-sm text-muted-foreground">
                   <a className="text-primary underline underline-offset-4" href="/docs/install/">Windows and macOS installation guide</a>
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Using a Mac? <a className="text-primary underline underline-offset-4" href={`mailto:${site.supportEmail}?subject=Foldora%20Mac%20compatibility`}>Confirm package delivery and license compatibility before buying.</a>
                 </p>
               </div>
             )}
@@ -339,9 +342,11 @@ const SeoContentPage = () => {
           )}
 
           {page.route !== "best-file-organizer-windows" && <section className="content-callout text-center">
-            <h2 className="content-section-title">Organize a folder with Foldora</h2>
+            <h2 className="content-section-title">{page.route === "ai-file-organizer" ? "Ready to organize a folder you've been putting off?" : "Organize a folder with Foldora"}</h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-              {page.route === "organize-files-mac"
+              {page.route === "ai-file-organizer"
+                ? "Start with a focused batch, review Foldora's suggestions and apply the plan when it matches how you want to find your files. $14.99 USD once, with no subscription."
+                : page.route === "organize-files-mac"
                 ? "Use the macOS installation guide, then review proposed folders and filenames before applying changes."
                 : "Run local AI on Windows or macOS, review proposed folders and filenames, then apply the changes you approve."}
             </p>
@@ -353,7 +358,9 @@ const SeoContentPage = () => {
                 {...checkoutTrackingAttributes("gumroad", page.route)}
                 className="content-primary-button"
               >
-                {hideBundle
+                {page.route === "ai-file-organizer"
+                  ? `Buy Foldora — ${product.price.display} once`
+                  : hideBundle
                   ? `Get Foldora - ${product.price.display}`
                   : "Get Foldora"}
               </a>
@@ -368,6 +375,13 @@ const SeoContentPage = () => {
                 </a>
               )}
             </div>
+            {page.route === "ai-file-organizer" && (
+              <p className="mx-auto mt-4 max-w-2xl text-sm text-muted-foreground">
+                Questions about your files or setup? <a href={`mailto:${site.supportEmail}`} className="underline underline-offset-4">Ask before buying.</a>{' '}
+                <a href="/docs/supported-file-types/" className="underline underline-offset-4">Check supported formats.</a>{' '}
+                Mac buyers should confirm package delivery and license compatibility before paying.
+              </p>
+            )}
           </section>}
         </div>
       </main>

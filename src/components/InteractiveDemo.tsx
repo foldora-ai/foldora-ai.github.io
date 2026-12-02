@@ -96,6 +96,9 @@ const InteractiveDemo = () => {
 
   return (
     <div className="mx-auto max-w-4xl">
+      <p className="mb-3 text-center text-sm text-muted-foreground">
+        Illustrative workflow. Fixed example files; not a live scan.
+      </p>
       <button
         onClick={handleOrganize}
         disabled={animating}

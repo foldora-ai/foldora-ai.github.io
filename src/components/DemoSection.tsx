@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import demoVideo from "../assets/foldora-demo.mp4";
 import demoImg from "../assets/foldora-demo.png";
-import { checkoutTrackingAttributes, checkoutUrl } from "@/config/product";
+import { checkoutTrackingAttributes, checkoutUrl, product } from "@/config/product";
 
 const DemoSection = () => {
   const [videoFailed, setVideoFailed] = useState(false);
@@ -14,11 +14,11 @@ const DemoSection = () => {
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-bold leading-tight text-foreground md:text-5xl">
-            Watch Foldora Organize Messy Files in Seconds
+            See the preview and completion screens.
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
-            See how Foldora transforms cluttered folders into an organized structure using local AI. Preview every change before applying it.
+            This recorded walkthrough shows Foldora's proposed folder structure and the app reporting completion. See whether this approach fits your files.
           </p>
         </div>
 
@@ -65,7 +65,7 @@ const DemoSection = () => {
           id="foldora-demo-description"
           className="mx-auto mt-3 max-w-2xl text-center text-sm leading-6 text-muted-foreground"
         >
-          Select a folder, let Foldora prepare an organization plan, then review the proposed folders and filenames before applying anything.
+          Existing app recording. It does not establish file-content integrity or demonstrate an undo being performed. Processing time depends on your files and system.
         </p>
 
         <div className="mt-6 flex justify-center">
@@ -76,7 +76,7 @@ const DemoSection = () => {
             {...checkoutTrackingAttributes("gumroad", "demo-section")}
             className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto"
           >
-            Get Foldora
+            Buy Foldora — {product.price.display} once
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>

@@ -24,10 +24,10 @@ export default function RoiCalculator() {
           className="mx-auto max-w-3xl text-center"
         >
           <h2 className="text-3xl font-bold md:text-5xl">
-            See how much time <span className="text-gradient">Foldora saves you</span>
+            Estimate the cost of <span className="text-gradient">manual file sorting</span>
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Estimate the value of time you spend manually organizing and renaming files.
+            Calculate the value of the time you enter for manually organizing and renaming files. This is an illustration, not measured Foldora savings.
           </p>
         </motion.div>
 
@@ -89,31 +89,27 @@ export default function RoiCalculator() {
             viewport={{ once: true }}
             className="rounded-2xl border border-border bg-card p-8"
           >
-            <h3 className="mb-6 text-xl font-semibold">Your Potential Savings</h3>
+            <h3 className="mb-6 text-xl font-semibold">Your manual sorting estimate</h3>
 
             <div className="space-y-6">
               <div>
-                <p className="text-sm text-muted-foreground">Time saved annually</p>
+                <p className="text-sm text-muted-foreground">Annual manual sorting time</p>
                 <p className="text-3xl font-bold text-primary">{timeSaved} hours</p>
               </div>
 
               <div>
-                <p className="text-sm text-muted-foreground">Value of your time saved</p>
+                <p className="text-sm text-muted-foreground">Value of that manual time</p>
                 <p className="text-3xl font-bold text-primary">${moneySaved.toLocaleString()}</p>
               </div>
 
               <div>
-                <p className="text-sm text-muted-foreground">Estimated ROI of Foldora</p>
+                <p className="text-sm text-muted-foreground">Illustrative ROI if all this time were saved</p>
                 <p className="text-3xl font-bold text-green-500">{Math.round(roi).toLocaleString()}%</p>
               </div>
             </div>
 
             <p className="mt-4 text-sm text-muted-foreground">
-              Based on a one-time purchase of {product.price.display}. This is an estimate from your inputs, not a benchmark or guarantee.
-            </p>
-
-            <p className="mt-3 text-base font-semibold text-foreground">
-              At these inputs, Foldora pays for itself in less than 1 hour.
+              Based on a one-time purchase of {product.price.display} and the assumption that all entered sorting time is saved. Actual Foldora savings have not been measured; this is not a benchmark or guarantee.
             </p>
           </motion.div>
         </div>
