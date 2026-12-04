@@ -27,7 +27,15 @@ export const homepageFaqs = [
   },
   {
     q: "What kinds of files can it organize?",
-    a: "Foldora is positioned for messy folders containing PDFs, documents, spreadsheets, presentations, screenshots, images, archives, installers, invoices, work files, and research files.",
+    a: `Common supported formats include ${Object.values(product.supportedFileTypes).flat().join(", ")}. Foldora uses filenames and available supported content to suggest folders and clearer names. ZIP archives are not unpacked and read like documents; review uncertain suggestions before applying changes.`,
+  },
+  {
+    q: "Does Foldora read every page of a PDF?",
+    a: "No. PDF content analysis samples up to the first three pages and may attempt local OCR on the first page when text is sparse. Files over 8 MiB skip content analysis. Later-page details and image-only scans can therefore need manual review.",
+  },
+  {
+    q: "Does Foldora continuously watch Downloads or remove duplicates?",
+    a: "No. Foldora works on a folder you select, with up to 1,000 eligible files per run and a preview before changes. It is intended for reviewed batches, not continuous folder watching or duplicate removal.",
   },
   {
     q: "Does it work without internet?",
@@ -41,4 +49,10 @@ export const homepageFaqs = [
     q: "What happens if it does not work on my device?",
     a: `Contact ${site.supportEmail} with your operating-system version, downloaded filename and exact error message. If your download or activation instructions are missing, include order details privately. Gumroad's posted 14-day refund policy covers unresolved system-compatibility issues after contacting support; read its full terms at checkout.`,
   },
+];
+
+export const homepageHelpLinks = [
+  { href: "/docs/supported-file-types/", label: "Supported formats and analysis limits" },
+  { href: "/docs/how-it-works/", label: "Review workflow" },
+  { href: "/docs/privacy/", label: "Local processing and licensing" },
 ];

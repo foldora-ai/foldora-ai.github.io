@@ -62,7 +62,7 @@ export function softwareApplicationSchema() {
       url: product.checkout.cardUrl,
       availability: "https://schema.org/InStock",
     },
-    publisher: { "@id": `${site.url}/#organization` },
+    publisher: { "@id": "https://computoraai.com/#organization" },
   };
 }
 

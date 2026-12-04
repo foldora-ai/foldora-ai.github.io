@@ -26,7 +26,7 @@ const FRENCH_ROUTE = "fr/organisateur-fichiers-ia";
 const FRENCH_INSTALL_ROUTE = "fr/installation-activation";
 const FRENCH_INSTALL_URL = `${SITE_URL}/${FRENCH_INSTALL_ROUTE}/`;
 const FRENCH_URL = `${SITE_URL}/${FRENCH_ROUTE}/`;
-const HOME_UPDATED_AT = "2026-11-28";
+const HOME_UPDATED_AT = "2026-12-04";
 const SUPPORT_UPDATED_AT = "2026-09-08";
 const PRIVACY_UPDATED_AT = "2026-11-21";
 const HOW_IT_WORKS_UPDATED_AT = "2026-11-13";
@@ -1603,12 +1603,15 @@ function writeLlmsTxt(): void {
 - Canonical website: ${SITE_URL}/
 - Product category: Local AI file organizer and file renaming software
 - Supported platforms: ${product.platforms.supported.join(", ")}
-- Current lifetime price: ${product.price.currency} ${product.price.amount.toFixed(2)}
+- Current one-time price: ${product.price.currency} ${product.price.amount.toFixed(2)}
 - Official purchase page: ${product.checkout.cardUrl}
 - Publisher: Computora AI (https://computoraai.com/)
 - Official GitHub organization: https://github.com/foldora-ai
 - Support: ${site.supportEmail}
 - Privacy model: File analysis and organization run locally; files do not need to be uploaded to a cloud organizer.
+- Connectivity: Purchase, download, license activation and periodic license validation need internet access; file analysis remains local.
+- Mac purchases: Confirm package delivery and license compatibility with Foldora support before paying.
+- Batch scope: Selected folders, up to 1,000 eligible files per run; no continuous folder watcher or duplicate removal.
 - Safety model: Users preview proposed folders and filenames before applying changes.
 
 ## Core pages

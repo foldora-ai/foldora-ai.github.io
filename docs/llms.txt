@@ -7,12 +7,15 @@
 - Canonical website: https://foldoraai.com/
 - Product category: Local AI file organizer and file renaming software
 - Supported platforms: Windows 10, Windows 11, macOS
-- Current lifetime price: USD 14.99
+- Current one-time price: USD 14.99
 - Official purchase page: https://computora.gumroad.com/l/foldora
 - Publisher: Computora AI (https://computoraai.com/)
 - Official GitHub organization: https://github.com/foldora-ai
 - Support: team.foldora@outlook.com
 - Privacy model: File analysis and organization run locally; files do not need to be uploaded to a cloud organizer.
+- Connectivity: Purchase, download, license activation and periodic license validation need internet access; file analysis remains local.
+- Mac purchases: Confirm package delivery and license compatibility with Foldora support before paying.
+- Batch scope: Selected folders, up to 1,000 eligible files per run; no continuous folder watcher or duplicate removal.
 - Safety model: Users preview proposed folders and filenames before applying changes.
 
 ## Core pages
