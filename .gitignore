@@ -30,3 +30,35 @@ src.zip
 
 # Isolated local SEO verification builds
 /.seo-check-*/
+
+# Local security audit 2026-12-01: private state and internal artifacts
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+/DEPLOYMENT-*.json
+/SEO-LIVE-*.json
+/SEO-POSTDEPLOY-*.json
+/SEO-GEO-*.md
+/.chrome-*/
+/.worktrees/
+/marketing/
+/ANALYTICS.md
+/SEO_AUDIT.md
+/PERFORMANCE-*.md
+/ACQUISITION_OPPORTUNITIES.md
+/GEO_REFERRAL_ANALYSIS.md
+/INSTALLER_TRUST_AUDIT.md
+/DISTRIBUTION_SUBMISSION_READY.md
+/docs/gumroad-discover-activation.md
+/HANDOFF.md
+/code.zip
+
+# Internal editorial, analytics and QA notes are not public site assets.
+/docs/analytics-events.md
+/docs/distribution-tracker.md
+/docs/manual-qa-checklist.md
+/docs/seo-content-map.md
+/docs/alternativeto-review-*.md
+/docs/product-hunt-listing-update.md
