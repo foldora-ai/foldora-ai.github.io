@@ -62,3 +62,14 @@ src.zip
 /docs/seo-content-map.md
 /docs/alternativeto-review-*.md
 /docs/product-hunt-listing-update.md
+
+# Keep internal notes out of static publication roots.
+/public/marketing/
+/public/operations/
+/public/private/
+/public/internal/
+/docs/marketing/
+/docs/operations/
+/docs/private/
+/docs/internal/
+/docs/website-growth-audit.md
