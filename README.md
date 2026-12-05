@@ -1,145 +1,53 @@
-# Foldora - AI File Organizer for Windows & macOS
+# Foldora AI — Local AI File Organizer for Windows and macOS
 
-![Foldora demo](https://github.com/foldora-ai/foldora-ai.github.io/blob/main/src/assets/foldora-demo.gif)
+**By [Computora AI](https://computoraai.com/).** Foldora AI helps organize mixed files and rename unclear filenames in selected folders. It uses supported filenames and file content locally to propose folders and clearer names, with a preview before you apply changes.
 
-Foldora is an AI-powered file organizer that automatically cleans messy folders such as Downloads, Desktop, and Documents.
+[Official website](https://foldoraai.com/) · [Buy Foldora AI](https://computora.gumroad.com/l/foldora) · [Installation guide](https://foldoraai.com/docs/install/)
 
-Instead of manually sorting files, Foldora analyzes filenames and file content locally and organizes everything into structured folders automatically.
+![Foldora AI showing current and proposed file organization](https://foldoraai.com/evidence/foldora-demo.png)
 
-Foldora helps users organize downloads folders, rename messy files, clean desktop clutter, and improve file management workflows using local AI.
+## Product facts
 
----
+| Item | Details |
+| --- | --- |
+| Category | AI file organizer and file renaming software |
+| Windows | Windows 10/11, x64; current Windows release 1.0.4 |
+| macOS | Separate Mac package; confirm delivery and license compatibility with support before purchasing for Mac |
+| Price | US$14.99 one-time individual purchase; confirm current terms at checkout |
+| Licensing | Commercial software requiring license activation |
+| Publisher | Computora AI |
 
-# 🚀 Features
+## Organize Downloads, documents and work folders
 
-- Automatic file organization
-- AI-powered file categorization
-- Smart file renaming
-- Downloads folder cleanup
-- Desktop clutter cleanup
-- Offline AI processing
-- Privacy-first local organization
-- No cloud uploads
-- Windows & macOS support
+- Propose categories and clearer filenames for mixed local files.
+- Choose AI-assisted organization, file-type sorting or modified-date sorting.
+- Review proposed destinations and names before applying a batch.
+- Sort supported documents, spreadsheets and images into ordinary folders.
 
----
+Foldora is useful for Downloads cleanup, work documents, invoices and research folders. Content analysis varies by format; recognizing a file type does not mean every file's contents can be interpreted. See the [supported-file guide](https://foldoraai.com/docs/supported-file-types/) for limits.
 
-# 📂 What Foldora Does
+## Review first, then organize
 
-Over time folders such as Downloads and Desktop become chaotic with:
+1. Select the folder you want to organize.
+2. Generate and review the proposed folders and filenames.
+3. Apply the changes you approve.
 
-- PDFs
-- screenshots
-- ZIP archives
-- installers
-- invoices
-- work documents
-- random files
+Foldora organizes selected batches; it is not a continuous background folder monitor. Keep a backup before bulk moves or renames and check the product documentation for released recovery limits.
 
-Foldora automatically scans folders and creates a clean organized structure for your files.
+## Local processing and privacy
 
----
+Supported file analysis runs on your computer rather than uploading selected files to a cloud organizer. Internet access is required for purchase, download, activation and periodic license validation. See [Foldora privacy details](https://foldoraai.com/docs/privacy/).
 
-# 🧠 How It Works
+## Product guides and support
 
-1. Select a folder  
-2. Foldora analyzes files locally using AI  
-3. Files are automatically grouped into structured folders  
-4. Messy filenames can be renamed into readable names  
+- [AI file organizer overview](https://foldoraai.com/ai-file-organizer/)
+- [Windows file organizer guide](https://foldoraai.com/best-file-organizer-windows/)
+- [Existing product demonstration](https://foldoraai.com/foldora-demo.mp4)
+- Support: [team.foldora@outlook.com](mailto:team.foldora@outlook.com)
+- Also by Computora AI: [Cleanora AI](https://cleanoraai.com/) and [Galoria AI](https://galoriaai.com/).
 
-Everything happens locally on your device.
+## Ownership
 
----
+Foldora AI is a proprietary commercial product. This public repository hosts its website and product information; it is not an open-source release of the desktop application. © 2026 Computora AI. All rights reserved for original Computora AI content; third-party components retain their respective rights. Product use is governed by the applicable purchase and license terms.
 
-# 🔒 Privacy-First AI
-
-Foldora processes files locally.
-
-Your files are not uploaded to the cloud.
-
-This makes Foldora suitable for:
-
-- sensitive work files
-- research documents
-- invoices
-- private folders
-- offline workflows
-
----
-
-# 👨‍💻 Who Foldora Is For
-
-Foldora is useful for:
-
-- students
-- developers
-- freelancers
-- researchers
-- content creators
-- productivity enthusiasts
-- users with messy Downloads folders
-
----
-
-# 🖥️ Supported Platforms
-
-- Windows
-- macOS
-
----
-
-# 📥 Download Foldora
-
-👉 https://foldoraai.com/?src=github
-
----
-
-# 🌐 Website
-
-https://foldoraai.com
-
-## Find Foldora
-
-- Product Hunt: https://www.producthunt.com/products/foldora
-- AlternativeTo: https://alternativeto.net/software/foldora/
-
----
-
-# 📚 Learn More
-
-## AI File Organizer
-
-https://foldoraai.com/ai-file-organizer/
-
-## Best File Organizer For Windows
-
-https://foldoraai.com/best-file-organizer-windows/
-
-## Organize Downloads Folder Automatically
-
-https://foldoraai.com/blog/organize-downloads-folder-automatically
-
-## Offline AI File Organizer
-
-https://foldoraai.com/blog/offline-ai-file-organizer
-
-## Foldora vs Hazel
-
-https://foldoraai.com/alternatives/hazel
-
----
-
-# ⚠️ Windows SmartScreen Note
-
-If Windows displays a warning:
-
-1. Click **More info**
-2. Click **Run anyway**
-
----
-
-# ⭐ Support
-
-If you find Foldora useful, consider starring the repository.
-
-GitHub stars help improve visibility and support future development.
+Product and pricing information checked on 5 December 2026. Consult the official website and checkout for current details.
