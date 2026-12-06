@@ -623,7 +623,7 @@ function renderPageFooter(showCheckout = true): string {
       <a class="publisher" href="https://computoraai.com/">By Computora AI</a>
       <div class="footer-links">
 ${showCheckout ? `        <a href="${trackedCheckout("site-footer", "footer-download")}" ${checkoutTrackingAttributes("footer")}>Get Foldora for Windows or macOS</a>` : ""}
-        <a href="/#features">Features</a><a href="/docs/install/">Install</a><a href="/docs/privacy/">Privacy</a>${PRIVACY_SETTINGS_CONTROL}<a href="/docs/troubleshooting/">Support</a>
+        <a href="/#features">Features</a><a href="/docs/install/">Install</a><a href="/docs/privacy/">Privacy details</a><a href="/legal/licensing/">Licensing policy</a> &middot; <a href="/legal/refunds/">Refund Policy</a>${PRIVACY_SETTINGS_CONTROL}<a href="/docs/troubleshooting/">Support</a>
       </div>
       <a href="mailto:${escapeHtml(site.supportEmail)}">${escapeHtml(site.supportEmail)}</a>
     </div>
