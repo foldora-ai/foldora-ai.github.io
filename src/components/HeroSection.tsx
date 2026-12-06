@@ -36,17 +36,17 @@ const HeroSection = () => {
         >
           <div className="mx-auto inline-flex items-center gap-2 rounded-md border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-sm font-medium text-emerald-200">
             <span className="h-2 w-2 rounded-full bg-emerald-300" />
-            Local file organization for Windows 10/11
+            AI file organizer for Windows and Mac
           </div>
 
           <h1 className="mx-auto max-w-4xl text-5xl font-extrabold leading-[1.1] tracking-tight text-foreground md:text-7xl">
-            Organize your file backlog.
+            Clean and organize
             <br />
-            <span className="text-gradient">Review the plan first.</span>
+            <span className="text-gradient">your messy files automatically</span>
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            Foldora suggests folders and clearer filenames for supported documents, spreadsheets and images. Review the proposed changes before approving moves or renames.
+            Foldora AI sorts your files into clear folders and suggests easy-to-read names. Organize Downloads, Desktop and Documents on Windows or Mac, with your files kept on your computer.
           </p>
 
           <div className="mt-10 flex flex-col items-center gap-4">
@@ -80,28 +80,17 @@ const HeroSection = () => {
             </div>
 
             <div className="mt-4 text-sm text-white/70">
-              Windows 10/11 on x64 PCs · One-time purchase · No subscription
+              Windows 10/11 · One-time purchase · No subscription
             </div>
 
             <div className="mt-3 text-sm text-white/60">
-              Checkout on Gumroad. Internet is needed for activation and periodic license validation.
+              Checkout on Gumroad.
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
             Using a Mac?{' '}
             <a href="mailto:team.foldora@outlook.com?subject=Foldora%20Mac%20compatibility" className="underline underline-offset-4">
-              Confirm package delivery and license compatibility before buying.
-            </a>
-          </p>
-          <p className="mt-3 text-sm text-muted-foreground">
-            <a href="/ai-file-organizer/" className="underline underline-offset-4 transition-colors hover:text-foreground">
-              See how Foldora organizes files with local AI
-            </a>
-          </p>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Comparing AI suggestions with free software or recurring rules?{' '}
-            <a href="/best-file-organizer-windows/" className="underline underline-offset-4 transition-colors hover:text-foreground">
-              Compare five Windows file organizers by workflow
+              Check Mac compatibility with support before buying.
             </a>
           </p>
 

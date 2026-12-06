@@ -2,6 +2,10 @@ import { product, site } from "@/config/product";
 
 export const homepageFaqs = [
   {
+    q: "How does Foldora organize and rename files?",
+    a: "Foldora is an AI file organizer and file renamer for Windows and Mac. Choose a folder and it suggests organized folders and clearer file names automatically. Review the suggestions, then apply the changes you approve.",
+  },
+  {
     q: "Does Foldora upload my files?",
     a: "No. Foldora's organization workflow analyzes supported files locally on your computer instead of uploading them to a cloud organizer.",
   },

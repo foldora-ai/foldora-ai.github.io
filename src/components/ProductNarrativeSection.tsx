@@ -54,6 +54,17 @@ const ProductNarrativeSection = () => {
             </article>
           ))}
         </div>
+          <p className="mt-3 text-sm text-muted-foreground">
+            <a href="/ai-file-organizer/" className="underline underline-offset-4 transition-colors hover:text-foreground">
+              See how Foldora organizes files with local AI
+            </a>
+          </p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Looking for other ways to organize files?{' '}
+            <a href="/best-file-organizer-windows/" className="underline underline-offset-4 transition-colors hover:text-foreground">
+              Compare five Windows file organizers by workflow
+            </a>
+          </p>
       </div>
     </section>
   );

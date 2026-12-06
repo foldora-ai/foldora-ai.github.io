@@ -1,6 +1,6 @@
 # Foldora AI
 
-> Foldora is a Windows and macOS desktop app that categorizes and renames files locally. Users can review proposed changes before applying them. Verified supported systems: Windows 10, Windows 11, macOS.
+> Foldora is an AI file organizer and file renamer for Windows and Mac. It sorts messy folders and suggests clearer file names, with a preview before changes. File analysis runs on your computer.
 
 ## Official product facts
 

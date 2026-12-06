@@ -6,9 +6,9 @@ export interface FaqItem {
 }
 
 export const homepageMetadata = {
-  title: "Foldora AI File Organizer for Windows and macOS | Local & Private",
+  title: "AI File Organizer & Renamer for Windows and Mac | Foldora",
   description:
-    "Foldora organizes, categorizes, and renames files with local AI. Clean Downloads, Desktop, PDFs, and work folders on Windows and macOS.",
+    "Organize and rename files with Foldora AI for Windows and Mac. Sort messy folders automatically, preview changes and keep your files on your computer.",
 };
 
 export function organizationSchema() {
@@ -52,8 +52,7 @@ export function softwareApplicationSchema() {
     applicationCategory: "UtilitiesApplication",
     operatingSystem: product.platforms.supported.join(", "),
     image: `${site.url}/foldora-social-preview.png`,
-    description:
-      "Foldora organizes and renames messy folders with local AI and a preview step before changes are applied.",
+    description: homepageMetadata.description,
     featureList: product.claims,
     offers: {
       "@type": "Offer",

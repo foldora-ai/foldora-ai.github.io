@@ -56,6 +56,8 @@ const Footer = ({ showCheckout = true }: FooterProps) => {
             <a href="/docs/privacy/" className="transition-colors hover:text-foreground">
               Privacy
             </a>
+            <a href="/legal/licensing/" className="transition-colors hover:text-foreground">Licensing</a>
+            <a href="/legal/refunds/" className="transition-colors hover:text-foreground">Refund Policy</a>
             <button
               type="button"
               data-foldora-privacy-open
