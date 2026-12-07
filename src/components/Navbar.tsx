@@ -1,7 +1,8 @@
+import { paddlePrimaryVisible } from "@/lib/paddleCheckout";
 import { motion } from "framer-motion";
 import { Menu } from "lucide-react";
 
-import { checkoutTrackingAttributes, checkoutUrl } from "@/config/product";
+import { primaryCheckoutTrackingAttributes, primaryCheckoutUrl } from "@/config/product";
 import { trackEvent } from "@/lib/analytics";
 
 interface NavbarProps {
@@ -9,7 +10,7 @@ interface NavbarProps {
 }
 
 const Navbar = ({ showCheckout = true }: NavbarProps) => {
-  const checkout = checkoutUrl("site-nav", "header-download");
+  const checkout = primaryCheckoutUrl("site-nav", "header-download");
 
   return (
     <motion.nav
@@ -45,9 +46,9 @@ const Navbar = ({ showCheckout = true }: NavbarProps) => {
         {showCheckout && (
           <a
             href={checkout}
-            target="_blank"
+            target={paddlePrimaryVisible ? undefined : "_blank"}
             rel="noopener noreferrer"
-            {...checkoutTrackingAttributes("gumroad", "header")}
+            {...primaryCheckoutTrackingAttributes("header")}
             onClick={() => {
               trackEvent("platform_download_cta_clicked", {
                 platform: "windows_macos",

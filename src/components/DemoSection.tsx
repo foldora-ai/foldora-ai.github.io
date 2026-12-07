@@ -1,13 +1,14 @@
+import { paddlePrimaryVisible } from "@/lib/paddleCheckout";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 import demoVideo from "../assets/foldora-demo.mp4";
 import demoImg from "../assets/foldora-demo.png";
-import { checkoutTrackingAttributes, checkoutUrl, product } from "@/config/product";
+import { primaryCheckoutTrackingAttributes, primaryCheckoutUrl, product } from "@/config/product";
 
 const DemoSection = () => {
   const [videoFailed, setVideoFailed] = useState(false);
-  const checkout = checkoutUrl("homepage", "demo-section");
+  const checkout = primaryCheckoutUrl("homepage", "demo-section");
 
   return (
     <section id="demo" className="border-y border-border/60 py-14 md:py-20">
@@ -71,9 +72,9 @@ const DemoSection = () => {
         <div className="mt-6 flex justify-center">
           <a
             href={checkout}
-            target="_blank"
+            target={paddlePrimaryVisible ? undefined : "_blank"}
             rel="noopener noreferrer"
-            {...checkoutTrackingAttributes("gumroad", "demo-section")}
+            {...primaryCheckoutTrackingAttributes("demo-section")}
             className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto"
           >
             Buy Foldora — {product.price.display} once

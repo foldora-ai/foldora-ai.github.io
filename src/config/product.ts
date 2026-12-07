@@ -1,3 +1,5 @@
+import { paddlePrimaryVisible } from "@/lib/paddleCheckout";
+
 export const site = {
   name: "Foldora AI",
   productName: "Foldora",
@@ -87,4 +89,12 @@ export function checkoutTrackingAttributes(
 
 export function absoluteUrl(route = ""): string {
   return `${site.url}/${route ? `${route.replace(/^\/|\/$/g, "")}/` : ""}`;
+}
+
+export function primaryCheckoutUrl(source: string, content: string): string {
+  return paddlePrimaryVisible ? "/#pricing" : checkoutUrl(source, content);
+}
+
+export function primaryCheckoutTrackingAttributes(location: string, variant = "windows_macos") {
+  return paddlePrimaryVisible ? {} : checkoutTrackingAttributes("gumroad", location, variant);
 }

@@ -8,7 +8,8 @@ export type AnalyticsEventName =
   | "pricing_section_viewed"
   | "documentation_page_viewed"
   | "contact_support_clicked"
-  | "not_found_viewed";
+  | "not_found_viewed"
+  | "begin_checkout";
 
 type AnalyticsPayload = Record<string, string | number | boolean | undefined>;
 
@@ -80,7 +81,7 @@ export function trackPageView(path: string, title = document.title): void {
   try {
     window.gtag?.("event", "page_view", {
       page_title: title,
-      page_location: window.location.href,
+      page_location: (() => { const url = new URL(window.location.href); url.searchParams.delete("_ptxn"); return url.toString(); })(),
       page_path: path,
     });
   } catch {

@@ -1,4 +1,5 @@
-import { checkoutTrackingAttributes, checkoutUrl, site } from "@/config/product";
+import { paddlePrimaryVisible } from "@/lib/paddleCheckout";
+import { primaryCheckoutTrackingAttributes, primaryCheckoutUrl, site } from "@/config/product";
 import { trackEvent } from "@/lib/analytics";
 import RelatedProducts from "@/components/RelatedProducts";
 
@@ -7,7 +8,7 @@ interface FooterProps {
 }
 
 const Footer = ({ showCheckout = true }: FooterProps) => {
-  const checkout = checkoutUrl("site-footer", "footer-download");
+  const checkout = primaryCheckoutUrl("site-footer", "footer-download");
 
   return (
     <footer className="border-t border-border py-12">
@@ -33,9 +34,9 @@ const Footer = ({ showCheckout = true }: FooterProps) => {
             {showCheckout && (
               <a
                 href={checkout}
-                target="_blank"
+                target={paddlePrimaryVisible ? undefined : "_blank"}
                 rel="noopener noreferrer"
-                {...checkoutTrackingAttributes("gumroad", "footer")}
+                {...primaryCheckoutTrackingAttributes("footer")}
                 onClick={() => {
                   trackEvent("platform_download_cta_clicked", {
                     platform: "windows_macos",

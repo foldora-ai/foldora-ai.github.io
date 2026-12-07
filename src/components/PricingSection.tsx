@@ -1,3 +1,4 @@
+import { PaymentMethods } from "@/components/PaymentMethods";
 import { Check, CreditCard, Mail, ShieldCheck } from "lucide-react";
 
 import {
@@ -8,6 +9,8 @@ import {
   site,
 } from "@/config/product";
 import { trackEvent } from "@/lib/analytics";
+import { paddlePrimaryVisible } from "@/lib/paddleCheckout";
+import { PaddleCheckoutButton } from "@/components/PaddleCheckoutButton";
 
 const included = [
   "Foldora desktop app",
@@ -65,36 +68,51 @@ const PricingSection = () => {
               </span>
             </div>
             <p className="mt-3 text-sm text-muted-foreground">
-              One payment, no subscription. Review the plan before applying changes.
+              Lifetime license. No subscription.
+            </p>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Your license key will be delivered by email after manual payment verification. Delivery is not instant; processing time varies.
             </p>
 
             <div className="mt-8 flex flex-col gap-3">
-              <a
+              <PaddleCheckoutButton />
+              {paddlePrimaryVisible && <PaymentMethods />}
+              {!paddlePrimaryVisible && <a
                 href={cardCheckout}
                 target="_blank"
                 rel="noopener noreferrer"
                 {...checkoutTrackingAttributes("gumroad", "pricing-card")}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-gradient-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
+                className={paddlePrimaryVisible ? "text-center text-sm underline underline-offset-4 text-muted-foreground hover:text-foreground" : "inline-flex h-12 w-full min-h-12 items-center justify-center gap-2 rounded-lg bg-gradient-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"}
               >
-                <CreditCard className="h-5 w-5" />
-                Buy Foldora — {product.price.display} once
-              </a>
-
+                {!paddlePrimaryVisible && <CreditCard className="h-5 w-5" />}
+                {paddlePrimaryVisible ? "Prefer Gumroad? Buy here" : <>Buy Foldora — {product.price.display} once</>}
+              </a>}
               <a
                 href={paypalCheckout}
                 target="_blank"
                 rel="noopener noreferrer"
                 {...checkoutTrackingAttributes("paypal", "pricing-paypal")}
-                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#FFC439] px-6 py-3 text-base font-semibold text-black transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
+                className="inline-flex h-12 w-full min-h-12 items-center justify-center rounded-lg bg-[#FFC439] px-6 py-3 text-base font-semibold text-black transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
               >
                 Pay with PayPal
               </a>
+              {paddlePrimaryVisible && <a
+                href={cardCheckout}
+                target="_blank"
+                rel="noopener noreferrer"
+                {...checkoutTrackingAttributes("gumroad", "pricing-card")}
+                className="inline-flex h-12 min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-6 py-3 text-base font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-secondary/40 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
+              >
+                <span aria-hidden="true" className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#ff90e8] p-1"><img src="/gumroad-mark.svg" alt="" width="16" height="16" /></span>
+                Buy via Gumroad
+              </a>}
+              {paddlePrimaryVisible && <p className="text-center text-xs text-muted-foreground">Secure checkout powered by Paddle. Your license key will be delivered by email.</p>}
             </div>
 
             <div className="mt-6 flex items-start gap-2 text-sm text-muted-foreground">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               <p>
-                Checkout on Gumroad or PayPal. File analysis runs locally; activation and periodic license validation need internet access.
+                {paddlePrimaryVisible ? "Checkout on Paddle, Gumroad or PayPal." : "Checkout on Gumroad or PayPal."} File analysis runs locally; activation and periodic license validation need internet access.
               </p>
             </div>
 
