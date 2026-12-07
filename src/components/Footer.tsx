@@ -57,6 +57,8 @@ const Footer = ({ showCheckout = true }: FooterProps) => {
               Privacy
             </a>
             <a href="/legal/licensing/" className="transition-colors hover:text-foreground">Licensing</a>
+            <a href="/legal/terms/" className="transition-colors hover:text-foreground">Terms of Service</a>
+            <a href="/legal/privacy/" className="transition-colors hover:text-foreground">Privacy Policy</a>
             <a href="/legal/refunds/" className="transition-colors hover:text-foreground">Refund Policy</a>
             <button
               type="button"
