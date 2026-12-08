@@ -1,8 +1,6 @@
-import { PaddleCheckoutButton } from "@/components/PaddleCheckoutButton";
-import { paddlePrimaryVisible } from "@/lib/paddleCheckout";
 import { motion } from "framer-motion";
 
-import { primaryCheckoutTrackingAttributes, primaryCheckoutUrl } from "@/config/product";
+import { checkoutTrackingAttributes, checkoutUrl } from "@/config/product";
 import { trackEvent } from "@/lib/analytics";
 
 interface NavbarProps {
@@ -10,7 +8,7 @@ interface NavbarProps {
 }
 
 const Navbar = ({ showCheckout = true }: NavbarProps) => {
-  const checkout = primaryCheckoutUrl("site-nav", "header-download");
+  const checkout = checkoutUrl("site-nav", "header-download");
 
   return (
     <motion.nav
@@ -40,22 +38,22 @@ const Navbar = ({ showCheckout = true }: NavbarProps) => {
           <a href="/#faq" className="text-sm text-muted-foreground transition-colors hover:text-foreground">FAQ</a>
         </div>
         <a href="/tools/" className="purchase-free-tools text-sm font-semibold text-foreground md:hidden">Free Tools</a>
-        {showCheckout && <PaddleCheckoutButton location="header-mobile" className="purchase-direct purchase-header-mobile bg-gradient-primary text-primary-foreground">Buy</PaddleCheckoutButton>}
-        {showCheckout && (paddlePrimaryVisible ? <PaddleCheckoutButton location="header" className="purchase-direct purchase-header-desktop bg-gradient-primary text-primary-foreground">Buy Foldora — $14.99</PaddleCheckoutButton> : <a
+        {showCheckout && <a href={checkout} target="_blank" rel="noopener noreferrer" {...checkoutTrackingAttributes("gumroad", "header-mobile")} className="purchase-direct purchase-header-mobile bg-gradient-primary text-primary-foreground">Buy</a>}
+        {showCheckout && <a
             href={checkout}
-            target={paddlePrimaryVisible ? undefined : "_blank"}
+            target="_blank"
             rel="noopener noreferrer"
-            {...primaryCheckoutTrackingAttributes("header")}
+            {...checkoutTrackingAttributes("gumroad", "header")}
             onClick={() => {
               trackEvent("platform_download_cta_clicked", {
                 platform: "windows_macos",
                 location: "header",
               });
             }}
-            className="hidden rounded-lg bg-gradient-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background sm:inline-flex"
+            className="purchase-direct purchase-header-desktop bg-gradient-primary text-primary-foreground transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
           >
-            Get Foldora
-          </a>)}
+            Buy Foldora
+          </a>}
       </div>
     </motion.nav>
   );
