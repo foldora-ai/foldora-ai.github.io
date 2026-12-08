@@ -1,6 +1,6 @@
+import { PaddleCheckoutButton } from "@/components/PaddleCheckoutButton";
 import { paddlePrimaryVisible } from "@/lib/paddleCheckout";
 import { motion } from "framer-motion";
-import { Menu } from "lucide-react";
 
 import { primaryCheckoutTrackingAttributes, primaryCheckoutUrl } from "@/config/product";
 import { trackEvent } from "@/lib/analytics";
@@ -30,7 +30,7 @@ const Navbar = ({ showCheckout = true }: NavbarProps) => {
           />
           Foldora AI
         </a>
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-8 xl:flex">
           <a href="https://computoraai.com/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Computora AI</a>
           <a href="/#features" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Features</a>
           <a href="/#how-it-works" className="text-sm text-muted-foreground transition-colors hover:text-foreground">How It Works</a>
@@ -39,12 +39,9 @@ const Navbar = ({ showCheckout = true }: NavbarProps) => {
           <a href="/#pricing" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Pricing</a>
           <a href="/#faq" className="text-sm text-muted-foreground transition-colors hover:text-foreground">FAQ</a>
         </div>
-        <a href="/tools/" className="text-sm font-semibold text-foreground md:hidden">Free Tools</a>
-        <a href="/#pricing" className="rounded-lg border border-border p-2 text-muted-foreground md:hidden" aria-label="Open pricing and FAQ">
-          <Menu className="h-5 w-5" />
-        </a>
-        {showCheckout && (
-          <a
+        <a href="/tools/" className="purchase-free-tools text-sm font-semibold text-foreground md:hidden">Free Tools</a>
+        {showCheckout && <PaddleCheckoutButton location="header-mobile" className="purchase-direct purchase-header-mobile bg-gradient-primary text-primary-foreground">Buy</PaddleCheckoutButton>}
+        {showCheckout && (paddlePrimaryVisible ? <PaddleCheckoutButton location="header" className="purchase-direct purchase-header-desktop bg-gradient-primary text-primary-foreground">Buy Foldora — $14.99</PaddleCheckoutButton> : <a
             href={checkout}
             target={paddlePrimaryVisible ? undefined : "_blank"}
             rel="noopener noreferrer"
@@ -58,8 +55,7 @@ const Navbar = ({ showCheckout = true }: NavbarProps) => {
             className="hidden rounded-lg bg-gradient-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background sm:inline-flex"
           >
             Get Foldora
-          </a>
-        )}
+          </a>)}
       </div>
     </motion.nav>
   );

@@ -1,4 +1,5 @@
-import { initializePaddleTransactionLink } from "./lib/paddleCheckout";
+import { trackEvent } from "./lib/analytics";
+import { initializePaddleTransactionLink, installStaticPurchaseButtons } from "./lib/paddleCheckout";
 import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 
@@ -23,3 +24,6 @@ createRoot(root).render(
 );
 
 initializePaddleTransactionLink();
+
+import "./purchase.css";
+installStaticPurchaseButtons(() => { trackEvent("begin_checkout", { checkout_provider: "paddle", checkout_location: "static-pricing", currency: "USD", value: 14.99 }); });
