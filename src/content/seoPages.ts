@@ -117,6 +117,12 @@ export const seoPages: SeoPage[] = [
   ],
   "contextualLinks": [
     {
+      "before": "See ",
+      "anchor": "Foldora's documented before-and-after example and real review screen",
+      "href": "/evidence/foldora-organization-demo.html",
+      "after": " in one reusable demonstration. The historical two-file result and the separate recording are clearly distinguished."
+    },
+    {
       "before": "For document collections, see ",
       "anchor": "organizing mixed PDFs",
       "href": "/blog/organize-pdfs-automatically/",
