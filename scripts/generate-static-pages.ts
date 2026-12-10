@@ -895,7 +895,7 @@ ${page.route === "tools/file-organization-planner" ? `    <section id="organizat
       </div>
       <noscript><p>Enable JavaScript to change rules and preview mappings. The explanation and example filenames above remain available without it.</p></noscript>
     </section>` : ""}
-${page.comparisonFirst ? renderSelectionTable(page) + "\n" : ""}${renderEvidence(page)}
+${page.comparisonFirst ? renderSelectionTable(page) + "\n" : ""}${page.evidenceAfterSteps ? "" : renderEvidence(page)}
 ${page.decisionComparison ? renderSelectionTable(page, page.decisionComparison, false) : ""}
     <section>
       <h2>${escapeHtml(page.problemTitle)}</h2>
@@ -905,7 +905,7 @@ ${page.decisionComparison ? renderSelectionTable(page, page.decisionComparison, 
       <h2>${escapeHtml(page.stepsTitle ?? "Step-by-step workflow")}</h2>
       <ol>${page.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
 ${page.route === "best-file-organizer-windows" ? `      <div class="hero-cta"><p>If the reviewed batch workflow fits, <a href="/ai-file-organizer/">see Foldora's product details</a> and <a href="/docs/supported-file-types/">check its format limits</a>.</p><a class="button" href="${trackedCheckout("seo-page", campaign)}" ${checkoutTrackingAttributes(page.route)}>Get Foldora - ${escapeHtml(product.price.display)} one-time</a></div>` : ""}
-    </section>
+    </section>${page.evidenceAfterSteps ? "\n" + renderEvidence(page) : ""}
 ${page.route === "organize-files-windows" ? `    <section>
       <h2>Free folder structure template</h2>
       <p>This small ZIP suits Windows users starting a simple home or work filing system. It contains empty Work, Personal, Finance, Reference, and Archive folders plus a README with ways to adapt them and suggested filename examples. Extract it into a new, empty location and adjust the categories to your needs. It creates a starting structure; it does not sort, move, or rename your files.</p>

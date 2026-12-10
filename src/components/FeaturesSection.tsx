@@ -27,6 +27,7 @@ const FeaturesSection = () => {
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-lg">
             Foldora focuses on practical cleanup work: organize by context, modified date, or file type, then rename and review before applying changes.
+            {" "}<a href="/ai-file-organizer/" className="text-primary underline underline-offset-4">See how Foldora organizes files and documents with local AI.</a>
           </p>
         </motion.div>
 

@@ -91,6 +91,7 @@ export interface SeoPage {
     note: string;
   }>;
   evidence?: SeoEvidence;
+  evidenceAfterSteps?: boolean;
   indexable?: boolean;
   canonicalUrl?: string;
 }
@@ -106,16 +107,27 @@ export const seoPages: SeoPage[] = [
   "h1": "AI File Organizer for Windows: Preview Before Moving",
   "description": "AI file organizer for Windows 10/11. Foldora proposes folders and names from local analysis; review the plan before applying changes. $14.99 once.",
   "eyebrow": "Local AI file organization",
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-12-10",
+  "evidenceAfterSteps": true,
   "directAnswer": "Foldora is a desktop AI file organizer for Windows 10/11 and macOS, suited to mixed Downloads, Desktop, Documents, or project folders. It analyzes filenames and supported file content locally to suggest folders and clearer names automatically; you review the plan before approving moves or renames. Choose whether to include subfolders. Each run handles up to 1,000 eligible files, and Foldora does not watch folders continuously. File analysis stays local, while purchase, download, license activation, and periodic validation require internet. The individual license costs $14.99 once.",
-  "problemTitle": "Which Windows files and subfolders will it organize?",
+  "problemTitle": "AI document organizer for PDFs, Word files and spreadsheets",
   "problem": [
-    "A useful Windows file organizer should do more than group files by extension. Foldora uses available filename and supported file context to suggest purpose-based folders and descriptive names, then shows the proposed result before anything moves or changes name.",
-    "Foldora is best suited to a focused folder that contains mixed or inconsistently named files. If every action can be expressed as a fixed condition and must run continuously, a rule-based organizer may be a better fit; Foldora emphasizes a bounded choose, preview, and approve workflow.",
-    "Recursive search is on by default. Leave it on to include files in eligible subfolders, or switch it off to scan only files directly in your selected folder. For example, choosing Downloads with recursive search off leaves Downloads/ClientFiles/invoice.pdf outside the plan. Turn recursive search on if you want that nested file considered too.",
-    "The scanner excludes dot-prefixed file and folder names, dependency/version-control folders such as node_modules and .git, and the organization output folder. It does not inspect ZIP contents as subfolders. A run includes at most the first 1,000 eligible files and warns when the selection is limited. A completed run therefore does not mean every file in a larger tree was processed. Split large collections into smaller folders and review each plan; keep a separate backup before approving moves."
+    "Foldora helps organize mixed PDFs, Word documents, text files and spreadsheets into ordinary folders on Windows and Mac. It uses available filenames and supported file content to suggest purpose-based folders and clearer names, then shows the proposed result before anything moves or changes name. This suits downloaded documents, household records and work files whose names are hard to recognize.",
+    "Foldora is best suited to a focused folder that contains mixed or inconsistently named files. If every action can be expressed as a fixed condition and must run continuously, a rule-based organizer may be a better fit; Foldora emphasizes a bounded choose, preview, and approve workflow."
   ],
   "contextualLinks": [
+    {
+      "before": "For document collections, see ",
+      "anchor": "organizing mixed PDFs",
+      "href": "/blog/organize-pdfs-automatically/",
+      "after": "; for receipts and bills, compare supported suggestions with exact requirements in the invoice guide below."
+    },
+    {
+      "before": "Need specific supplier or invoice-date folders? Read ",
+      "anchor": "invoice organization and field-extraction limits",
+      "href": "/blog/organize-invoices-automatically/",
+      "after": " before choosing a workflow."
+    },
     {
       "before": "Check ",
       "anchor": "Foldora's individual license and pricing",
@@ -165,6 +177,16 @@ export const seoPages: SeoPage[] = [
       "after": "Foldora moved and renamed it under organized_folder/Personal/Recipes. Its size and SHA-256 matched the original."
     }
   ],
+  "decisionComparison": {
+    "title": "Which document-organization task fits Foldora?",
+    "summary": "Foldora suggests folders and filenames for supported local documents. It is not a searchable document-management system, PDF editor or guaranteed invoice-field extractor.",
+    "headers": { "option": "Your task", "bestFor": "What Foldora offers", "tradeoff": "What to check" },
+    "rows": [
+      { "option": "Mixed PDFs, DOCX and TXT documents", "bestFor": "Suggestions based on available names and supported text, followed by review before moving or renaming.", "tradeoff": "PDF text is sampled from up to three pages. Image-only scans depend on available OCR; files over 8 MiB skip content reading." },
+      { "option": "Spreadsheets and downloaded work files", "bestFor": "Use supported XLSX/CSV context to suggest clearer names and purpose-based folders.", "tradeoff": "Review suggestions; this is not spreadsheet editing, validated data extraction or accounting software." },
+      { "option": "Simple date or type folders", "bestFor": "Choose modified-date Year / Month sorting or file-type Category / Extension sorting instead of AI content suggestions.", "tradeoff": "Modified date is not an invoice date or photo capture date. Foldora does not continuously watch folders." }
+    ]
+  },
   "comparison": {
     "title": "AI organization, rules, or manual sorting?",
     "summary": "The right method depends on whether your files are predictable and how much setup you want.",
@@ -198,6 +220,10 @@ export const seoPages: SeoPage[] = [
     {
       "question": "Which Windows folders can I organize?",
       "answer": "Common starting points are Downloads, Desktop, Documents, and project folders. Use a focused folder first so the proposed structure is easy to review."
+    },
+    {
+      "question": "Does Foldora include subfolders and every file?",
+      "answer": "Recursive search is on by default. Leave it on to include eligible subfolders, or switch it off to scan only files directly in your selected folder. With recursive search off, Downloads/ClientFiles/invoice.pdf stays outside the plan. The scanner excludes dot-prefixed names, dependency/version-control folders such as node_modules and .git, and the organization output folder. ZIP contents are not scanned as subfolders. Each run considers at most 1,000 eligible files and warns when limited; a completed run does not mean every file in a larger tree was processed. Split large collections into smaller folders, review each plan and keep an independent backup."
     },
     {
       "question": "Does Foldora work on Windows 10 and Windows 11?",
@@ -265,12 +291,12 @@ export const seoPages: SeoPage[] = [
   "route": "best-file-organizer-windows",
   "kind": "landing",
   "topic": "windows",
-  "title": "Best File Organizer for Windows? Compare 5 Workflows",
-  "h1": "Best File Organizer for Windows? Compare 5 Workflows",
-  "description": "Compare Foldora, AI File Sorter, File Juggler, DropIt and Power Automate for Windows file organization: review steps, local processing, automation and cost.",
+  "title": "Best File Organizer Software for Windows: AI and Rules Compared",
+  "h1": "Best File Organizer Software for Windows: AI and Rules Compared",
+  "description": "Compare seven Windows file organizers, including Foldora, NameQuick and Zush, by content-based naming, local processing, folder sorting, monitoring and price.",
   "eyebrow": "Windows software comparison",
-  "updatedAt": "2026-11-18",
-  "directAnswer": "Choose Foldora for a reviewed batch of local content-based filing and renaming; AI File Sorter is a credible free-core alternative if you want to configure models and categories. Choose File Juggler for exact recurring document rules, DropIt for free Windows rule/action profiles, and Power Automate when files are part of a larger business process. If extension or date sorting already solves the task, AI is not required. There is no tested overall winner here.",
+  "updatedAt": "2026-12-10",
+  "directAnswer": "Choose Foldora for reviewed local batches with packaged models and a $14.99 one-time license. Compare NameQuick for content-based naming and watched-folder rules, Zush for naming templates and optional AI folder sorting, or AI File Sorter for its free core and configurable models. File Juggler suits exact recurring rules, DropIt offers free rule/action profiles, and Power Automate connects files to wider business processes. If extension or date sorting solves the task, AI is not required. These are workflow choices, not a tested overall ranking.",
   "problemTitle": "The buying criteria that change the recommendation",
   "problem": [
     "For inconsistent filenames and a one-time backlog, compare Foldora with AI File Sorter. Both offer reviewed category/name suggestions. Foldora packages its models and runs selected-folder batches; choose AI File Sorter if its free core, configurable model providers or category constraints better match your requirements. This guide does not establish which gives better categories, takes less setup time or runs faster on your computer.",
@@ -342,7 +368,7 @@ export const seoPages: SeoPage[] = [
   ],
   "comparison": {
     "title": "Choose an organizer by the job, not an overall ranking",
-    "summary": "Publisher disclosure: Computora AI publishes Foldora. These are workflow recommendations, not an independent review or measured ranking. Official sources checked November 6, 2026; prices are snapshots, not checkout guarantees.",
+    "summary": "Publisher disclosure: Computora AI publishes Foldora. These are workflow recommendations, not an independent review or measured ranking. NameQuick and Zush facts were checked against their official sites on December 10, 2026; the other comparison sources were checked November 6. Prices are dated snapshots, not checkout guarantees.",
     "headers": {
       "option": "Tool and price model",
       "bestFor": "Choose it for",
@@ -362,6 +388,24 @@ export const seoPages: SeoPage[] = [
             "label": "Privacy and licensing",
             "url": "/docs/privacy/"
           }
+        ]
+      },
+      {
+        "option": "NameQuick - $69 once Self-Managed; Managed plans also available",
+        "bestFor": "Content-based naming on Windows and Mac, naming presets and watched-folder rules. Choose managed AI, your own provider or a compatible local model.",
+        "tradeoff": "The $69 license requires your own AI setup; provider usage can cost extra. Its Quick Organize folder-planning workflow is Mac-only; Windows uses naming and Rules for filing. Check the chosen plan and processing mode.",
+        "sources": [
+          { "label": "Official plans and AI modes", "url": "https://www.namequick.app/#pricing" },
+          { "label": "Windows and Mac organization workflows", "url": "https://www.namequick.app/ai-file-organizer" }
+        ]
+      },
+      {
+        "option": "Zush - $48 one-time or $10/month PRO",
+        "bestFor": "Content-based names, reusable naming blocks, folder monitoring and optional AI folder sorting on Windows and Mac. Choose cloud, your own key, Ollama or LM Studio.",
+        "tradeoff": "Local processing requires a compatible local-model setup. Cloud and own-key modes have different data flows; provider usage may cost extra. Review the selected naming and folder rules before applying changes; tax may apply.",
+        "sources": [
+          { "label": "Official pricing and features", "url": "https://zushapp.com/#pricing" },
+          { "label": "Pricing and limits", "url": "https://zushapp.com/docs/pricing-limits" }
         ]
       },
       {
@@ -474,7 +518,7 @@ export const seoPages: SeoPage[] = [
   ],
   "evidence": {
     "title": "See the Foldora workflow, price, and limits before choosing",
-    "summary": "The existing Foldora recording shows folder choice, a proposed structure, and processing after approval. It ends before the resulting folder appears. A separate two-file Windows test confirms actual moves; see the product page for that result.",
+    "summary": "The existing Foldora recording shows folder choice, a proposed structure, processing after approval and a completion screen. It does not inspect the resulting files or demonstrate restoration. A separate two-file Windows test confirms actual moves; see the product page for that result.",
     "facts": [
       {
         "label": "Current price",
@@ -498,7 +542,7 @@ export const seoPages: SeoPage[] = [
         "kind": "video",
         "src": "/foldora-demo.mp4",
         "alt": "Recorded Foldora desktop workflow for organizing a local folder",
-        "caption": "Existing Foldora recording: folder choice, review, and processing. It ends before the final folder appears."
+        "caption": "Existing Foldora recording: folder choice, review, processing and completion screen; not an output-file check or restoration demonstration."
       },
       {
         "kind": "image",
