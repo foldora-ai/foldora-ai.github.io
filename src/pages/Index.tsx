@@ -49,7 +49,6 @@ const Index = () => {
       </AnalyticsSection>
       <RoiCalculator />
       <TestimonialsPreviewSection />
-      <FAQSection />
       <AnalyticsSection
         event="pricing_section_viewed"
         payload={{
@@ -59,6 +58,7 @@ const Index = () => {
       >
         <PricingSection />
       </AnalyticsSection>
+      <FAQSection />
       <ArticleSection />
       <BusinessContactSection />
       <Footer />
