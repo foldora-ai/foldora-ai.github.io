@@ -19,6 +19,7 @@ import { useEffect } from "react";
 import { homepageFaqs } from "@/content/homepageFaqs";
 import RoiCalculator from "@/components/RoiCalculator";
 import BusinessContactSection from "@/components/BusinessContactSection";
+import TestimonialsPreviewSection from "@/components/TestimonialsPreviewSection";
 
 const Index = () => {
   useEffect(() => {
@@ -47,6 +48,7 @@ const Index = () => {
         <DemoSection />
       </AnalyticsSection>
       <RoiCalculator />
+      <TestimonialsPreviewSection />
       <FAQSection />
       <AnalyticsSection
         event="pricing_section_viewed"

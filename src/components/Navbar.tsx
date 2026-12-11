@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
 
 import { checkoutTrackingAttributes, checkoutUrl } from "@/config/product";
 import { trackEvent } from "@/lib/analytics";
@@ -9,6 +11,8 @@ interface NavbarProps {
 
 const Navbar = ({ showCheckout = true }: NavbarProps) => {
   const checkout = checkoutUrl("site-nav", "header-download");
+  const { resolvedTheme, setTheme } = useTheme();
+  const lightTheme = resolvedTheme === "light";
 
   return (
     <motion.nav
@@ -17,8 +21,8 @@ const Navbar = ({ showCheckout = true }: NavbarProps) => {
       transition={{ duration: 0.5 }}
       className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl"
     >
-      <div className="container flex h-16 items-center justify-between">
-        <a href="/" className="flex items-center gap-2 text-lg font-bold text-foreground">
+      <div className="container flex h-16 items-center justify-between gap-2 px-4 sm:px-8">
+        <a href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap text-base font-bold text-foreground sm:text-lg">
           <img
             src="/foldora-logo-32.png"
             alt=""
@@ -28,7 +32,7 @@ const Navbar = ({ showCheckout = true }: NavbarProps) => {
           />
           Foldora AI
         </a>
-        <div className="hidden items-center gap-8 xl:flex">
+        <div className="hidden items-center gap-5 xl:flex">
           <a href="https://computoraai.com/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Computora AI</a>
           <a href="/#features" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Features</a>
           <a href="/#how-it-works" className="text-sm text-muted-foreground transition-colors hover:text-foreground">How It Works</a>
@@ -37,6 +41,16 @@ const Navbar = ({ showCheckout = true }: NavbarProps) => {
           <a href="/#pricing" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Pricing</a>
           <a href="/#faq" className="text-sm text-muted-foreground transition-colors hover:text-foreground">FAQ</a>
         </div>
+        <button
+          type="button"
+          onClick={() => setTheme(lightTheme ? "dark" : "light")}
+          aria-label={lightTheme ? "Switch to dark theme" : "Switch to light theme"}
+          title={lightTheme ? "Switch to dark theme" : "Switch to light theme"}
+          className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-border bg-card px-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary md:px-3"
+        >
+          {lightTheme ? <Moon className="h-4 w-4" aria-hidden="true" /> : <Sun className="h-4 w-4" aria-hidden="true" />}
+          <span className="hidden md:inline">{lightTheme ? "Dark" : "Light"}</span>
+        </button>
         <a href="/tools/" className="purchase-free-tools text-sm font-semibold text-foreground md:hidden">Free Tools</a>
         {showCheckout && <a href={checkout} target="_blank" rel="noopener noreferrer" {...checkoutTrackingAttributes("gumroad", "header-mobile")} className="purchase-direct purchase-header-mobile bg-gradient-primary text-primary-foreground">Buy</a>}
         {showCheckout && <a

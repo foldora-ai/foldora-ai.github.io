@@ -84,11 +84,11 @@ const HeroSection = () => {
 
             </div>
 
-            <div className="mt-4 text-sm text-white/70">
+            <div className="mt-4 text-sm text-muted-foreground">
               Windows 10/11 · One-time purchase · No subscription
             </div>
 
-            <div className="mt-3 text-sm text-white/60">
+            <div className="mt-3 text-sm text-muted-foreground">
               Checkout on Gumroad.
             </div>
           </div>

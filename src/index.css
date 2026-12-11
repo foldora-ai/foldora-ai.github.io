@@ -5,6 +5,7 @@
 
 @layer base {
   :root {
+    color-scheme: dark;
     --background: 240 10% 5.5%;
     --foreground: 0 0% 95%;
 
@@ -49,6 +50,27 @@
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  :root.light {
+    color-scheme: light;
+    --background: 225 25% 98%;
+    --foreground: 240 20% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 20% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 20% 14%;
+    --primary: 224 70% 47%;
+    --primary-readable: 224 70% 42%;
+    --secondary: 225 25% 94%;
+    --secondary-foreground: 240 15% 25%;
+    --muted: 225 25% 94%;
+    --muted-foreground: 225 12% 37%;
+    --border: 225 18% 85%;
+    --input: 225 18% 85%;
+    --ring: 224 70% 47%;
+    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 100%), hsl(225, 25%, 96%));
+    --shadow-glow: 0 0 60px -12px hsl(224, 76%, 60%, 0.15);
   }
 }
 
