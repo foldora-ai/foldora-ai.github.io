@@ -26,6 +26,9 @@ const FRENCH_ROUTE = "fr/organisateur-fichiers-ia";
 const GERMAN_SLUG = "dateien-mit-ki-sortieren";
 const GERMAN_ROUTE = `de/${GERMAN_SLUG}`;
 const GERMAN_URL = `${SITE_URL}/${GERMAN_ROUTE}/`;
+const BRAZILIAN_SLUG = "organizador-de-arquivos-com-ia";
+const BRAZILIAN_ROUTE = `pt-br/${BRAZILIAN_SLUG}`;
+const BRAZILIAN_URL = `${SITE_URL}/${BRAZILIAN_ROUTE}/`;
 const FRENCH_INSTALL_ROUTE = "fr/installation-activation";
 const FRENCH_INSTALL_URL = `${SITE_URL}/${FRENCH_INSTALL_ROUTE}/`;
 const FRENCH_URL = `${SITE_URL}/${FRENCH_ROUTE}/`;
@@ -729,7 +732,8 @@ function renderMainPage(page: SeoPage): string {
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" hrefLang="en" href="${canonical}">${page.route === "ai-file-organizer" ? `
   <link rel="alternate" hreflang="fr" href="${FRENCH_URL}">
-  <link rel="alternate" hreflang="de" href="${GERMAN_URL}">` : ""}
+  <link rel="alternate" hreflang="de" href="${GERMAN_URL}">
+  <link rel="alternate" hreflang="pt-BR" href="${BRAZILIAN_URL}">` : ""}
   <link rel="icon" href="/favicon.ico">
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="${page.kind === "landing" ? "website" : "article"}">
@@ -802,7 +806,7 @@ ${analyticsHead()}
       <div class="eyebrow">${escapeHtml(page.eyebrow)}</div>
       <h1>${escapeHtml(page.h1)}</h1>
       <p class="lede">${escapeHtml(page.description)}</p>
-${page.route === "ai-file-organizer" ? `      <p><a href="/${FRENCH_ROUTE}/" lang="fr" hreflang="fr">Lire cette page en français</a> · <a href="/${GERMAN_ROUTE}/" lang="de" hreflang="de">Deutsch</a></p>` : ""}
+${page.route === "ai-file-organizer" ? `      <p><a href="/${FRENCH_ROUTE}/" lang="fr" hreflang="fr">Lire cette page en français</a> · <a href="/${GERMAN_ROUTE}/" lang="de" hreflang="de">Deutsch</a> · <a href="/${BRAZILIAN_ROUTE}/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></p>` : ""}
 ${page.route === "ai-file-organizer" ? `      <div class="hero-cta"><a class="button" href="${trackedCheckout("seo-page", "ai-file-organizer-hero")}" ${checkoutTrackingAttributes("ai-file-organizer-hero")}>Buy Foldora — ${escapeHtml(product.price.display)} once</a><p>Windows 10/11 on x64 PCs. Local file analysis; activation and periodic license validation need internet.</p><p><a href="/docs/install/">Windows and macOS installation guide</a></p><p>Using a Mac? <a href="mailto:${escapeHtml(site.supportEmail)}?subject=Foldora%20Mac%20compatibility">Confirm package delivery and license compatibility before buying.</a></p></div>` : ""}
     </div>
   </section>
@@ -1129,7 +1133,9 @@ ${analyticsHead()}
 </html>`;
 }
 
-function organizerPageStart(language: "fr" | "de", url: string, title: string, description: string): string {
+function organizerPageStart(language: "fr" | "de" | "pt-BR", url: string, title: string, description: string): string {
+  const imageAlt = { fr: "Aperçu de Foldora AI", de: "Vorschau von Foldora AI", "pt-BR": "Prévia do Foldora AI" };
+  const locale = { fr: "fr_FR", de: "de_DE", "pt-BR": "pt_BR" };
   const schema = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -1153,6 +1159,7 @@ function organizerPageStart(language: "fr" | "de", url: string, title: string, d
   <link rel="canonical" href="${url}">
   <link rel="alternate" hreflang="fr" href="${FRENCH_URL}">
   <link rel="alternate" hreflang="de" href="${GERMAN_URL}">
+  <link rel="alternate" hreflang="pt-BR" href="${BRAZILIAN_URL}">
   <link rel="alternate" hreflang="en" href="${SITE_URL}/ai-file-organizer/">
   <link rel="icon" href="/favicon.ico">
   <meta property="og:type" content="website">
@@ -1161,9 +1168,9 @@ function organizerPageStart(language: "fr" | "de", url: string, title: string, d
   <meta property="og:url" content="${url}">
   <meta property="og:site_name" content="Foldora AI">
   <meta property="og:image" content="${SOCIAL_IMAGE_URL}">
-  <meta property="og:image:alt" content="${language === "de" ? "Vorschau von Foldora AI" : "Aperçu de Foldora AI"}">
+  <meta property="og:image:alt" content="${imageAlt[language]}">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:locale" content="${language === "de" ? "de_DE" : "fr_FR"}">
+  <meta property="og:locale" content="${locale[language]}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
@@ -1174,6 +1181,67 @@ ${analyticsHead()}
   <style>${pageStyles()}</style>
 </head>
 <body>`;
+}
+
+function renderBrazilianAiFileOrganizer(): string {
+  const title = "Organizador de arquivos com IA para Windows e Mac";
+  const description = "Organize e renomeie arquivos com o Foldora. A IA sugere pastas e nomes no seu computador. Confira a prévia antes de mover os arquivos. Aplicativo em inglês.";
+  const price = new Intl.NumberFormat("pt-BR", { style: "currency", currency: product.price.currency }).format(product.price.amount);
+  const checkout = trackedCheckout("seo-page-pt-br", BRAZILIAN_SLUG);
+  const checkoutAttributes = checkoutTrackingAttributes(BRAZILIAN_ROUTE);
+
+  return `${organizerPageStart("pt-BR", BRAZILIAN_URL, title, description)}
+  <header class="site-header"><nav class="container site-nav" aria-label="Navegação principal">
+    <a class="brand" href="/"><img src="/foldora-logo-32.png" alt="" width="32" height="32">Foldora AI</a>
+    <div class="nav-links"><a href="#etapas">Como funciona</a><a href="#formatos">Formatos</a><a href="#duvidas">Dúvidas</a><a href="/ai-file-organizer/" lang="en" hreflang="en">English</a><a href="/${FRENCH_ROUTE}/" lang="fr" hreflang="fr">Français</a><a href="/${GERMAN_ROUTE}/" lang="de" hreflang="de">Deutsch</a></div>
+    <a class="mobile-menu" href="/ai-file-organizer/" lang="en" hreflang="en">English</a>
+    <a class="nav-cta" href="${checkout}" ${checkoutAttributes}>Comprar Foldora</a>
+  </nav></header>
+  <div class="container breadcrumbs" aria-label="Caminho de navegação"><a href="/">Início (em inglês)</a> / <span aria-current="page">Organizador de arquivos com IA</span></div>
+  <section class="hero"><div class="container">
+    <div class="eyebrow">IA local para Windows 10, Windows 11 e macOS</div>
+    <h1>Organizador de arquivos com IA para Windows e Mac</h1>
+    <p class="lede">${escapeHtml(description)}</p>
+    <p><strong>O aplicativo está disponível apenas em inglês.</strong> Isso inclui a interface e os nomes que o Foldora sugere para pastas e categorias. A compra e a ativação também são em inglês.</p>
+    <div class="hero-cta"><a class="button" href="${checkout}" ${checkoutAttributes}>Comprar Foldora por ${price}</a><p>Licença individual, pagamento único, sem assinatura. <a href="/docs/install/">Instalação e ativação (em inglês)</a></p></div>
+  </div></section>
+  <main class="container">
+    <section class="answer"><h2>Visão geral</h2>
+      <p>Se a pasta Downloads está cheia de arquivos como <code>download.pdf</code> e <code>download (1).pdf</code>, o Foldora pode usar o texto que consegue ler para sugerir nomes mais claros e pastas de destino. A prévia mostra o caminho atual e o proposto para cada arquivo. Você decide quais mudanças aplicar.</p>
+      <p>A análise é feita no seu computador. Você precisa de internet para comprar, baixar e ativar o Foldora e para as verificações periódicas da licença.</p>
+    </section>
+    <section id="etapas"><h2>Como funciona o Foldora?</h2>
+      <ol>
+        <li>Escolha uma pasta. Por padrão, o Foldora inclui as subpastas. Desmarque essa opção se quiser organizar só o primeiro nível.</li>
+        <li>Selecione <span lang="en">AI Content</span> para analisar nomes e conteúdo legível, <span lang="en">Type</span> para agrupar por categoria e extensão ou <span lang="en">Date</span> para separar por ano e mês da última alteração.</li>
+        <li>Confira na prévia os nomes e as pastas sugeridos. Se tiver dúvida, abra o arquivo original antes de decidir.</li>
+        <li>Confirme as alterações que deseja aplicar. Antes de mover muitos arquivos, faça uma cópia de segurança separada.</li>
+      </ol>
+      <figure class="evidence-media"><img src="/evidence/foldora-demo.png" alt="Pastas e nomes atuais à esquerda e sugestões do Foldora à direita" width="1902" height="918" loading="lazy" style="display:block;width:100%;height:auto"><figcaption>Prévia das alterações na interface em inglês do Foldora.</figcaption></figure>
+    </section>
+    <section><h2>Exemplos na pasta Downloads</h2>
+      <div class="grid">
+        <article class="card"><h3>Separar um extrato de uma receita</h3><p>Os dois arquivos têm a extensão PDF. O modo <span lang="en">AI Content</span> pode sugerir pastas diferentes com base no texto disponível. Se o documento começar com uma capa, confira se a sugestão faz sentido.</p></article>
+        <article class="card"><h3>Organizar faturas por mês</h3><p>Você alterou em abril uma fatura de março. O modo <span lang="en">Date</span> usa abril. Se você precisa arquivar a fatura pelo mês de emissão, confira a data no documento antes de aprovar a mudança.</p></article>
+      </div>
+    </section>
+    <section id="formatos"><h2>Quais arquivos o Foldora consegue analisar?</h2>
+      <p>O Foldora processa até 1.000 arquivos compatíveis por vez. Entre os formatos aceitos estão PDF, DOCX, TXT, XLSX, CSV, PPT, PPTX, PNG, JPG, GIF, WEBP e ZIP. A análise varia conforme o formato. O Foldora pode classificar um arquivo ZIP sem ler cada documento dentro dele.</p>
+      <p>O Foldora não lê o conteúdo de arquivos maiores que 8 MiB. Em PDFs, analisa no máximo as três primeiras páginas. Se houver pouco texto incorporado, pode tentar reconhecer o texto da primeira página localmente.</p>
+      <a href="/docs/supported-file-types/">Ver formatos e limites (em inglês)</a>
+    </section>
+    <section id="duvidas"><h2>Perguntas frequentes</h2>
+      <article class="faq"><h3>Posso organizar arquivos com nomes em português?</h3><p>O Foldora pode examinar arquivos com nomes em português. As sugestões de pastas e categorias são em inglês. A qualidade da análise de textos em português ainda não foi verificada. Comece com uma pasta pequena e confira as sugestões.</p></article>
+      <article class="faq"><h3>O Foldora organiza novos downloads automaticamente?</h3><p>Você inicia cada análise. O Foldora não monitora a pasta continuamente. Para organizar os novos downloads, selecione a pasta e inicie outra análise.</p></article>
+      <article class="faq"><h3>Em quais computadores posso usar o Foldora?</h3><p>O Foldora funciona no Windows 10 e 11 e no macOS em Macs com processador Intel ou Apple Silicon.</p></article>
+    </section>
+    <section><h2>Outros idiomas e guias</h2><div class="related"><a href="/ai-file-organizer/" lang="en" hreflang="en">English</a><a href="/${FRENCH_ROUTE}/" lang="fr" hreflang="fr">Français</a><a href="/${GERMAN_ROUTE}/" lang="de" hreflang="de">Deutsch</a><a href="/docs/privacy/">Privacidade (em inglês)</a><a href="/docs/troubleshooting/">Ajuda (em inglês)</a></div></section>
+    <section class="cta"><h2>Foldora para Windows e Mac</h2><p>A licença individual custa ${price} em pagamento único. Após a compra pelo Gumroad, você recebe o link para baixar o aplicativo e a licença. O aplicativo está em inglês.</p><a class="button" href="${checkout}" ${checkoutAttributes}>Comprar Foldora por ${price}</a></section>
+  </main>
+  <footer><div class="container"><div class="footer-inner"><a class="brand" href="/"><img src="/foldora-logo-32.png" alt="" width="32" height="32">Foldora AI</a><a class="publisher" href="https://computoraai.com/">Por Computora AI</a><div class="footer-links"><a href="/docs/privacy/">Privacidade (em inglês)</a><button type="button" class="footer-privacy-settings" data-foldora-privacy-open>Preferências de privacidade</button></div><a href="mailto:${escapeHtml(site.supportEmail)}">${escapeHtml(site.supportEmail)}</a></div></div><nav aria-label="Informações legais em inglês"><a href="/legal/licensing/">Licenciamento</a> &middot; <a href="/legal/terms/">Termos de uso</a> &middot; <a href="/legal/privacy/">Privacidade</a> &middot; <a href="/legal/refunds/">Reembolsos</a></nav></footer>
+  ${TAWK_LOADER_TAG}
+</body>
+</html>`;
 }
 
 function renderGermanAiFileOrganizer(): string {
@@ -1227,7 +1295,7 @@ function renderGermanAiFileOrganizer(): string {
       <article class="faq"><h3>Sortiert Foldora neue Downloads automatisch?</h3><p>Sie starten jeden Durchlauf selbst. Wenn jede neue Datei sofort nach einer festen Regel verschoben werden soll, eignet sich ein Programm mit kontinuierlicher Ordnerüberwachung besser.</p></article>
       <article class="faq"><h3>Auf welchen Computern läuft Foldora?</h3><p>Foldora unterstützt Windows 10 und 11 sowie macOS auf Macs mit Intel-Prozessor oder Apple Silicon.</p></article>
     </section>
-    <section><h2>Weiterführende Informationen</h2><div class="related"><a href="/ai-file-organizer/" lang="en" hreflang="en">English</a><a href="/${FRENCH_ROUTE}/" lang="fr" hreflang="fr">Français</a><a href="/docs/privacy/">Datenschutz (Englisch)</a><a href="/docs/troubleshooting/">Hilfe (Englisch)</a></div></section>
+    <section><h2>Weiterführende Informationen</h2><div class="related"><a href="/ai-file-organizer/" lang="en" hreflang="en">English</a><a href="/${FRENCH_ROUTE}/" lang="fr" hreflang="fr">Français</a><a href="/${BRAZILIAN_ROUTE}/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="/docs/privacy/">Datenschutz (Englisch)</a><a href="/docs/troubleshooting/">Hilfe (Englisch)</a></div></section>
     <section class="cta"><h2>Foldora für Windows und Mac</h2><p>Sie zahlen einmalig ${price} für die Einzellizenz. Nach dem Kauf bei Gumroad erhalten Sie den Download und Ihre Lizenz. Kauf und Aktivierung erfolgen auf Englisch.</p><a class="button" href="${checkout}" ${checkoutAttributes}>Foldora kaufen – ${price}</a></section>
   </main>
   <footer><div class="container"><div class="footer-inner"><a class="brand" href="/"><img src="/foldora-logo-32.png" alt="" width="32" height="32">Foldora AI</a><a class="publisher" href="https://computoraai.com/">Von Computora AI</a><div class="footer-links"><a href="/docs/privacy/">Datenschutz (Englisch)</a><button type="button" class="footer-privacy-settings" data-foldora-privacy-open>Datenschutzeinstellungen</button></div><a href="mailto:${escapeHtml(site.supportEmail)}">${escapeHtml(site.supportEmail)}</a></div></div><nav aria-label="Rechtliche Hinweise auf Englisch"><a href="/legal/licensing/">Lizenzbedingungen</a> &middot; <a href="/legal/terms/">Nutzungsbedingungen</a> &middot; <a href="/legal/privacy/">Datenschutz</a> &middot; <a href="/legal/refunds/">Rückerstattungen</a></nav></footer>
@@ -1283,7 +1351,7 @@ function renderFrenchAiFileOrganizer(): string {
     </section>
     <section><h2>Foldora, règles automatiques ou classement manuel ?</h2><p>Choisissez selon la régularité de vos fichiers et le niveau de contrôle souhaité.</p><div class="table-wrap"><table><thead><tr><th>Approche</th><th>Adaptée à</th><th>Limite</th></tr></thead><tbody><tr><th>Foldora</th><td>Dossiers mélangés dont les noms ou contenus donnent des indices</td><td>Suggestions à vérifier ; analyse variable selon le format</td></tr><tr><th>Outil à règles</th><td>Critères exacts à appliquer régulièrement</td><td>Règles à créer et à entretenir</td></tr><tr><th>Classement manuel</th><td>Petit nombre de fichiers occasionnels</td><td>Chaque nouveau fichier demande du temps</td></tr></tbody></table></div></section>
     <section id="questions"><h2>Questions fréquentes</h2>${faqs.map(([question, answer]) => `<article class="faq"><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`).join("")}</section>
-    <section><h2>Pour aller plus loin</h2><div class="related"><a href="/${FRENCH_INSTALL_ROUTE}/">Guide d’installation et d’activation</a><a href="/docs/supported-file-types/" lang="en">Formats pris en charge (en anglais)</a><a href="/docs/privacy/" lang="en">Confidentialité (en anglais)</a><a href="/ai-file-organizer/" hreflang="en">Lire ce guide en anglais</a><a href="/${GERMAN_ROUTE}/" lang="de" hreflang="de">Deutsch</a></div></section>
+    <section><h2>Pour aller plus loin</h2><div class="related"><a href="/${FRENCH_INSTALL_ROUTE}/">Guide d’installation et d’activation</a><a href="/docs/supported-file-types/" lang="en">Formats pris en charge (en anglais)</a><a href="/docs/privacy/" lang="en">Confidentialité (en anglais)</a><a href="/ai-file-organizer/" hreflang="en">Lire ce guide en anglais</a><a href="/${GERMAN_ROUTE}/" lang="de" hreflang="de">Deutsch</a><a href="/${BRAZILIAN_ROUTE}/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></div></section>
     <section class="cta"><h2>Prêt à vérifier vos propres fichiers ?</h2><p>Commencez par un petit dossier, examinez les suggestions, puis décidez des modifications à appliquer. L'achat, les instructions de téléchargement et l'activation de la licence sont en anglais.</p><a class="button" href="${checkout}" ${checkoutAttributes}>Acheter Foldora — ${escapeHtml(product.price.display)} (paiement en anglais)</a></section>
   </main>
   <footer><div class="container"><div class="footer-inner"><a class="brand" href="/"><img src="/foldora-logo-32.png" alt="" width="32" height="32">Foldora AI</a><a class="publisher" href="https://computoraai.com/">Par Computora AI</a><div class="footer-links"><a href="/ai-file-organizer/" hreflang="en">Version anglaise</a><a href="/docs/privacy/" lang="en">Confidentialité (en anglais)</a><a href="/docs/troubleshooting/" lang="en">Assistance (en anglais)</a><button type="button" class="footer-privacy-settings" data-foldora-privacy-open>Préférences de confidentialité</button></div><a href="mailto:${escapeHtml(site.supportEmail)}">${escapeHtml(site.supportEmail)}</a></div></div><nav aria-label="Product policies"><a href="/legal/licensing/">Licensing</a> &middot; <a href="/legal/terms/">Terms of Service</a> &middot; <a href="/legal/privacy/">Privacy Policy</a> &middot; <a href="/legal/refunds/">Refund Policy</a></nav></footer>
@@ -1607,6 +1675,7 @@ function writeSitemap(): void {
       .map((page) => ({ route: page.route, updatedAt: page.updatedAt })),
     { route: FRENCH_ROUTE, updatedAt: FRENCH_PURCHASE_UPDATED_AT },
     { route: GERMAN_ROUTE, updatedAt: "2026-12-26" },
+    { route: BRAZILIAN_ROUTE, updatedAt: "2026-12-26" },
     { route: FRENCH_INSTALL_ROUTE, updatedAt: FRENCH_PURCHASE_UPDATED_AT },
     ...supportPages
       .filter((page) => page.indexable && !page.canonicalTarget)
@@ -1717,6 +1786,7 @@ for (const page of seoPages) {
 
 writeRoute(FRENCH_ROUTE, renderFrenchAiFileOrganizer());
 writeRoute(GERMAN_ROUTE, renderGermanAiFileOrganizer());
+writeRoute(BRAZILIAN_ROUTE, renderBrazilianAiFileOrganizer());
 writeRoute(FRENCH_INSTALL_ROUTE, renderFrenchInstallGuide());
 
 for (const page of supportPages) {

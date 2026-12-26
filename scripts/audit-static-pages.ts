@@ -67,6 +67,7 @@ for (const url of urls) {
   }
 
   const html = read(filePath);
+  const brazilian = route === "/pt-br/organizador-de-arquivos-com-ia/";
   const german = route === "/de/dateien-mit-ki-sortieren/";
   const french = route === "/fr/organisateur-fichiers-ia/" || route === "/fr/installation-activation/";
   const privacyConsentCount = (html.match(/src=["']\/privacy-consent\.js["']/g) ?? []).length;
@@ -105,7 +106,7 @@ for (const url of urls) {
   if (author !== "Foldora AI") {
     errors.push(`${route}: missing author metadata`);
   }
-  const ownLanguage = german ? "de" : french ? "fr" : "en";
+  const ownLanguage = brazilian ? "pt-BR" : german ? "de" : french ? "fr" : "en";
   const selfAlternate = [...html.matchAll(/<link\b[^>]*>/gi)].some(([tag]) =>
     getAttribute(tag, /\brel=["']([^"']+)["']/i) === "alternate" &&
     getAttribute(tag, /\bhreflang=["']([^"']+)["']/i) === ownLanguage &&
@@ -122,6 +123,9 @@ for (const url of urls) {
   }
   if (route === "/docs/install/" && !html.includes('<link rel="alternate" hreflang="fr" href="https://foldoraai.com/fr/installation-activation/">')) {
     errors.push(`${route}: missing French installation alternate link`);
+  }
+  if (brazilian && !html.includes('<html lang="pt-BR">')) {
+    errors.push(`${route}: missing Brazilian Portuguese document language`);
   }
   if (german && !html.includes('<html lang="de">')) {
     errors.push(`${route}: missing German document language`);
@@ -189,6 +193,8 @@ for (const url of urls) {
   ) {
     for (const requiredHeading of route === "/fr/installation-activation/"
       ? ["Avant de commencer", "Configuration et installation", "Premier classement", "Besoin d’aide ?", "Retour au produit"]
+      : brazilian
+      ? ["Visão geral", "Como funciona o Foldora?", "Exemplos na pasta Downloads", "Perguntas frequentes", "Outros idiomas e guias"]
       : german
       ? ["Auf einen Blick", "Wie funktioniert Foldora?", "Beispiele aus dem Downloadordner", "Häufige Fragen", "Weiterführende Informationen"]
       : french
