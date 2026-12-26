@@ -11,14 +11,14 @@ const products = [
   {
     id: "cleanora",
     name: "Cleanora AI",
-    description: "Sorts files into folders to clean up Windows directories.",
+    description: "Sort Windows downloads by file type and date, with a preview of each move.",
     url: "https://cleanoraai.com/",
     icon: "https://cleanoraai.com/icon-192.png",
   },
   {
     id: "galoria",
     name: "Galoria AI",
-    description: "Organizes photos locally on Windows.",
+    description: "Sort screenshots and camera photos into folders using image analysis on Windows.",
     url: "https://galoriaai.com/",
     icon: "https://galoriaai.com/icon-192.png",
   },
