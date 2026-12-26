@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { homepageFaqs } from "../src/content/homepageFaqs";
 import { syncHomepageFaqs } from "./sync-homepage-faqs";
-import { comparisonListSchema, homepageSchema } from "../src/lib/seo";
+import { comparisonListSchema, homepageSchema, socialImage } from "../src/lib/seo";
 
 import { categories } from "../src/content/categories";
 import { docs } from "../src/content/docs";
@@ -20,8 +20,6 @@ const SITE_URL = site.url;
 const BUNDLE_URL = "https://computora.gumroad.com/l/computoraai";
 const OUTPUT_DIR = path.resolve("public");
 const SOCIAL_IMAGE_SOURCE = path.resolve("src/assets/foldora-demo.png");
-const SOCIAL_IMAGE_PATH = "/foldora-social-preview.png";
-const SOCIAL_IMAGE_URL = `${SITE_URL}${SOCIAL_IMAGE_PATH}`;
 const FRENCH_ROUTE = "fr/organisateur-fichiers-ia";
 const GERMAN_SLUG = "dateien-mit-ki-sortieren";
 const GERMAN_ROUTE = `de/${GERMAN_SLUG}`;
@@ -373,7 +371,7 @@ function schemaForPage(page: SeoPage): object {
         description: page.description,
         dateModified: page.updatedAt,
         inLanguage: "en",
-        image: SOCIAL_IMAGE_URL,
+        image: socialImage.url,
         author: { "@id": `${SITE_URL}/#organization` },
         publisher: { "@id": `${SITE_URL}/#organization` },
         isPartOf: { "@id": `${SITE_URL}/#website` },
@@ -408,7 +406,7 @@ function schemaForPage(page: SeoPage): object {
               url: `${SITE_URL}/`,
               applicationCategory: "UtilitiesApplication",
               operatingSystem: product.platforms.supported.join(", "),
-              image: SOCIAL_IMAGE_URL,
+              image: socialImage.url,
               description:
                 "Foldora organizes and renames messy folders with local AI and a preview step before changes are applied.",
               featureList: product.claims,
@@ -478,7 +476,7 @@ function basicSchema(
         description,
         dateModified,
         inLanguage: "en",
-        image: SOCIAL_IMAGE_URL,
+        image: socialImage.url,
         isPartOf: { "@id": `${SITE_URL}/#website` },
       },
       {
@@ -728,7 +726,7 @@ function renderMainPage(page: SeoPage): string {
   <title>${escapeHtml(page.title)} | Foldora</title>
   <meta name="description" content="${escapeHtml(page.description)}">
   <meta name="robots" content="${robots}">
-  <meta name="author" content="Foldora AI">
+  <meta name="author" content="${escapeHtml(site.name)}">
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" hrefLang="en" href="${canonical}">${page.route === "ai-file-organizer" ? `
   <link rel="alternate" hreflang="fr" href="${FRENCH_URL}">
@@ -740,18 +738,18 @@ function renderMainPage(page: SeoPage): string {
   <meta property="og:title" content="${escapeHtml(page.title)}">
   <meta property="og:description" content="${escapeHtml(page.description)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:site_name" content="Foldora AI">
-  <meta property="og:image" content="${SOCIAL_IMAGE_URL}">
-  <meta property="og:image:alt" content="${escapeHtml(page.title)} — Foldora AI">
-  <meta property="og:image:width" content="1902">
-  <meta property="og:image:height" content="918">
+  <meta property="og:site_name" content="${escapeHtml(site.name)}">
+  <meta property="og:image" content="${socialImage.url}">
+  <meta property="og:image:alt" content="${escapeHtml(page.title)} — ${escapeHtml(site.name)}">
+  <meta property="og:image:width" content="${socialImage.width}">
+  <meta property="og:image:height" content="${socialImage.height}">
   <meta property="og:image:type" content="image/png">
   <meta property="og:locale" content="en_US">
 ${articlePage ? `  <meta property="article:modified_time" content="${page.updatedAt}">` : ""}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(page.title)}">
   <meta name="twitter:description" content="${escapeHtml(page.description)}">
-  <meta name="twitter:image" content="${SOCIAL_IMAGE_URL}">
+  <meta name="twitter:image" content="${socialImage.url}">
   <meta name="twitter:url" content="${canonical}">
   <script type="application/ld+json">${schema}</script>
 ${analyticsHead()}
@@ -1027,7 +1025,7 @@ function renderToolsHub(): string {
   <title>${title} | Foldora</title>
   <meta name="description" content="${description}">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-  <meta name="author" content="Foldora AI">
+  <meta name="author" content="${escapeHtml(site.name)}">
   <link rel="canonical" href="${url}">
   <link rel="alternate" hreflang="en" href="${url}">
   <link rel="icon" href="/favicon.ico">
@@ -1036,17 +1034,17 @@ function renderToolsHub(): string {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${url}">
-  <meta property="og:site_name" content="Foldora AI">
-  <meta property="og:image" content="${SOCIAL_IMAGE_URL}">
+  <meta property="og:site_name" content="${escapeHtml(site.name)}">
+  <meta property="og:image" content="${socialImage.url}">
   <meta property="og:image:alt" content="Foldora desktop organization preview">
-  <meta property="og:image:width" content="1902">
-  <meta property="og:image:height" content="918">
+  <meta property="og:image:width" content="${socialImage.width}">
+  <meta property="og:image:height" content="${socialImage.height}">
   <meta property="og:image:type" content="image/png">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
-  <meta name="twitter:image" content="${SOCIAL_IMAGE_URL}">
+  <meta name="twitter:image" content="${socialImage.url}">
   <meta name="twitter:url" content="${url}">
   <script type="application/ld+json">${schema}</script>
 ${analyticsHead()}
@@ -1155,7 +1153,7 @@ function organizerPageStart(language: "fr" | "de" | "pt-BR", url: string, title:
   <title>${escapeHtml(title)} | Foldora</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-  <meta name="author" content="Foldora AI">
+  <meta name="author" content="${escapeHtml(site.name)}">
   <link rel="canonical" href="${url}">
   <link rel="alternate" hreflang="fr" href="${FRENCH_URL}">
   <link rel="alternate" hreflang="de" href="${GERMAN_URL}">
@@ -1166,15 +1164,15 @@ function organizerPageStart(language: "fr" | "de" | "pt-BR", url: string, title:
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:site_name" content="Foldora AI">
-  <meta property="og:image" content="${SOCIAL_IMAGE_URL}">
+  <meta property="og:site_name" content="${escapeHtml(site.name)}">
+  <meta property="og:image" content="${socialImage.url}">
   <meta property="og:image:alt" content="${imageAlt[language]}">
   <meta property="og:image:type" content="image/png">
   <meta property="og:locale" content="${locale[language]}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="twitter:image" content="${SOCIAL_IMAGE_URL}">
+  <meta name="twitter:image" content="${socialImage.url}">
   <meta name="twitter:url" content="${url}">
   <script type="application/ld+json">${schema}</script>
 ${analyticsHead()}
@@ -1384,7 +1382,7 @@ function renderFrenchInstallGuide(): string {
   <title>${escapeHtml(title)} | Foldora</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-  <meta name="author" content="Foldora AI">
+  <meta name="author" content="${escapeHtml(site.name)}">
   <link rel="canonical" href="${FRENCH_INSTALL_URL}">
   <link rel="alternate" hreflang="fr" href="${FRENCH_INSTALL_URL}">
   <link rel="alternate" hreflang="en" href="${SITE_URL}/docs/install/">
@@ -1393,15 +1391,15 @@ function renderFrenchInstallGuide(): string {
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${FRENCH_INSTALL_URL}">
-  <meta property="og:site_name" content="Foldora AI">
-  <meta property="og:image" content="${SOCIAL_IMAGE_URL}">
+  <meta property="og:site_name" content="${escapeHtml(site.name)}">
+  <meta property="og:image" content="${socialImage.url}">
   <meta property="og:image:alt" content="Aperçu de Foldora AI">
   <meta property="og:image:type" content="image/png">
   <meta property="og:locale" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="twitter:image" content="${SOCIAL_IMAGE_URL}">
+  <meta name="twitter:image" content="${socialImage.url}">
   <meta name="twitter:url" content="${FRENCH_INSTALL_URL}">
   <script type="application/ld+json">${schema}</script>
 ${analyticsHead()}
@@ -1522,7 +1520,7 @@ function renderSupportPage(page: SupportPage): string {
   <title>${escapeHtml(page.title)} | Foldora</title>
   <meta name="description" content="${escapeHtml(metaDescription)}">
   <meta name="robots" content="${robots}">
-  <meta name="author" content="Foldora AI">
+  <meta name="author" content="${escapeHtml(site.name)}">
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" hrefLang="en" href="${canonical}">
 ${isInstallGuide ? `  <link rel="alternate" hreflang="fr" href="${FRENCH_INSTALL_URL}">` : ""}
@@ -1532,16 +1530,16 @@ ${isInstallGuide ? `  <link rel="alternate" hreflang="fr" href="${FRENCH_INSTALL
   <meta property="og:title" content="${escapeHtml(page.title)}">
   <meta property="og:description" content="${escapeHtml(metaDescription)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:site_name" content="Foldora AI">
-  <meta property="og:image" content="${SOCIAL_IMAGE_URL}">
+  <meta property="og:site_name" content="${escapeHtml(site.name)}">
+  <meta property="og:image" content="${socialImage.url}">
   <meta property="og:image:alt" content="Foldora AI previewing a file organization plan">
-  <meta property="og:image:width" content="1902">
-  <meta property="og:image:height" content="918">
+  <meta property="og:image:width" content="${socialImage.width}">
+  <meta property="og:image:height" content="${socialImage.height}">
   <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(page.title)}">
   <meta name="twitter:description" content="${escapeHtml(metaDescription)}">
-  <meta name="twitter:image" content="${SOCIAL_IMAGE_URL}">
+  <meta name="twitter:image" content="${socialImage.url}">
   <meta name="twitter:url" content="${canonical}">
   <script type="application/ld+json">${schema}</script>
 ${analyticsHead()}
@@ -1605,7 +1603,7 @@ function renderCategoryPage(slug: string): string {
   <title>${escapeHtml(category.title)} | Foldora</title>
   <meta name="description" content="${escapeHtml(metaDescription)}">
   <meta name="robots" content="${categoryRobots}">
-  <meta name="author" content="Foldora AI">
+  <meta name="author" content="${escapeHtml(site.name)}">
   <link rel="canonical" href="${categoryCanonical}">
   <link rel="alternate" hrefLang="en" href="${categoryCanonical}">
   <link rel="icon" href="/favicon.ico">
@@ -1614,16 +1612,16 @@ function renderCategoryPage(slug: string): string {
   <meta property="og:title" content="${escapeHtml(category.title)}">
   <meta property="og:description" content="${escapeHtml(metaDescription)}">
   <meta property="og:url" content="${categoryCanonical}">
-  <meta property="og:site_name" content="Foldora AI">
-  <meta property="og:image" content="${SOCIAL_IMAGE_URL}">
+  <meta property="og:site_name" content="${escapeHtml(site.name)}">
+  <meta property="og:image" content="${socialImage.url}">
   <meta property="og:image:alt" content="Foldora AI previewing a file organization plan">
-  <meta property="og:image:width" content="1902">
-  <meta property="og:image:height" content="918">
+  <meta property="og:image:width" content="${socialImage.width}">
+  <meta property="og:image:height" content="${socialImage.height}">
   <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(category.title)}">
   <meta name="twitter:description" content="${escapeHtml(metaDescription)}">
-  <meta name="twitter:image" content="${SOCIAL_IMAGE_URL}">
+  <meta name="twitter:image" content="${socialImage.url}">
   <meta name="twitter:url" content="${categoryCanonical}">
   <script type="application/ld+json">${schema}</script>
 ${analyticsHead()}
@@ -1771,7 +1769,7 @@ ${featured}
 function writeSocialPreview(): void {
   fs.copyFileSync(
     SOCIAL_IMAGE_SOURCE,
-    path.join(OUTPUT_DIR, SOCIAL_IMAGE_PATH.slice(1)),
+    path.join(OUTPUT_DIR, socialImage.path.slice(1)),
   );
 }
 

@@ -1,3 +1,5 @@
+import { site } from "@/config/product";
+import { socialImage } from "@/lib/seo";
 import { Helmet } from "react-helmet-async";
 
 interface SeoHeadProps {
@@ -16,7 +18,7 @@ const SeoHead = ({
   title,
   description,
   canonical,
-  image = "https://foldoraai.com/foldora-social-preview.png",
+  image = socialImage.url,
   robots = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
   type = "website",
   publishedTime,
@@ -29,19 +31,19 @@ const SeoHead = ({
 
       <meta name="description" content={description} />
       <meta name="robots" content={robots} />
-      <meta name="author" content="Foldora AI" />
+      <meta name="author" content={site.name} />
 
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
-      <meta property="og:image:alt" content={`${title} — Foldora AI`} />
-      <meta property="og:image:width" content="1902" />
-      <meta property="og:image:height" content="918" />
+      <meta property="og:image:alt" content={`${title} — ${site.name}`} />
+      <meta property="og:image:width" content={socialImage.width} />
+      <meta property="og:image:height" content={socialImage.height} />
       <meta property="og:image:type" content="image/png" />
       <meta property="og:type" content={type} />
       <meta property="og:locale" content="en_US" />
       {canonical && <meta property="og:url" content={canonical} />}
-      <meta property="og:site_name" content="Foldora AI" />
+      <meta property="og:site_name" content={site.name} />
       {type === "article" && publishedTime && (
         <meta property="article:published_time" content={publishedTime} />
       )}

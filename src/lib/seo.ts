@@ -1,6 +1,14 @@
 import { absoluteUrl, product, site } from "@/config/product";
 import type { SeoPage } from "@/content/seoPages";
 
+const socialImagePath = "/foldora-social-preview.png";
+export const socialImage = {
+  path: socialImagePath,
+  url: site.url + socialImagePath,
+  width: "1902",
+  height: "918",
+};
+
 export function comparisonListSchema(page: SeoPage) {
   if (page.route !== "best-file-organizer-windows") return [];
 
@@ -70,7 +78,7 @@ export function softwareApplicationSchema() {
     url: `${site.url}/`,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: product.platforms.supported.join(", "),
-    image: `${site.url}/foldora-social-preview.png`,
+    image: socialImage.url,
     description: homepageMetadata.description,
     featureList: product.claims,
     offers: {
@@ -93,7 +101,7 @@ export function homepagePageSchema() {
     description: homepageMetadata.description,
     isPartOf: { "@id": `${site.url}/#website` },
     about: { "@id": `${site.url}/#software` },
-    primaryImageOfPage: `${site.url}/foldora-social-preview.png`,
+    primaryImageOfPage: socialImage.url,
     inLanguage: "en",
   };
 }
