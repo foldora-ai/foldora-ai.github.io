@@ -2180,6 +2180,9 @@ export const seoPages: SeoPage[] = [
         "Foldora is best for a selected folder with mixed or inconsistent files when you want suggestions without building rules. Its limitations are deliberate: it does not continuously watch folders, suggestions need human review, supported content analysis varies by file type, and its in-app undo targets the latest completed organization when the operation log is available.",
         "Hazel is best when you can define repeatable conditions and want them to run automatically on a Mac. It requires rule setup and maintenance. Its preview checks whether rule conditions match a selected item rather than showing a complete action result, and its Revert command covers certain file changes but not actions such as copy, sync, upload, imports, or automations.",
     ],
+    contextualLinks: [
+      { before: "To see what happens during a single Windows run, see Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " In the test, invoice.txt moved under organized_folder/Finance/Invoices. Check the proposed name before approving a batch. New arrivals need another run." },
+    ],
     steps: [
         "Choose by platform first: use Foldora on Windows or macOS; use current Hazel 6 on macOS 13 or later.",
         "Choose by workflow: Foldora for a reviewed cleanup run, or Hazel for recurring rules on watched folders.",
@@ -2401,6 +2404,7 @@ export const seoPages: SeoPage[] = [
     "docs/how-it-works"
   ],
   "contextualLinks": [
+    { before: "Compare a fixed matching rule with Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " The sample invoice was a text file. Its move to Finance/Invoices gives you a destination to check in the preview, but says little about a scanned PDF with a blank cover page." },
     {
       "before": "Check the ",
       "anchor": "supported formats and analysis limits",
@@ -2524,6 +2528,7 @@ export const seoPages: SeoPage[] = [
     "clean-downloads-folder"
   ],
   "contextualLinks": [
+    { before: "If the task ends with filing, see Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " After review, the invoice landed in organized_folder/Finance/Invoices. If a colleague must approve payment or a ledger needs updating, those steps require a separate workflow." },
     {
       "before": "For OneDrive or Dropbox files, distinguish ",
       "anchor": "local copies from cloud-provider integration",
@@ -2548,6 +2553,9 @@ export const seoPages: SeoPage[] = [
     problem: [
       "Manual filing gives direct control but repeats the same decisions for every file. Over time, people postpone cleanup or apply inconsistent names and destinations.",
       "Automation reduces repeated actions but introduces assumptions. A preview and an exception queue preserve control without requiring every file to be handled from scratch.",
+    ],
+    contextualLinks: [
+      { before: "Before handing over a folder, compare your filing choices with Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " Foldora renamed recipe.txt and moved it under organized_folder/Personal/Recipes. If another document links to the old path, check the proposed rename and move before approving." },
     ],
     steps: [
       "Identify repeated decisions that can be automated safely.",
@@ -2893,6 +2901,9 @@ export const seoPages: SeoPage[] = [
       "Foldora centers the person in each organization run: choose a folder, inspect proposed destinations and names, then apply approved changes. That is useful for periodic cleanup and ambiguous collections where context needs a final human decision.",
       "NudgeFile currently presents itself as a Windows organizer that watches folders, renames files, routes documents, detects duplicates, and automates workflows with local AI. Monitoring can reduce repeated intake work, but it also makes rule scope, history, duplicate handling, and recovery important evaluation criteria.",
     ],
+    contextualLinks: [
+      { before: "For a batch you can inspect before moving, see Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " Both text files changed names and folders but retained their original sizes and hashes. Check the proposed paths yourself, especially if you also need to detect duplicates." },
+    ],
     steps: [
       "Decide whether the target is a one-time backlog, periodic review, or an always-monitored intake folder.",
       "Compare the current platform requirements, supported formats, content-analysis behavior, exclusions, and duplicate criteria.",
@@ -2995,6 +3006,7 @@ if (sortioBase) {
         "Sortio says every sort has a preview and undo history, and its Spaces can watch folders and auto-sort on file changes. In its default hosted-AI mode, filenames and metadata go to Sortio's chosen provider; file contents are sent if a content-based feature is enabled. It also offers local Ollama mode and bring-your-own-key providers. Using your own remote provider is different from keeping all processing on-device. Check the selected mode before processing sensitive files.",
       ],
       contextualLinks: [
+        { before: "For the result after approval, see Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " Both synthetic files kept their original sizes and hashes after moving into different folders. Compare the proposed paths on a copy of your own backlog before enabling any recurring automation." },
         { before: "Verify current Sortio offers on its ", anchor: "official pricing page", href: "https://www.getsortio.com/pricing", after: ", and check its download page for platform installers." },
         { before: "Read Sortio's ", anchor: "security and processing documentation", href: "https://www.getsortio.com/docs/security", after: " for the distinction between hosted AI, local Ollama, and an external provider." },
         { before: "For Foldora, review the ", anchor: "supported formats and analysis limits", href: "/docs/supported-file-types/", after: " before buying." },
@@ -3048,6 +3060,9 @@ if (sortioBase) {
       problem: [
         "A Sortio alternative should be compared on more than feature count. Check platform support, whether content is read, where analysis occurs, and whether you can inspect every destination before changes are applied.",
         "For Windows cleanup, Foldora focuses on a smaller promise: local organization with clear proposed destinations, exclusions, conflict checks, and a human approval step.",
+      ],
+      contextualLinks: [
+        { before: "If you want to review filenames as well as folders, see Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " The test moved and renamed recipe.txt under organized_folder/Personal/Recipes. For a scan, check the preview carefully because the first page may contain too little text." },
       ],
       steps: ["Decide whether you need review-first cleanup or recurring prompt automation across devices.", "Confirm whether filenames and metadata are enough for your workflow.", "Review proposed destinations, collision handling, exclusions, and undo.", "Start with a copied Downloads or project folder before a full archive."],
       examples: [
@@ -3169,6 +3184,7 @@ seoPages.push(
     "docs/supported-file-types"
   ],
   "contextualLinks": [
+    { before: "For two files with the same extension, see Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " Both inputs were TXT files. One went to Finance/Invoices and the other to Personal/Recipes under organized_folder. Check both proposed paths before applying a similar plan to your own files." },
     {
       "before": "Check the ",
       "anchor": "supported formats and analysis limits",
@@ -3223,6 +3239,9 @@ seoPages.push(
     problem: [
       "A folder gives a file one primary location and works in ordinary File Explorer or Finder. That simplicity helps with handoff and archives, but a document that belongs to several topics may fit only one path unless it is duplicated or linked.",
       "TagSpaces adds color-coded tags, offline search, file previews, notes, and optional local AI chat. Its tags can be appended to filenames or stored in sidecar metadata. That is useful for multi-dimensional browsing, but it introduces a tagging practice and TagSpaces-specific metadata decisions that users should understand before reorganizing a library.",
+    ],
+    contextualLinks: [
+      { before: "For a handoff in File Explorer, see Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " The recipe moved into organized_folder/Personal/Recipes. If you also want to find it by occasion or ingredient, decide whether tags would serve those extra searches better than a single folder path." },
     ],
     steps: [
       "Decide whether other people and ordinary system tools must understand the organization without a dedicated app.",
@@ -3479,6 +3498,29 @@ seoPages.push({
     "Compare previews, rename control, conflicts, exclusions, audit history, undo, and recurring automation.",
     "Run each shortlisted tool on a copied representative folder before committing to a large archive."
   ],
+  evidence: {
+    "title": "Foldora preview and verified file moves",
+    "summary": "Select a copy of a mixed folder in AI Content mode. Check each proposed filename and destination before approval. In an isolated Windows run, Foldora moved and renamed two synthetic text files inside the selected folder. Both retained their original size and SHA-256 hash.",
+    "facts": [
+      {
+        "label": "invoice.txt",
+        "value": "organized_folder/Finance/Invoices"
+      },
+      {
+        "label": "recipe.txt",
+        "value": "organized_folder/Personal/Recipes"
+      }
+    ],
+    "media": [
+      {
+        "kind": "image",
+        "src": "/evidence/foldora-demo.png",
+        "alt": "Foldora showing the current folder structure beside the proposed structure",
+        "caption": "Review screen from a separate session. The proposed folders can differ on your files."
+      }
+    ],
+    "note": "The test covered two TXT files. For PDFs, Foldora samples up to the first three pages and skips content reading above 8 MiB. Check scans and cover pages manually."
+  },
   "examples": [
     {
       "title": "Low-setup mixed folder cleanup",
@@ -3549,6 +3591,7 @@ seoPages.push({
     "alternatives/power-automate"
   ],
   "contextualLinks": [
+    { before: "See ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " for the inputs, results and limits of this check." },
     {
       "before": "Before comparing individual products, decide where analysis and organized files should live with ",
       "anchor": "the local vs cloud AI organizer guide",
@@ -3604,6 +3647,7 @@ seoPages.push({
     "Neither product is a dedicated duplicate-cleanup or continuous-monitoring solution. Foldora's planner can annotate byte-identical files within a selected plan, but that is not a similarity search or a standalone duplicate-review workflow. AI File Sorter's FAQ says duplicate detection is not currently supported. For explicit recurring conditions and actions, a rule-based tool such as File Juggler on Windows may fit better.",
   ],
   contextualLinks: [
+    { before: "Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " show different parts of the Foldora workflow. Use the video to inspect the preview controls and the test to check where the two text files landed after approval." },
     {
       before: "For a format-by-format explanation of Foldora's content-reading limits, see ",
       anchor: "supported file types and analysis limits",
@@ -3944,6 +3988,7 @@ seoPages.push({
     "Foldora's one-time purchase still requires online license activation and periodic validation. Its public checkout listing currently highlights a Windows download and does not establish Mac-specific package or license delivery; Mac buyers should confirm those details with Foldora support before paying."
   ],
   contextualLinks: [
+    { before: "Inspect the scope of Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " Foldora moved and renamed invoice.txt under organized_folder/Finance/Invoices. If the final name must contain an exact supplier ID, verify it in the preview before approving." },
     { before: "For Foldora's supported formats and sampling limits, read ", anchor: "the file-type guide", href: "/docs/supported-file-types/", after: "." },
     { before: "For the individual purchase and license terms, see ", anchor: "Foldora pricing", href: "/#pricing", after: "." }
   ],
@@ -4020,6 +4065,7 @@ seoPages.push({
     "Foldora costs $14.99 once for an individual license. Filex offers 10 organized files free one time, then monthly or annual Premium subscriptions with file allowances. Foldora's public checkout has shown a Windows-labelled delivery; Mac buyers should confirm the Mac package and license route with support before purchasing. Prices and checkout details can change, so check the linked official pages before paying."
   ],
   contextualLinks: [
+    { before: "Follow the original files in Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " After approval, the recipe was under organized_folder/Personal/Recipes on the PC. Its contents matched the original, but a shortcut pointing to the old path may need updating." },
     { before: "For the broader choice beyond these two products, use ", anchor: "the local vs cloud AI organizer checklist", href: "/local-vs-cloud-ai-file-organizer/", after: "." },
     { before: "For Foldora's supported formats and content limits, read ", anchor: "the file-type guide", href: "/docs/supported-file-types/", after: "." },
     { before: "For individual purchase terms and the current offer, see ", anchor: "Foldora pricing", href: "/#pricing", after: "." }
@@ -4085,6 +4131,7 @@ seoPages.push({
     "Control over changes is independent of processing location. Foldora and AI File Sorter document reviewable local plans. Filex documents automatic filing of uploaded copies while originals remain untouched. For any tool, check preview scope, exclusions, conflicts, backup needs, and whether undo can recover a change before applying it to important files."
   ],
   contextualLinks: [
+    { before: "For a concrete local example, see Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " The invoice moved into organized_folder/Finance/Invoices inside the selected folder. If that folder syncs, check the sync client before approving the move." },
     { before: "For Foldora's exact offline and license window, see ", anchor: "the offline AI guide", href: "/blog/offline-ai-file-organizer/", after: "." },
     { before: "For a named cloud-library example, compare ", anchor: "Foldora with Filex AI", href: "/alternatives/filex-ai/", after: "." },
     { before: "For the current individual offer and delivery information, check ", anchor: "Foldora pricing", href: "/#pricing", after: "." }
