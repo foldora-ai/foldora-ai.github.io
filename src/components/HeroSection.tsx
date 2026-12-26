@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2, Eye, ShieldCheck, WifiOff } from "lucide-react";
 
 import InteractiveDemo from "./InteractiveDemo";
-import { checkoutTrackingAttributes, checkoutUrl } from "@/config/product";
+import { checkoutTrackingAttributes, checkoutUrl, product } from "@/config/product";
 import { trackEvent } from "@/lib/analytics";
 
 const trustItems = [
@@ -67,7 +67,7 @@ const HeroSection = () => {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M2 3l9-1v10H2V3zm11-1l9-1v11h-9V2zM2 13h9v10l-9-1V13zm11 0h9v11l-9-1V13z" />
                 </svg>
-                Download for Windows
+                Buy for Windows
               </a>
 
               <a
@@ -79,23 +79,23 @@ const HeroSection = () => {
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-gradient-to-r from-[#111] to-[#222] px-8 py-4 text-lg font-semibold text-white transition-all hover:border-white/20 hover:bg-[#1a1a1a]"
               >
                 <span aria-hidden="true">🍎</span>
-                Download for Mac
+                Buy for Mac
               </a>
 
             </div>
 
             <div className="mt-4 text-sm text-muted-foreground">
-              Windows 10/11 · One-time purchase · No subscription
+              {product.price.display} once on Gumroad · Windows 10/11 or macOS
             </div>
 
             <div className="mt-3 text-sm text-muted-foreground">
-              Checkout on Gumroad.
+              Download Foldora after checkout. Use the license key in your email to activate it.
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
             Using a Mac?{' '}
             <a href="mailto:team.foldora@outlook.com?subject=Foldora%20Mac%20compatibility" className="underline underline-offset-4">
-              Check Mac compatibility with support before buying.
+              Ask support about installer delivery and license compatibility before buying.
             </a>
           </p>
 

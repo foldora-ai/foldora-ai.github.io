@@ -11,7 +11,7 @@ const DemoSection = () => {
   const checkout = primaryCheckoutUrl("homepage", "demo-section");
 
   return (
-    <section id="demo" className="border-y border-border/60 py-14 md:py-20">
+    <section id="demo" className="scroll-mt-20 border-y border-border/60 py-14 md:py-20">
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-bold leading-tight text-foreground md:text-5xl">
@@ -19,7 +19,7 @@ const DemoSection = () => {
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
-            This recorded walkthrough shows Foldora's proposed folder structure and the app reporting completion. See whether this approach fits your files.
+            Follow a file from its current folder to its suggested destination in the preview. The recording ends with Foldora's completion message.
           </p>
         </div>
 

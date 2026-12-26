@@ -60,6 +60,10 @@ const InteractiveDemo = () => {
 
   const handleOrganize = () => {
     if (animating) return;
+    if (organized) {
+      setOrganized(false);
+      return;
+    }
 
     setAnimating(true);
     setProgress(0);
@@ -81,13 +85,13 @@ const InteractiveDemo = () => {
       else if (newProgress < 40) setStatus("Analyzing file types...");
       else if (newProgress < 60) setStatus("Reading metadata...");
       else if (newProgress < 80) setStatus("Generating folder structure...");
-      else setStatus("Organizing files...");
+      else setStatus("Preparing preview...");
 
       if (currentStep >= steps) {
         clearInterval(interval);
 
         setTimeout(() => {
-          setOrganized((prev) => !prev);
+          setOrganized(true);
           setAnimating(false);
         }, 200);
       }
@@ -97,7 +101,9 @@ const InteractiveDemo = () => {
   return (
     <div className="mx-auto max-w-4xl">
       <p className="mb-3 text-center text-sm text-muted-foreground">
-        Illustrative workflow. Fixed example files; not a live scan.
+        Try the sample files below or{" "}
+        <a href="#demo" className="text-primary underline underline-offset-4">watch the app recording</a>.
+        {" "}In Foldora, you review the plan before files move.
       </p>
       <button
         onClick={handleOrganize}
@@ -106,10 +112,10 @@ const InteractiveDemo = () => {
       >
         <Wand2 className={`h-4 w-4 ${animating ? "animate-spin" : ""}`} />
         {animating
-          ? "Organizing..."
+          ? "Preparing preview..."
           : organized
-          ? "Reset Files"
-          : "Start AI Organization"}
+          ? "Reset example"
+          : "Preview sample folders"}
       </button>
 
       {animating && (
@@ -189,7 +195,7 @@ const InteractiveDemo = () => {
               }`}
             />
             <span className="text-sm font-semibold text-foreground">
-              Organized Structure
+              Suggested folders
             </span>
           </div>
 
@@ -203,7 +209,7 @@ const InteractiveDemo = () => {
                 className="flex h-48 items-center justify-center"
               >
                 <p className="text-sm text-muted-foreground">
-                  Click "Start AI Organization" to see the magic ✨
+                  See where the example files would go.
                 </p>
               </motion.div>
             ) : (
