@@ -198,24 +198,29 @@ export const seoPages: SeoPage[] = [
       { "option": "Simple date or type folders", "bestFor": "Choose modified-date Year / Month sorting or file-type Category / Extension sorting instead of AI content suggestions.", "tradeoff": "Modified date is not an invoice date or photo capture date. Foldora does not continuously watch folders." }
     ]
   },
+  "comparisonFirst": true,
   "comparison": {
-    "title": "AI organization, rules, or manual sorting?",
-    "summary": "The right method depends on whether your files are predictable and how much setup you want.",
+    "title": "Which AI file organizer fits your workflow?",
+    "summary": "For a handful of files, manual sorting may be enough. For predictable filenames, try a rule. For content-based sorting, compare these three workflows. Computora AI publishes Foldora.",
+    "headers": { "option": "Tool", "bestFor": "When to use it", "tradeoff": "Processing and review" },
     "rows": [
       {
         "option": "Foldora",
-        "bestFor": "Context-aware local organization with minimal setup",
-        "tradeoff": "Review the suggestions before applying changes; not every file type supports content analysis"
+        "bestFor": "Clear a backlog in a folder you select. Start another batch for new downloads.",
+        "tradeoff": "Built-in models run locally. Review proposed names and destination folders before approving moves.",
+        "sources": [{ "label": "Foldora workflow", "url": "/docs/how-it-works/" }]
       },
       {
-        "option": "Rule-based tools",
-        "bestFor": "Repeatable conditions such as extension, date, or filename",
-        "tradeoff": "Rules must be created and maintained"
+        "option": "AI File Sorter",
+        "bestFor": "Sort a batch into existing folders or create new categories with a model you choose.",
+        "tradeoff": "Choose a local or remote model. Preview the proposed filenames and move plan before applying changes.",
+        "sources": [{ "label": "AI File Sorter walkthrough", "url": "https://filesorter.app/" }]
       },
       {
-        "option": "Manual folders",
-        "bestFor": "Small collections with occasional changes",
-        "tradeoff": "Time cost grows with every new file"
+        "option": "NameQuick",
+        "bestFor": "Watch a folder for new arrivals and use rules to file renamed documents.",
+        "tradeoff": "Choose managed AI, your own provider or a local model. Review names or let renaming run automatically. Quick Organize is Mac-only.",
+        "sources": [{ "label": "NameQuick workflows", "url": "https://www.namequick.app/ai-file-organizer" }]
       }
     ]
   },
@@ -258,35 +263,41 @@ export const seoPages: SeoPage[] = [
     }
   ],
   "evidence": {
-    "title": "Observed Windows result and real app preview",
-    "summary": "In an isolated Windows test, Foldora moved and renamed invoice.txt under Finance/Invoices and recipe.txt under Personal/Recipes. Both synthetic text files matched their original sizes and SHA-256 hashes. The video shows a separate preview session.",
+    "title": "Where did the files go after approval?",
+    "summary": "In a Windows check with two synthetic text files, Foldora moved and renamed both files. Both landed under organized_folder inside the selected folder. The cards pair each original name with its destination.",
     "facts": [
       {
-        "label": "Test input",
-        "value": "invoice.txt and recipe.txt"
+        "label": "invoice.txt",
+        "value": "Finance / Invoices"
       },
       {
-        "label": "Observed destinations",
-        "value": "Finance/Invoices and Personal/Recipes"
+        "label": "recipe.txt",
+        "value": "Personal / Recipes"
       },
       {
-        "label": "Content check",
-        "value": "Both files matched by SHA-256 and size"
+        "label": "Content after the moves",
+        "value": "Each file matched its original size and SHA-256 hash."
       },
       {
-        "label": "Evidence scope",
-        "value": "Two synthetic TXT files; no accuracy rate"
+        "label": "Final filenames",
+        "value": "The published check lists the folders only."
       }
     ],
     "media": [
       {
+        "kind": "image",
+        "src": "/evidence/foldora-demo.png",
+        "alt": "Foldora review screen with budget_2023.xlsx in messy_documents on the left and a suggested Finance/General folder on the right.",
+        "caption": "Mixed-folder preview from a separate session. Follow budget_2023.xlsx from Current Structure to Finance/General in Proposed Structure. At this point you can cancel or revise the plan before choosing Continue with Changes."
+      },
+      {
         "kind": "video",
         "src": "/foldora-demo.mp4",
-        "alt": "Recorded Foldora AI desktop file-organization workflow",
-        "caption": "Recorded app walkthrough: folder selection, the proposed structure, processing and the completion screen. The two-file integrity result came from a separate check; the recording does not demonstrate an undo being performed."
+        "alt": "Foldora walkthrough from folder selection through review and completion",
+        "caption": "Watch the folder selection, preview and completion screen. The recording ends before anyone opens the output folder to check the files."
       }
     ],
-    "note": "The two-file result does not establish accuracy for other files or formats. The review screenshot and recording are from a different session. See the separate runtime benchmark for classifier and file-discovery measurements; those are not end-to-end AI speed or accuracy results."
+    "note": "The screenshot and recording come from a separate session. The Windows check verified the contents of two TXT files. It gives no accuracy estimate for a mixed folder."
   },
   "related": [
     "best-file-organizer-windows",
