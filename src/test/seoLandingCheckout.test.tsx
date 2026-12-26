@@ -25,7 +25,8 @@ describe("SEO landing purchase action", () => {
   it("shows the price and supported systems beside the AI organizer page introduction", () => {
     renderPage("/ai-file-organizer/");
 
-    const buyLink = screen.getByRole("link", { name: "Get Foldora - $14.99" });
+    const buyLink = document.querySelector('[data-checkout-location="ai-file-organizer-hero"]')!;
+    expect(buyLink).toHaveAccessibleName("Buy Foldora \u2014 $14.99 once");
     const destination = new URL(buyLink.getAttribute("href")!);
     expect(destination.hostname).toBe("computora.gumroad.com");
     expect(destination.pathname).toBe("/l/foldora");
@@ -36,14 +37,14 @@ describe("SEO landing purchase action", () => {
     expect(buyLink).toHaveAttribute("data-checkout-location", "ai-file-organizer-hero");
     expect(buyLink).toHaveAttribute("target", "_blank");
     expect(
-      screen.getByText(/One-time purchase\. Windows 10\/11 and macOS on Intel or Apple Silicon\./),
+      screen.getByText(/Windows 10\/11 on x64 PCs\. Local file analysis/),
     ).toBeInTheDocument();
   });
 
   it("does not add the landing-page purchase action to other SEO pages", () => {
     renderPage("/organize-files-windows/");
 
-    expect(screen.queryByRole("link", { name: "Get Foldora - $14.99" })).not.toBeInTheDocument();
+    expect(document.querySelector('[data-checkout-location="ai-file-organizer-hero"]')).toBeNull();
   });
 
   it("explains PDF sampling limits in the page, initial HTML, and matching FAQ schema", () => {

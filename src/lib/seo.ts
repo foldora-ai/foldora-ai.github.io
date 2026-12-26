@@ -1,4 +1,23 @@
 import { absoluteUrl, product, site } from "@/config/product";
+import type { SeoPage } from "@/content/seoPages";
+
+export function comparisonListSchema(page: SeoPage) {
+  if (page.route !== "best-file-organizer-windows") return [];
+
+  return [{
+    "@type": "ItemList",
+    "@id": `${site.url}/${page.route}/#organizer-selection`,
+    name: page.comparison.title,
+    itemListOrder: "https://schema.org/ItemListUnordered",
+    numberOfItems: page.comparison.rows.length,
+    itemListElement: page.comparison.rows.map((row, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: row.option,
+      description: row.bestFor,
+    })),
+  }];
+}
 
 export interface FaqItem {
   q: string;

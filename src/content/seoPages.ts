@@ -76,6 +76,7 @@ export interface SeoPage {
   directAnswer: string;
   problemTitle: string;
   problem: string[];
+  decisionLink?: ContextualLink;
   contextualLinks?: ContextualLink[];
   steps: string[];
   stepsTitle?: string;
@@ -91,7 +92,6 @@ export interface SeoPage {
     note: string;
   }>;
   evidence?: SeoEvidence;
-  evidenceAfterSteps?: boolean;
   indexable?: boolean;
   canonicalUrl?: string;
 }
@@ -103,24 +103,29 @@ export const seoPages: SeoPage[] = [
   "route": "ai-file-organizer",
   "kind": "landing",
   "topic": "workflows",
-  "title": "AI File Organizer for Windows: Preview Before Moving",
-  "h1": "AI File Organizer for Windows: Preview Before Moving",
-  "description": "AI file organizer for Windows 10/11. Foldora proposes folders and names from local analysis; review the plan before applying changes. $14.99 once.",
+  "title": "AI File Organizer for Windows 10 & 11: Preview Moves",
+  "h1": "AI File Organizer for Windows 10 and 11",
+  "description": "Preview new folders and filenames for PDFs, Word files and spreadsheets before moving them. Foldora analyzes files locally on Windows and Mac. $14.99 once.",
   "eyebrow": "Local AI file organization",
-  "updatedAt": "2026-12-10",
-  "evidenceAfterSteps": true,
-  "directAnswer": "Foldora is a desktop AI file organizer for Windows 10/11 and macOS, suited to mixed Downloads, Desktop, Documents, or project folders. It analyzes filenames and supported file content locally to suggest folders and clearer names automatically; you review the plan before approving moves or renames. Choose whether to include subfolders. Each run handles up to 1,000 eligible files, and Foldora does not watch folders continuously. File analysis stays local, while purchase, download, license activation, and periodic validation require internet. The individual license costs $14.99 once.",
-  "problemTitle": "AI document organizer for PDFs, Word files and spreadsheets",
+  "updatedAt": "2026-12-26",
+  "directAnswer": "Foldora helps you sort a Downloads folder full of files called scan.pdf or document.docx. Its built-in models use filenames and readable content to suggest folders and clearer names on your computer. Review the plan before approving moves or renames. Run a batch of up to 1,000 eligible files at a time. If new arrivals need to move automatically every day, choose a watched-folder tool.",
+  "decisionLink": {
+    "before": "Need to compare free tools or recurring rules first? ",
+    "anchor": "Compare seven Windows file organizers",
+    "href": "/best-file-organizer-windows/",
+    "after": " by price and workflow."
+  },
+  "problemTitle": "How Foldora tells similar PDF filenames apart",
   "problem": [
-    "Foldora helps organize mixed PDFs, Word documents, text files and spreadsheets into ordinary folders on Windows and Mac. It uses available filenames and supported file content to suggest purpose-based folders and clearer names, then shows the proposed result before anything moves or changes name. This suits downloaded documents, household records and work files whose names are hard to recognize.",
-    "Foldora is best suited to a focused folder that contains mixed or inconsistently named files. If every action can be expressed as a fixed condition and must run continuously, a rule-based organizer may be a better fit; Foldora emphasizes a bounded choose, preview, and approve workflow."
+    "A bank statement and a recipe can both be called download.pdf. Sorting by extension puts them together. AI Content can use readable text to suggest different destinations. Check the preview against the original documents, especially if the first page is a cover sheet.",
+    "For a predictable archive, Type groups files by category and extension. Date uses the last modified year and month. If the date printed on an invoice determines where it belongs, verify it yourself before approving a move."
   ],
   "contextualLinks": [
     {
-      "before": "See ",
-      "anchor": "Foldora's documented before-and-after example and real review screen",
+      "before": "Inspect ",
+      "anchor": "the two-file Windows example and preview screen",
       "href": "/evidence/foldora-organization-demo.html",
-      "after": " in one reusable demonstration. The historical two-file result and the separate recording are clearly distinguished."
+      "after": " to see which changes were verified after approval."
     },
     {
       "before": "For document collections, see ",
@@ -159,10 +164,10 @@ export const seoPages: SeoPage[] = [
       "after": " for the differences in pricing, model setup, and supported workflows."
     },
     {
-      "before": "Choosing between local AI, free software and recurring rules? Use the ",
-      "anchor": "Windows AI file organizer buying guide",
-      "href": "/best-file-organizer-windows/",
-      "after": " to compare models, review controls and total cost."
+      "before": "Planning to organize files while disconnected? Check ",
+      "anchor": "how long Foldora can work offline",
+      "href": "/blog/offline-ai-file-organizer/",
+      "after": " after online activation."
     }
   ],
   "steps": [
@@ -224,8 +229,8 @@ export const seoPages: SeoPage[] = [
       "answer": "Yes. Foldora is designed around a preview step so you can inspect proposed folders and names before applying changes."
     },
     {
-      "question": "Which Windows folders can I organize?",
-      "answer": "Common starting points are Downloads, Desktop, Documents, and project folders. Use a focused folder first so the proposed structure is easy to review."
+      "question": "How can I organize my Downloads folder automatically on Windows?",
+      "answer": "Choose Downloads and decide whether to include subfolders. Foldora generates a plan for up to 1,000 eligible files. Review the destinations and filenames, then approve the changes. Start another batch for later downloads or use a watched-folder tool for recurring rules."
     },
     {
       "question": "Does Foldora include subfolders and every file?",
@@ -237,7 +242,7 @@ export const seoPages: SeoPage[] = [
     },
     {
       "question": "Does Foldora also work on a Mac?",
-      "answer": "Yes. Foldora supports macOS on Intel and Apple Silicon. Start with a small folder and review the proposed changes before applying them."
+      "answer": "Foldora supports Intel and Apple Silicon Macs. The checkout listing describes a Windows download. Confirm Mac package delivery and license compatibility with support before paying."
     },
     {
       "question": "Which files can Foldora organize?",
@@ -254,7 +259,7 @@ export const seoPages: SeoPage[] = [
   ],
   "evidence": {
     "title": "Observed Windows result and real app preview",
-    "summary": "A documented isolated Windows check moved and renamed two synthetic TXT files with matching sizes and SHA-256 hashes. The separate app recording shows the proposed structure and reaches a completion screen; it does not establish output-file integrity or demonstrate restoration.",
+    "summary": "In an isolated Windows test, Foldora moved and renamed invoice.txt under Finance/Invoices and recipe.txt under Personal/Recipes. Both synthetic text files matched their original sizes and SHA-256 hashes. The video shows a separate preview session.",
     "facts": [
       {
         "label": "Test input",
@@ -297,15 +302,21 @@ export const seoPages: SeoPage[] = [
   "route": "best-file-organizer-windows",
   "kind": "landing",
   "topic": "windows",
-  "title": "Best File Organizer Software for Windows: AI and Rules Compared",
-  "h1": "Best File Organizer Software for Windows: AI and Rules Compared",
-  "description": "Compare seven Windows file organizers, including Foldora, NameQuick and Zush, by content-based naming, local processing, folder sorting, monitoring and price.",
+  "title": "Best File Organizer for Windows: 7 Tools Compared",
+  "h1": "Best File Organizer Software for Windows 10 and 11",
+  "description": "Compare seven Windows file organizers by price, local AI, preview and folder monitoring. Choose a free rules tool, a one-time purchase or recurring automation.",
   "eyebrow": "Windows software comparison",
-  "updatedAt": "2026-12-10",
-  "directAnswer": "Choose Foldora for reviewed local batches with packaged models and a $14.99 one-time license. Compare NameQuick for content-based naming and watched-folder rules, Zush for naming templates and optional AI folder sorting, or AI File Sorter for its free core and configurable models. File Juggler suits exact recurring rules, DropIt offers free rule/action profiles, and Power Automate connects files to wider business processes. If extension or date sorting solves the task, AI is not required. These are workflow choices, not a tested overall ranking.",
-  "problemTitle": "The buying criteria that change the recommendation",
+  "updatedAt": "2026-12-26",
+  "directAnswer": "Choose Foldora for a backlog of mixed documents on Windows 10 or 11. The $14.99 one-time purchase includes local AI models and a preview of proposed moves and renames. Try AI File Sorter's free core if you prefer to choose the model yourself. For recurring jobs, use DropIt for free rules or File Juggler for text conditions. Use File Explorer for a quick manual sort by date or extension.",
+  "decisionLink": {
+    "before": "Considering Foldora for your Downloads folder? ",
+    "anchor": "See the Windows preview and two verified file moves",
+    "href": "/ai-file-organizer/#evidence-title",
+    "after": " before buying."
+  },
+  "problemTitle": "When is a paid Windows file organizer worth it?",
   "problem": [
-    "For inconsistent filenames and a one-time backlog, compare Foldora with AI File Sorter. Both offer reviewed category/name suggestions. Foldora packages its models and runs selected-folder batches; choose AI File Sorter if its free core, configurable model providers or category constraints better match your requirements. This guide does not establish which gives better categories, takes less setup time or runs faster on your computer.",
+    "Consider three files called download.pdf, download (1).pdf and download (2).pdf. If all three belong in one PDF folder, a free extension rule will do. If one is a recipe and two are invoices, readable text can help Foldora suggest different folders. If every new invoice needs to follow the same supplier rule on arrival, test a monitored rule instead.",
     "For exact rules and recurring arrivals, File Juggler or DropIt may be preferable. File Juggler reads PDF/DOCX text for conditions; its other files are examined as text, and image-only PDFs need OCR first. DropIt also has content filters, profiles and monitoring. AI is not necessary for a fixed extension rule, and neither tool should be dismissed as filename-only or lacking all review controls. Test the actions and scope you configure.",
     "For a process spanning email, approvals, other apps or cloud services, consider Power Automate. The Free license has restricted rights for eligible accounts; Premium and unattended entitlements differ. Microsoft lists an active internet connection as a desktop prerequisite, and Home editions cannot trigger desktop flows from the cloud. Configured cloud connections are different from local file actions; do not assume every flow keeps every document local.",
     "For private local analysis, compare the actual processing configuration. Foldora analyzes files locally but contacts Keygen for licensing. AI File Sorter supports local and remote model choices: a local-first label does not make a remotely configured run local. Rule tools can operate on local files, but upload or network actions you configure change that boundary. A separately running sync client can also upload files independently of the organizer.",
@@ -315,6 +326,12 @@ export const seoPages: SeoPage[] = [
     "For total cost and compatibility, compare the app, model downloads, optional add-ons, API usage and automation entitlements separately. File Juggler's public Offer metadata declared USD 40 when checked; its actual checkout determines applicable currency and tax. Microsoft prices here are its US annual-billing list prices, not a Moroccan or other regional quote. DropIt's old release date alone proves neither success nor failure on Windows 11. Verify installer source, Windows version and any restrictions before buying."
   ],
   "contextualLinks": [
+    {
+      "before": "Before paying for a local organizer, check ",
+      "anchor": "which Foldora tasks need an internet connection",
+      "href": "/blog/offline-ai-file-organizer/",
+      "after": " and how to prepare a local folder."
+    },
     {
       "before": "For invoice batches, see ",
       "anchor": "how Foldora handles invoice content versus exact vendor and date rules",
@@ -373,7 +390,7 @@ export const seoPages: SeoPage[] = [
     }
   ],
   "comparison": {
-    "title": "Choose an organizer by the job, not an overall ranking",
+    "title": "Seven Windows file organizers by price and workflow",
     "summary": "Publisher disclosure: Computora AI publishes Foldora. These are workflow recommendations, not an independent review or measured ranking. NameQuick and Zush facts were checked against their official sites on December 10, 2026; the other comparison sources were checked November 6. Prices are dated snapshots, not checkout guarantees.",
     "headers": {
       "option": "Tool and price model",
@@ -494,8 +511,8 @@ export const seoPages: SeoPage[] = [
   },
   "faqs": [
     {
-      "question": "What should a Windows file organizer do?",
-      "answer": "At minimum, it should move or categorize files reliably. Depending on your needs, look for content-aware organization, bulk renaming, previews, and local processing."
+      "question": "Which free Windows file organizer should I try first?",
+      "answer": "Try DropIt for repeatable actions such as moving ZIP files by extension. Try AI File Sorter's free core for suggestions based on file content if you want to configure the model. Its optional Windows Explorer extension costs extra. Test each workflow on copies before moving originals."
     },
     {
       "question": "Is AI always better than rules?",
@@ -524,7 +541,7 @@ export const seoPages: SeoPage[] = [
   ],
   "evidence": {
     "title": "See the Foldora workflow, price, and limits before choosing",
-    "summary": "The existing Foldora recording shows folder choice, a proposed structure, processing after approval and a completion screen. It does not inspect the resulting files or demonstrate restoration. A separate two-file Windows test confirms actual moves; see the product page for that result.",
+    "summary": "In a separate Windows check, Foldora moved two synthetic text files into Finance/Invoices and Personal/Recipes. Both matched their original sizes and SHA-256 hashes. The recording below shows a separate review session. The check covers two files. We have no comparative speed or accuracy data.",
     "facts": [
       {
         "label": "Current price",
@@ -1639,14 +1656,15 @@ export const seoPages: SeoPage[] = [
     route: "blog/offline-ai-file-organizer",
     kind: "guide",
     topic: "privacy",
-    title: "Offline AI File Organizer for Windows and Mac",
+    title: "Offline AI File Organizer: Local Files and License Checks",
     h1: "Offline AI File Organizer for Windows and Mac",
     description:
-      "Organize files with local AI on Windows or Mac without uploading them for analysis. Learn what offline processing protects and what to verify.",
+      "Can you sort documents without uploading them? See what Foldora does locally on Windows and Mac, when to reconnect and how to check a folder before travel.",
     eyebrow: "Privacy and local AI",
-    updatedAt: "2026-11-23",
+    updatedAt: "2026-12-26",
     directAnswer:
-      "Foldora can analyze supported files, preview proposed folders and names, and organize local files on Windows 10/11 and macOS without uploading them for analysis. Install the complete package and activate online first. The current license code allows offline use for less than seven days after the last saved validation; reconnect before that window expires. It is not a permanently disconnected workflow.",
+      "Foldora can suggest folders and filenames on Windows and Mac without uploading files for analysis. Install the full package and activate online. Reconnect before seven days have passed since the last saved license check. The $14.99 one-time purchase includes the local models. For a permanently disconnected PC, choose a tool that works without online validation.",
+    decisionLink: { before: "For an example of a local folder cleanup, ", anchor: "see Foldora's Windows preview and test results", href: "/ai-file-organizer/#evidence-title", after: " before buying." },
     problemTitle: "What local processing covers, and what it can miss",
     problem: [
       "The packaged runtime includes local text, image-captioning, and embedding models. Their loaders use local files only, rather than downloading models on first use. Downloading or repairing the complete installer needs internet; a missing model is not automatically fetched. Reduced fallback behavior or an initialization error is not proof that the intended AI analysis ran.",
@@ -1655,18 +1673,19 @@ export const seoPages: SeoPage[] = [
       "Local analysis does not make every surrounding service offline. Licensing communicates with Keygen; checkout, installer downloads, updates, and anything you send to website support are separate online activities. A folder synchronized by OneDrive, Dropbox, or another service can still be uploaded by that service: use a local, non-synced test folder if that matters to your policy.",
     ],
     contextualLinks: [
-      { before: "See ", anchor: "Foldora's real preview and observed Windows file-organization result", href: "/ai-file-organizer/#evidence-title", after: ", then compare the product details and purchase options on the same page." },
+      { before: "If you prefer to choose your own local model, compare ", anchor: "AI File Sorter and Foldora", href: "/alternatives/ai-file-sorter/", after: " for setup, cost and platform support." },
       { before: "To choose between a local folder tool and a cloud library, use ", anchor: "the local vs cloud buyer checklist", href: "/local-vs-cloud-ai-file-organizer/", after: "." },
       { before: "For the boundary between file processing, checkout, and optional website services, read ", anchor: "Foldora's privacy explanation", href: "/docs/privacy/", after: "." },
       { before: "For the supported systems, package delivery, and first setup, read ", anchor: "Foldora's installation guide", href: "/docs/install/", after: "." },
       { before: "Before testing a mixed folder, check the ", anchor: "supported formats and content-analysis limits", href: "/docs/supported-file-types/", after: "; unsupported or unreadable content needs manual review." },
       { before: "If periodic online licensing fits your workflow, see ", anchor: "Foldora's $14.99 one-time license and purchase options", href: "/#pricing", after: ". A lifetime purchase does not remove periodic validation." },
     ],
+    stepsTitle: "How to check Foldora before working offline",
     steps: [
-      "While connected, download and install the complete package, activate normally, and generate a preview from a small folder to check model initialization before traveling. Keep an independent backup of the original files.",
-      "Choose a small local, non-synced folder and AI Content mode. The interface proposes an organized_folder destination inside the selected folder. Disconnect only after successful activation and setup, within the current offline grace period.",
-      "Review Current Structure and Proposed Structure. Check every proposed category, filename, and destination; Preview itself does not execute the moves. Cancel if the plan is unsuitable or model initialization fails.",
-      "Approve Organize only when the plan is right, then inspect the destination. Keep the independent backup and local operation log. Undo uses logged paths and refuses to restore over an existing original path; missing or externally changed files can prevent complete recovery.",
+      "Install the complete package and activate online. Back up a small sample of the files you expect to use, including a readable document and a scan.",
+      "Put copies outside any synced folder. Run an AI Content preview while connected to confirm the models load. Disconnect within the license window and repeat the preview on the copies.",
+      "Compare Current Structure with Proposed Structure. Check the proposed filenames and destinations under organized_folder, especially for scans. Cancel if model setup fails or you cannot verify the changes.",
+      "Approve the plan on the copies and open the moved files before relying on the setup during travel. Keep your backup and the local operation log. Undo needs the moved files and an available original path.",
     ],
     examples: [
       {
@@ -1702,6 +1721,10 @@ export const seoPages: SeoPage[] = [
       ],
     },
     faqs: [
+      {
+        question: "Will a locally organized file stay off OneDrive?",
+        answer: "OneDrive can sync a move or rename when the computer reconnects. For a local-only batch, copy the files to a folder outside synced locations and check that the destination also sits outside them. Foldora processes the local copy. Your original cloud copy stays subject to your sync settings.",
+      },
       {
         question: "Does offline AI mean no network activity at all?",
         answer:
@@ -3562,18 +3585,20 @@ seoPages.push({
   route: "alternatives/ai-file-sorter",
   kind: "comparison",
   topic: "workflows",
-  title: "AI File Sorter Alternative: Foldora Compared",
-  h1: "Foldora vs AI Sorter",
+  title: "AI File Sorter vs Foldora: Price, Models and Privacy",
+  h1: "AI File Sorter vs Foldora: Which Fits Your Files?",
   description:
-    "Compare Foldora and AI File Sorter by price, platforms, local models, file analysis, previews, and workflow limits before choosing an organizer.",
+    "Compare AI File Sorter's free core with Foldora's $14.99 one-time license. Check local model setup, Linux support, PDF limits and previews before choosing.",
   eyebrow: "AI file organizer alternative",
-  updatedAt: "2026-11-06",
+  updatedAt: "2026-12-26",
   directAnswer:
-    "Choose AI File Sorter if you want a free, open-source organizer, Linux support, and more choice over local or cloud models. Choose Foldora if you want a paid Windows or Mac app with its analysis models bundled, a focused set of modes, and a preview before you approve moves and renames. Both support review-first batch organization; neither is a continuous watched-folder service.",
-  problemTitle: "The main trade-off is model control versus a focused setup",
+    "Choose AI File Sorter for a free, open-source core, Linux support or control over local and cloud models. Choose Foldora for bundled local models on Windows at a one-time price of $14.99. Both apps let you review a batch before changing files. Mac buyers should confirm the Foldora installer and license with support first. Foldora needs internet for activation and periodic license checks.",
+  decisionLink: { before: "Before committing to either workflow, ", anchor: "see Foldora's preview and two verified moves", href: "/ai-file-organizer/#evidence-title", after: " from a Windows test with synthetic text files." },
+  comparisonFirst: true,
+  problemTitle: "When are bundled models worth paying for?",
   problem: [
-    "Publisher disclosure: this comparison is published by Computora AI, the company behind Foldora. We checked AI File Sorter's official home, features, download, pricing, and FAQ pages on November 6, 2026. Its site describes a free, open-source core app, optional paid Windows Explorer Extension, and versions for Windows, macOS, and Linux.",
-    "AI File Sorter offers several local model choices and can also use a cloud provider with your own account. That flexibility can suit people who want model control, image-analysis options, or Linux support. The trade-off is choosing and managing models and checking hardware fit; its own guidance notes local image analysis can be resource-intensive. Its FAQ says scanned PDFs need OCR first and that the app is a batch tool, not an always-running background service.",
+    "For a folder of invoices and recipes, both apps can suggest categories. With Foldora, you can start with the included models and inspect the proposed names. With AI File Sorter, you can choose a model and restrict the available categories. That matters if you already have a filing system you want to follow.",
+    "If you choose a local model in AI File Sorter, check its hardware needs, particularly for images. If you connect your own cloud account, check the provider's processing terms and usage charges. For scanned PDFs, the publisher recommends running OCR first.",
     "Foldora packages its local analysis models and presents AI Content, Type, and Date workflows in a Windows/macOS desktop app. AI Content makes category and filename suggestions from filenames and supported content; it does not promise exact invoice-field extraction or let you create arbitrary if-then rules. PDF text sampling, OCR attempts, and the 8 MiB content-reading limit can leave details unseen. File analysis runs locally, but activation and periodic license validation need internet access.",
     "Neither product is a dedicated duplicate-cleanup or continuous-monitoring solution. Foldora's planner can annotate byte-identical files within a selected plan, but that is not a similarity search or a standalone duplicate-review workflow. AI File Sorter's FAQ says duplicate detection is not currently supported. For explicit recurring conditions and actions, a rule-based tool such as File Juggler on Windows may fit better.",
   ],
@@ -3585,25 +3610,38 @@ seoPages.push({
       after: ".",
     },
     {
-      before: "For the individual one-time offer, see ",
-      anchor: "Foldora pricing and checkout",
+      before: "Need to work away from Wi-Fi? Check ",
+      anchor: "Foldora's offline license window",
+      href: "/blog/offline-ai-file-organizer/",
+      after: " before choosing a local setup.",
+    },
+    {
+      before: "For monitored folders, compare ",
+      anchor: "Windows file organizers with recurring rules",
+      href: "/best-file-organizer-windows/",
+      after: ".",
+    },
+    {
+      before: "For the one-time license, see ",
+      anchor: "Foldora pricing and checkout options",
       href: "/#pricing",
       after: ".",
     },
   ],
+  stepsTitle: "How to compare both previews on the same files",
   steps: [
-    "Choose the operating systems you need: Foldora supports Windows 10/11 and Intel or Apple Silicon Macs; AI File Sorter currently lists Windows 10+, Apple Silicon Macs, and Linux builds.",
-    "Decide whether you want fixed bundled models or the ability to select local models and optionally connect your own cloud provider.",
-    "Compare supported content carefully: both can classify supported documents and images, but AI File Sorter documents more format and provider choices; Foldora has bounded PDF sampling and OCR behavior.",
-    "Run a small copied folder through each preview, inspect every destination and suggested name, and keep a separate backup before applying a large cleanup.",
+    "Check the platform first. For Linux, start with AI File Sorter. If you use a Mac, confirm the installer and license with Foldora support before buying.",
+    "Use local processing in both apps if you need to keep files on the device. Check the selected provider in AI File Sorter before adding any documents.",
+    "Write down the destination you would choose for each sample. Include a readable invoice, a scan and a file with an ambiguous name.",
+    "Preview a separate copy of that folder in each app. Count how many suggested folders or filenames you would change. Keep the originals backed up.",
   ],
   examples: [
     {
-      title: "Illustrative Foldora workflow — synthetic files, not a benchmark",
+      title: "Observed Foldora result with two synthetic files",
       before:
         "A selected test folder contains invoice.txt with office-supply text and recipe.txt with recipe text.",
       after:
-        "In a verified synthetic run, Foldora proposed Finance/Invoices/synthetic_invoice_office_paper.txt and Personal/Recipes/synthetic_cooking_recipe_mix_flour.txt. The user reviewed the plan before approving the moves. This demonstrates category suggestions, not invoice-number or date extraction.",
+        "After approval, Foldora moved and renamed the files under Finance/Invoices and Personal/Recipes. The sizes and SHA-256 hashes matched the originals. This check covered two synthetic text files.",
     },
     {
       title: "When AI File Sorter is the better choice",
@@ -3615,13 +3653,14 @@ seoPages.push({
   ],
   comparison: {
     title: "Foldora and AI File Sorter compared",
+    headers: { option: "Feature", bestFor: "Foldora", tradeoff: "AI File Sorter" },
     summary:
-      "Details checked against each publisher's current public documentation on November 6, 2026. Prices and availability can change.",
+      "Computora AI publishes Foldora. This comparison uses publisher documentation checked November 6, 2026. The sources describe features and pricing. We did not measure relative speed or accuracy.",
     rows: [
       {
         option: "Platforms",
-        bestFor: "Foldora: Windows 10/11 and macOS on Intel or Apple Silicon",
-        tradeoff: "AI File Sorter: Windows 10+, Apple Silicon macOS, and listed Linux distributions",
+        bestFor: "Windows 10/11 on x64 PCs. For Intel or Apple Silicon Macs, confirm delivery and licensing with support before paying.",
+        tradeoff: "Windows 10+, Apple Silicon macOS and listed Linux distributions",
       },
       {
         option: "Price model",
@@ -3659,7 +3698,7 @@ seoPages.push({
     {
       question: "Is AI File Sorter free compared with Foldora?",
       answer:
-        "AI File Sorter's publisher describes its core app as free and open source, with an optional paid Windows Explorer Extension and optional support. Foldora is a $14.99 one-time purchase. This is a trade-off between price/model flexibility and Foldora's bundled, focused workflow.",
+        "AI File Sorter's publisher describes its core app as free and open source, with an optional paid Windows Explorer Extension and optional support. Foldora is a $14.99 one-time purchase. Choose the free core for model control or Foldora for packaged local models.",
     },
     {
       question: "Can either product organize files fully offline?",

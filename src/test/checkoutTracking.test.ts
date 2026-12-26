@@ -102,7 +102,8 @@ describe("checkout acquisition tracking", () => {
     ["/ai-file-organizer/", ["seo-header/ai-file-organizer", "ai-file-organizer-hero", "ai-file-organizer", "footer"]],
     ["/blog/offline-ai-file-organizer/", ["seo-header/blog/offline-ai-file-organizer", "blog/offline-ai-file-organizer", "footer"]],
     ["/best-file-organizer-windows/", ["seo-header/best-file-organizer-windows", "best-file-organizer-windows", "footer"]],
-    ["/", ["static-windows", "static-macos"]],
+    ["/alternatives/ai-file-sorter/", ["seo-header/alternatives/ai-file-sorter", "alternatives/ai-file-sorter", "footer"]],
+    ["/", ["static-pricing", "static-pricing"]],
   ])("tracks each generated purchase CTA on %s with its own placement and originating path", (pagePath, placements) => {
     const file = pagePath === "/" ? "index.html" : `${pagePath.slice(1)}index.html`;
     const markup = fs.readFileSync(path.resolve("dist", file), "utf8");
@@ -113,6 +114,9 @@ describe("checkout acquisition tracking", () => {
     dom.window.eval(trackingScript);
     const links = Array.from(dom.window.document.querySelectorAll<HTMLAnchorElement>('a[data-foldora-checkout][data-product-id="foldora"]'));
     expect(links.map((link) => link.dataset.checkoutLocation)).toEqual(placements);
+    if (pagePath === "/") {
+      expect(links.map(link => link.dataset.checkoutProvider)).toEqual(["paypal", "gumroad"]);
+    }
     for (const link of links) {
       link.addEventListener("click", (event) => event.preventDefault());
       const originalDestination = new URL(link.href);

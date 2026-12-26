@@ -20,8 +20,8 @@
 
 ## Core pages
 
-- [AI File Organizer for Windows: Preview Before Moving](https://foldoraai.com/ai-file-organizer/): AI file organizer for Windows 10/11. Foldora proposes folders and names from local analysis; review the plan before applying changes. $14.99 once.
-- [Best File Organizer for Windows? Compare 5 Workflows](https://foldoraai.com/best-file-organizer-windows/): Compare Foldora, AI File Sorter, File Juggler, DropIt and Power Automate for Windows file organization: review steps, local processing, automation and cost.
+- [AI File Organizer for Windows 10 and 11](https://foldoraai.com/ai-file-organizer/): Preview new folders and filenames for PDFs, Word files and spreadsheets before moving them. Foldora analyzes files locally on Windows and Mac. $14.99 once.
+- [Best File Organizer Software for Windows 10 and 11](https://foldoraai.com/best-file-organizer-windows/): Compare seven Windows file organizers by price, local AI, preview and folder monitoring. Choose a free rules tool, a one-time purchase or recurring automation.
 - [How to Organize Files Automatically on Windows](https://foldoraai.com/organize-files-windows/): Build a practical Windows file system for Downloads, Desktop, Documents, and project folders, then automate repeated sorting and renaming.
 - [AI File Organizer for Mac](https://foldoraai.com/organize-files-mac/): Organize files on Mac with local AI. Preview suggested folders and filenames before changing Downloads, Desktop, Documents, or project folders.
 - [How to Organize Thousands of Files](https://foldoraai.com/organize-files-automatically/): A safe workflow for categorizing, renaming, and archiving thousands of files with previews, small batches, and a structure built for retrieval.
@@ -44,7 +44,7 @@
 - [File Organization for Real Estate Agents](https://foldoraai.com/use-cases/real-estate-agents/): Organize real-estate transaction files by property, stage, document type, and status while keeping client records, working copies, and final documents distinct.
 - [File Organization for Teachers](https://foldoraai.com/use-cases/teachers/): Organize lesson plans, worksheets, slides, assessments, classroom resources, and administrative files by school year, course, unit, and teaching purpose.
 - [AI File Organizer Alternatives](https://foldoraai.com/alternatives/): Compare Foldora with NudgeFile, Sortio, Hazel, File Juggler, and Power Automate for review-first, monitored, rule-based, or cross-platform workflows.
-- [Foldora vs AI Sorter](https://foldoraai.com/alternatives/ai-file-sorter/): Compare Foldora and AI File Sorter by price, platforms, local models, file analysis, previews, and workflow limits before choosing an organizer.
+- [AI File Sorter vs Foldora: Which Fits Your Files?](https://foldoraai.com/alternatives/ai-file-sorter/): Compare AI File Sorter's free core with Foldora's $14.99 one-time license. Check local model setup, Linux support, PDF limits and previews before choosing.
 - [Foldora vs Renamer.ai: Which Should You Choose?](https://foldoraai.com/alternatives/renamer-ai/): Compare Foldora and Renamer.ai for local AI, folder organization, naming templates, previews, watched folders, pricing, and control before files change.
 - [Foldora vs Filex AI: Which Should You Choose?](https://foldoraai.com/alternatives/filex-ai/): Compare Foldora and Filex AI for local folder moves, cloud uploads, review controls, mobile scanning, document search, privacy, and pricing.
 

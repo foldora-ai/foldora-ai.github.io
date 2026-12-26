@@ -8,7 +8,7 @@ import { docs } from "@/content/docs";
 import { features } from "@/content/features";
 import { categories } from "@/content/categories";
 import { checkoutTrackingAttributes, checkoutUrl, product, site } from "@/config/product";
-import { breadcrumbSchema, faqSchema } from "@/lib/seo";
+import { breadcrumbSchema, comparisonListSchema, faqSchema } from "@/lib/seo";
 
 const bundleUrl = "https://computora.gumroad.com/l/computoraai";
 
@@ -122,6 +122,7 @@ const SeoContentPage = () => {
               { name: "Home" },
               { name: page.h1, route: page.route },
             ]),
+            ...comparisonListSchema(page),
             faqSchema(page.faqs.map((faq) => ({ q: faq.question, a: faq.answer }))),
           ],
         }}
@@ -170,12 +171,19 @@ const SeoContentPage = () => {
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
               {page.directAnswer}
             </p>
+            {page.decisionLink && (
+              <p className="mt-4 text-muted-foreground">
+                {page.decisionLink.before}
+                <a className="text-primary underline underline-offset-4" href={page.decisionLink.href}>{page.decisionLink.anchor}</a>
+                {page.decisionLink.after}
+              </p>
+            )}
           </section>
 
           {page.comparisonFirst && comparisonSection(page.comparison, true)}
           {page.decisionComparison && comparisonSection(page.decisionComparison)}
 
-          {!page.evidenceAfterSteps && evidenceSection}
+          {evidenceSection}
 
           <section>
             <h2 className="content-section-title">{page.problemTitle}</h2>
@@ -209,7 +217,6 @@ const SeoContentPage = () => {
             )}
           </section>
 
-          {page.evidenceAfterSteps && evidenceSection}
 
           {page.route === "organize-files-windows" && (
             <section>

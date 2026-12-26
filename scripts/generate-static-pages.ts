@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { homepageFaqs } from "../src/content/homepageFaqs";
 import { syncHomepageFaqs } from "./sync-homepage-faqs";
-import { homepageSchema } from "../src/lib/seo";
+import { comparisonListSchema, homepageSchema } from "../src/lib/seo";
 
 import { categories } from "../src/content/categories";
 import { docs } from "../src/content/docs";
@@ -381,6 +381,7 @@ function schemaForPage(page: SeoPage): object {
           item: item.url,
         })),
       },
+      ...comparisonListSchema(page),
       {
         "@type": "FAQPage",
         mainEntity: page.faqs.map((faq) => ({
@@ -804,7 +805,8 @@ ${page.route === "ai-file-organizer" ? `      <div class="hero-cta"><a class="bu
   <main class="container">
     <section class="answer" aria-labelledby="direct-answer">
       <h2 id="direct-answer">Direct answer</h2>
-      <p>${escapeHtml(page.directAnswer)}</p>
+      <p>${escapeHtml(page.directAnswer)}</p>${page.decisionLink ? `
+      <p>${escapeHtml(page.decisionLink.before)}<a href="${escapeHtml(page.decisionLink.href)}">${escapeHtml(page.decisionLink.anchor)}</a>${escapeHtml(page.decisionLink.after)}</p>` : ""}
       <div class="updated">Reviewed and updated ${escapeHtml(page.updatedAt)}</div>
     </section>
 ${isDownloadsChecklist ? `    <section id="cleanup-checklist" aria-labelledby="checklist-heading">
@@ -895,7 +897,7 @@ ${page.route === "tools/file-organization-planner" ? `    <section id="organizat
       </div>
       <noscript><p>Enable JavaScript to change rules and preview mappings. The explanation and example filenames above remain available without it.</p></noscript>
     </section>` : ""}
-${page.comparisonFirst ? renderSelectionTable(page) + "\n" : ""}${page.evidenceAfterSteps ? "" : renderEvidence(page)}
+${page.comparisonFirst ? renderSelectionTable(page) + "\n" : ""}${renderEvidence(page)}
 ${page.decisionComparison ? renderSelectionTable(page, page.decisionComparison, false) : ""}
     <section>
       <h2>${escapeHtml(page.problemTitle)}</h2>
@@ -905,7 +907,7 @@ ${page.decisionComparison ? renderSelectionTable(page, page.decisionComparison, 
       <h2>${escapeHtml(page.stepsTitle ?? "Step-by-step workflow")}</h2>
       <ol>${page.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
 ${page.route === "best-file-organizer-windows" ? `      <div class="hero-cta"><p>If the reviewed batch workflow fits, <a href="/ai-file-organizer/">see Foldora's product details</a> and <a href="/docs/supported-file-types/">check its format limits</a>.</p><a class="button" href="${trackedCheckout("seo-page", campaign)}" ${checkoutTrackingAttributes(page.route)}>Get Foldora - ${escapeHtml(product.price.display)} one-time</a></div>` : ""}
-    </section>${page.evidenceAfterSteps ? "\n" + renderEvidence(page) : ""}
+    </section>
 ${page.route === "organize-files-windows" ? `    <section>
       <h2>Free folder structure template</h2>
       <p>This small ZIP suits Windows users starting a simple home or work filing system. It contains empty Work, Personal, Finance, Reference, and Archive folders plus a README with ways to adapt them and suggested filename examples. Extract it into a new, empty location and adjust the categories to your needs. It creates a starting structure; it does not sort, move, or rename your files.</p>

@@ -15,7 +15,7 @@ function show(route: string) {
 }
 
 describe("Windows organizer buying guide", () => {
-  it("puts one five-tool selection table after the answer and before the retained demo", () => {
+  it("puts one seven-tool selection table after the answer and before the retained demo", () => {
     show("/best-file-organizer-windows/");
     const table = screen.getByRole("table");
     const heading = screen.getByRole("heading", { name: "Direct answer" });
@@ -24,8 +24,8 @@ describe("Windows organizer buying guide", () => {
     expect(table.compareDocumentPosition(evidence) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getAllByRole("table")).toHaveLength(1);
     const rows = within(table).getAllByRole("row").slice(1);
-    expect(rows).toHaveLength(5);
-    for (const tool of ["Foldora", "AI File Sorter", "File Juggler", "DropIt", "Power Automate"]) {
+    expect(rows).toHaveLength(7);
+    for (const tool of ["Foldora", "NameQuick", "Zush", "AI File Sorter", "File Juggler", "DropIt", "Power Automate"]) {
       expect(rows.some(row => row.textContent?.includes(tool))).toBe(true);
     }
     for (const row of rows) expect(within(row).getAllByRole("link").length).toBeGreaterThanOrEqual(2);
@@ -46,10 +46,14 @@ describe("Windows organizer buying guide", () => {
     expect(answer.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(table.compareDocumentPosition(evidence) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(document.querySelectorAll("table")).toHaveLength(1);
-    expect(table.querySelectorAll("tbody tr")).toHaveLength(5);
+    expect(table.querySelectorAll("tbody tr")).toHaveLength(7);
     expect(table.querySelector('a[href="https://filesorter.app/faq/"]')).toBeTruthy();
     expect(table.querySelector('a[href="https://www.filejuggler.com/documentation/conditions/"]')).toBeTruthy();
     const schema = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent!));
+    const list = schema.flatMap(item => item["@graph"]).find(item => item["@type"] === "ItemList");
+    expect(list.numberOfItems).toBe(7);
+    expect(list.itemListElement.map((item: { name: string }) => item.name))
+      .toEqual([...table.querySelectorAll("tbody th")].map(cell => cell.textContent));
     expect(JSON.stringify(schema)).not.toMatch(/AggregateRating|reviewRating/);
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://foldoraai.com/best-file-organizer-windows/");
     const decision = [...document.querySelectorAll("h2")].find((heading) => heading.textContent === "Which Windows File Organizer Should You Choose?")!;
