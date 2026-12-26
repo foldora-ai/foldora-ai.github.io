@@ -47,6 +47,8 @@
 - [AI File Sorter vs Foldora: Which Fits Your Files?](https://foldoraai.com/alternatives/ai-file-sorter/): Compare AI File Sorter's free core with Foldora's $14.99 one-time license. Check local model setup, Linux support, PDF limits and previews before choosing.
 - [Foldora vs Renamer.ai: Which Should You Choose?](https://foldoraai.com/alternatives/renamer-ai/): Compare Foldora and Renamer.ai for local AI, folder organization, naming templates, previews, watched folders, pricing, and control before files change.
 - [Foldora vs Filex AI: Which Should You Choose?](https://foldoraai.com/alternatives/filex-ai/): Compare Foldora and Filex AI for local folder moves, cloud uploads, review controls, mobile scanning, document search, privacy, and pricing.
+- [Sort bank statement PDFs out of a mixed Downloads folder](https://foldoraai.com/use-cases/organize-bank-statement-pdfs/): Use Foldora to find likely statements among bills and payment confirmations. Review PDF names locally and file each copy by its actual statement period.
+- [Organize job application files by employer and role](https://foldoraai.com/use-cases/organize-job-application-files/): Sort old resumes, cover letters and job postings with Foldora. See how to keep the exact PDF you submitted separate from the draft you are still editing.
 
 ## Documentation
 

@@ -1106,6 +1106,7 @@ export const seoPages: SeoPage[] = [
     }
   ],
   "related": [
+    "use-cases/organize-bank-statement-pdfs",
     "blog/organize-research-documents",
     "use-cases/researchers",
     "alternatives/file-juggler",
@@ -4308,6 +4309,160 @@ seoPages.push({
     { label: "Microsoft: File Explorer in Windows", url: "https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows", note: "Opening File Explorer and moving files with Cut and Paste." },
     { label: "Microsoft: Manage drive space with Storage Sense", url: "https://support.microsoft.com/en-gb/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense", note: "Downloads is untouched by default unless you configure its deletion setting." },
     { label: "Microsoft: Uninstall apps in Windows", url: "https://support.microsoft.com/en-us/windows/apps/uninstall-or-remove-apps-and-programs-in-windows", note: "Uninstalling an app is a separate Windows workflow." }
+  ]
+});
+
+seoPages.push({
+  route: "use-cases/organize-bank-statement-pdfs",
+  kind: "use-case",
+  topic: "pdfs",
+  title: "Bank Statement PDF Organizer for Windows and Mac",
+  "h1": "Sort bank statement PDFs out of a mixed Downloads folder",
+  description: "Use Foldora to find likely statements among bills and payment confirmations. Review PDF names locally and file each copy by its actual statement period.",
+  eyebrow: "Personal finance files",
+  updatedAt: "2026-12-26",
+  directAnswer: "Foldora can suggest folders and filenames for bank statements mixed with other PDFs on Windows and Mac. Use AI Content for the first pass, then check the account and closing date on each statement yourself. If every file needs an exact account number and date pulled from the page, choose a dedicated statement extractor.",
+  problemTitle: "Which month should a December statement go in?",
+  problem: [
+    "Suppose you download a year of statements in January. Sorting by the date each file was modified can put the entire year under January. Decide which date you will look up later. For a card cycle that runs from December 16 to January 15, a closing-date archive puts that PDF in January.",
+    "A payment confirmation can carry the same bank logo, account ending and amount as a statement. Open the document and look for a period and a list of transactions. Keep payment confirmations separate so they never fill a gap in the monthly sequence."
+  ],
+  stepsTitle: "Reconcile one account before filing the rest",
+  steps: [
+    "Back up the originals. Copy one account's downloads into a local folder and write down the closing months you expect to find.",
+    "Run AI Content on the copies. Compare each proposed filename and folder with the document heading. Open generic names like eDoc(4).pdf first.",
+    "Check the last few account digits and period end in the PDF. Approve the moves that fit. File exceptions by hand and use a short account nickname for your final filenames.",
+    "Open organized_folder and tick off each expected period. If you have two March files, compare the account and dates before counting April as missing."
+  ],
+  examples: [
+    {
+      title: "Two cards from one bank",
+      before: "Both portals saved a file named Statement.pdf in different folders.",
+      after: "After checking the account, use separate names such as TravelCard-2026-03.pdf and HomeCard-2026-03.pdf. These are manual naming examples."
+    },
+    {
+      title: "A year-end download",
+      before: "The PDF closes on December 31. The browser saved it on January 4.",
+      after: "File it with December under a closing-date convention. Keep the January download date out of the period column on your checklist."
+    }
+  ],
+  comparison: {
+    title: "Which filing method fits your downloads?",
+    summary: "Look at the filenames before buying software. They may already contain enough information.",
+    rows: [
+      {
+        option: "File Explorer or Finder",
+        bestFor: "One account with names like 2026-04-statement.pdf.",
+        tradeoff: "You can sort by name for free once the dates follow the same pattern."
+      },
+      {
+        option: "Foldora",
+        bestFor: "A backlog of vaguely named statements, letters and bills.",
+        tradeoff: "You review the proposed categories and verify the account."
+      },
+      {
+        option: "Statement extraction software",
+        bestFor: "An import that requires transaction rows or exact statement fields.",
+        tradeoff: "Check bank layout support against a sample first."
+      }
+    ]
+  },
+  faqs: [
+    {
+      question: "Does Foldora need my online banking login?",
+      answer: "Select PDFs you already downloaded. Foldora analyzes them locally. Internet access is needed for activation and periodic license checks."
+    },
+    {
+      question: "Why did a scan get a vague suggestion?",
+      answer: "Foldora samples the first three PDF pages. A first-page OCR attempt depends on local support, and files over 8 MiB skip content reading. Check those files manually."
+    },
+    {
+      question: "Where do approved files go?",
+      answer: "Foldora moves them into organized_folder inside the selected folder and may rename them. Keep an independent backup before approving the plan."
+    }
+  ],
+  related: [
+    "blog/organize-pdfs-automatically",
+    "use-cases/accountants",
+    "blog/organize-invoices-automatically",
+    "docs/privacy"
+  ]
+});
+
+seoPages.push({
+  route: "use-cases/organize-job-application-files",
+  kind: "use-case",
+  topic: "workflows",
+  title: "Organize Resume Versions and Cover Letters on Your PC",
+  "h1": "Organize job application files by employer and role",
+  description: "Sort old resumes, cover letters and job postings with Foldora. See how to keep the exact PDF you submitted separate from the draft you are still editing.",
+  eyebrow: "Job application folders",
+  updatedAt: "2026-12-26",
+  directAnswer: "Use Foldora on Windows or Mac to suggest clearer names and folders for a backlog of downloaded application documents. For each role, keep a separate Submitted folder containing the exact files sent. Only your confirmation email or application history can tell you which version an employer received.",
+  problemTitle: "Which resume did the interviewer see?",
+  problem: [
+    "You have an interview tomorrow and three files called Resume-final.pdf. The newest copy now mentions a project you finished yesterday. Opening that copy to prepare could leave you talking about work the interviewer has never seen.",
+    "Give each application a short identifier such as Northwind-Analyst-042. Use the posting number when two branches advertise the same role. Inside that folder keep the posting, a Working folder and a Submitted folder. Save a copy of the description while the listing is available."
+  ],
+  stepsTitle: "Rebuild the application from the submission record",
+  steps: [
+    "Find the sent message or portal confirmation. Note the role, posting number and submission date. Save any available submitted attachments directly into Submitted.",
+    "Back up the remaining files and collect copies of loose resumes, job descriptions and letters in a local folder. Leave your active resume template in place.",
+    "Preview AI Content suggestions in Foldora. Open similar PDFs and compare the greeting, job reference and first experience bullet with your records before accepting a new name.",
+    "Approve useful moves, then place the reviewed files from organized_folder into the matching application folders. Keep uncertain versions in Working until you can confirm what was sent."
+  ],
+  examples: [
+    {
+      title: "One employer, two openings",
+      before: "Analyst.pdf and Letter.pdf both mention Northwind, which advertised roles 042 and 057.",
+      after: "A letter citing 057 goes with that posting. Leave the resume unassigned until you check the attachments for each application."
+    },
+    {
+      title: "A revision after submission",
+      before: "You sent CV.pdf on May 2 and exported a corrected copy on May 4.",
+      after: "Preserve the attachment as Submitted/CV.pdf. Save the correction as Working/CV-May-04.pdf so it is ready for the next application."
+    }
+  ],
+  comparison: {
+    title: "Choose a tool for the part that takes time",
+    summary: "Count how many files you have to open to identify one application.",
+    rows: [
+      {
+        option: "A folder template",
+        bestFor: "Starting a new search with a handful of employers.",
+        tradeoff: "You file each version when you send it."
+      },
+      {
+        option: "Foldora",
+        bestFor: "Sorting an existing pile of PDFs and documents with repeated names.",
+        tradeoff: "Content suggestions need review, especially when two resumes differ by a single line."
+      },
+      {
+        option: "An application tracker",
+        bestFor: "Following up on interviews and deadlines.",
+        tradeoff: "Check whether it stores an exact copy of each submitted attachment."
+      }
+    ]
+  },
+  faqs: [
+    {
+      question: "Can Foldora match a letter to a vacancy automatically?",
+      answer: "A readable role or company name can inform a suggestion. Verify the posting number manually before you pair documents."
+    },
+    {
+      question: "Will it change a resume I linked in my portfolio?",
+      answer: "An approved move or rename changes the path. Leave linked files outside the selected folder so existing links keep working."
+    },
+    {
+      question: "What if the portal shows only a filename?",
+      answer: "Record the filename beside the confirmation date. If several copies match, mark the version as unconfirmed and keep the candidates together."
+    }
+  ],
+  related: [
+    "rename-files-automatically",
+    "blog/organize-downloads-folder-automatically",
+    "alternatives/manual-organization",
+    "docs/how-it-works"
   ]
 });
 
