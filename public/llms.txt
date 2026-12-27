@@ -19,6 +19,8 @@
 - Safety model: Users preview proposed folders and filenames before applying changes.
 
 ## Core pages
+- [Free File Organizer](https://foldoraai.com/free-file-organizer/) - Local file and folder preview with editable rules and JSON export.
+
 
 - [AI File Organizer for Windows 10 and 11](https://foldoraai.com/ai-file-organizer/): Preview new folders and filenames for PDFs, Word files and spreadsheets before moving them. Foldora analyzes files locally on Windows and Mac. $14.99 once.
 - [Best File Organizer Software for Windows 10 and 11](https://foldoraai.com/best-file-organizer-windows/): Compare seven Windows file organizers by price, local AI, preview and folder monitoring. Choose a free rules tool, a one-time purchase or recurring automation.

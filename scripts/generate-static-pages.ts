@@ -30,7 +30,7 @@ const BRAZILIAN_URL = `${SITE_URL}/${BRAZILIAN_ROUTE}/`;
 const FRENCH_INSTALL_ROUTE = "fr/installation-activation";
 const FRENCH_INSTALL_URL = `${SITE_URL}/${FRENCH_INSTALL_ROUTE}/`;
 const FRENCH_URL = `${SITE_URL}/${FRENCH_ROUTE}/`;
-const HOME_UPDATED_AT = "2026-12-04";
+const HOME_UPDATED_AT = "2026-12-27";
 const SUPPORT_UPDATED_AT = "2026-09-08";
 const PRIVACY_UPDATED_AT = "2026-11-21";
 const HOW_IT_WORKS_UPDATED_AT = "2026-11-13";
@@ -990,12 +990,13 @@ function renderToolsHub(): string {
   const route = "tools";
   const url = absoluteUrl(route);
   const title = "Free File Organization Tools";
-  const description = "Use four free Foldora resources to plan folders, name files, and review a messy Downloads folder. See what each resource can and cannot do before changing files.";
+  const description = "Use five free Foldora resources to plan folders, name files, and review a messy Downloads folder. See what each resource can and cannot do before changing files.";
   const entries = [
     { name: "File Organization Planner", url: absoluteUrl("tools/file-organization-planner") },
     { name: "Folder Structure ZIP Template", url: `${SITE_URL}/downloads/folder-structure-template.zip` },
     { name: "File Naming Convention Generator", url: absoluteUrl("tools/file-naming-convention-generator") },
     { name: "Downloads Folder Cleanup Checklist", url: absoluteUrl("tools/downloads-folder-cleanup-checklist") },
+    { name: "Free File Organizer", url: absoluteUrl("free-file-organizer") },
   ];
   const schema = JSON.stringify({
     "@context": "https://schema.org",
@@ -1005,7 +1006,7 @@ function renderToolsHub(): string {
     url,
     description,
     inLanguage: "en",
-    dateModified: "2026-11-13",
+    dateModified: "2026-12-27",
     isPartOf: { "@id": `${SITE_URL}/#website` },
     mainEntity: {
       "@type": "ItemList",
@@ -1073,11 +1074,17 @@ ${analyticsHead()}
   <main class="container">
     <section class="answer" aria-labelledby="hub-answer">
       <h2 id="hub-answer">Choose the right free starting point</h2>
-      <p>Use the planner when you have a list of filenames but no folder map. Use the ZIP template when you need empty destination folders. Use the naming generator for a consistent manual pattern, or the Downloads checklist when you need to decide what to keep, archive, or review. These resources do not inspect or change the files on your device.</p>
+      <p>Use the planner when you have a list of filenames but no folder map. Use the ZIP template when you need empty destination folders. Use the naming generator for a consistent manual pattern, or the Downloads checklist when you need to decide what to keep, archive, or review. The free file organizer uses file metadata locally. These tools leave your files in place.</p>
     </section>
     <section aria-labelledby="planning-tools">
       <h2 id="planning-tools">Plan where files belong</h2>
       <div class="tool-cards">
+        <article class="tool-card">
+          <div class="eyebrow">Local preview</div><h3>Free File Organizer</h3>
+          <p>Drop files or a folder to compare paths by name, type and modified date. Customize the rules and export a JSON plan. Files stay on your device.</p>
+          <a href="/free-file-organizer/">Try the free file organizer</a>
+        </article>
+
         <article class="tool-card">
           <div class="eyebrow">Preview destinations</div><h3>File Organization Planner</h3>
           <p><strong>Problem:</strong> A mixed batch has unclear destinations. Paste filename text and preview a folder tree and CSV map using file type, strict date, or editable keyword rules.</p>
@@ -1667,7 +1674,8 @@ function renderRedirect(from: string, to: string): string {
 function writeSitemap(): void {
   const entries = [
     { route: "", updatedAt: HOME_UPDATED_AT },
-    { route: "tools", updatedAt: "2026-11-13" },
+    { route: "tools", updatedAt: HOME_UPDATED_AT },
+    { route: "free-file-organizer", updatedAt: "2026-12-27" },
     ...seoPages
       .filter((page) => page.indexable !== false)
       .map((page) => ({ route: page.route, updatedAt: page.updatedAt })),
@@ -1754,6 +1762,8 @@ function writeLlmsTxt(): void {
 - Safety model: Users preview proposed folders and filenames before applying changes.
 
 ## Core pages
+- [Free File Organizer](https://foldoraai.com/free-file-organizer/) - Local file and folder preview with editable rules and JSON export.
+
 
 ${featured}
 

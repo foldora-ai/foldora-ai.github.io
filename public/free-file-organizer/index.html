@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Free File Organizer Online | Preview Folder Plans with Foldora</title>
+  <meta name="description" content="Drop files or a folder to preview a folder structure by filename, type or modified date. Customize the rules and export a free plan locally in your browser.">
+  <meta name="author" content="Foldora AI">
+  <link rel="alternate" hreflang="en" href="https://foldoraai.com/free-file-organizer/">
+  <link rel="canonical" href="https://foldoraai.com/free-file-organizer/">
+  <link rel="icon" href="/foldora-logo-32.png">
+  <meta property="og:title" content="Free File Organizer by Foldora">
+  <meta property="og:description" content="Preview a new folder structure and export your plan. Files stay on your device.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://foldoraai.com/free-file-organizer/">
+  <meta property="og:image" content="https://foldoraai.com/foldora-social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:url" content="https://foldoraai.com/free-file-organizer/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/free-file-organizer/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Foldora Free File Organizer",
+    "url": "https://foldoraai.com/free-file-organizer/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "description": "A local, rule-based folder planner that previews destinations using filenames, extensions and modified dates and exports a JSON plan.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "publisher": {"@type": "Organization", "name": "Foldora AI", "url": "https://foldoraai.com/"}
+  }
+  </script>
+  <script src="/privacy-consent.js"></script>
+  <script src="/checkout-tracking.js" defer></script>
+  <script type="module" src="/free-file-organizer/planner.js"></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <a class="brand" href="/"><img src="/foldora-logo-32.png" width="32" height="32" alt="">Foldora AI</a>
+      <a href="/tools/">Free Tools</a>
+      <a class="primary" href="/#pricing">Get Foldora</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <span class="tag">Free browser tool</span>
+      <h1>Free file <span>organizer</span></h1>
+      <p>See where your files could go before you move a thing.</p>
+    </div>
+    <section id="drop" aria-label="Choose files">
+      <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 17v-7m-3 3 3-3 3 3"/>
+      </svg>
+      <h2>Drop files or folders here</h2>
+      <div class="actions">
+        <input type="file" id="files" multiple hidden>
+        <input type="file" id="folder" webkitdirectory multiple hidden>
+        <button class="primary" id="choose">Choose files</button>
+        <button id="directory">Choose folder</button>
+        <button class="link" id="sample">Try sample files</button>
+      </div>
+      <small>Local preview only. No uploads or changes to your files. Each selection replaces the last.</small>
+      <noscript>Enable JavaScript to preview a folder plan.</noscript>
+    </section>
+    <p role="status" id="status"></p>
+    <section class="panel" aria-labelledby="preview">
+      <div class="bar">
+        <div>
+          <span id="source" class="tag">Sample files</span>
+          <h2 id="preview">Folder preview</h2>
+        </div>
+        <div class="actions">
+          <button id="clear">Clear</button>
+          <button id="export" class="primary">Export plan ↓</button>
+        </div>
+      </div>
+      <div class="rules">
+        <label>Group by
+          <select id="group">
+            <option value="type">File type</option>
+            <option value="extension">Extension</option>
+            <option value="year">Modified year</option>
+            <option value="month">Modified year / month</option>
+          </select>
+        </label>
+        <label>Subfolders
+          <select id="sub">
+            <option value="none">None</option>
+            <option value="year">Modified year</option>
+            <option value="month">Modified year / month</option>
+            <option value="type">File type</option>
+            <option value="extension">Extension</option>
+          </select>
+        </label>
+        <label>Filename contains<input id="keyword" value="invoice" maxlength="60" placeholder="e.g. holiday" autocomplete="off" spellcheck="false"></label>
+        <label>Send matches to<input id="target" value="Invoices" maxlength="60" placeholder="Folder name" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <small>Filename matches override the first group. Clear the keyword to use grouping alone.</small>
+      <p id="summary" aria-live="polite"></p>
+      <div class="columns">
+        <div><h3>Before</h3><ul id="before"></ul></div>
+        <div><h3>After</h3><div id="after"></div></div>
+      </div>
+      <small>Expand folders to inspect the plan. Export saves a JSON list of original and proposed paths. Review duplicate destinations before moving files manually.</small>
+    </section>
+    <section class="upgrade">
+      <div>
+        <span class="tag">Foldora AI for Windows and Mac</span>
+        <h2>What if every file is called Scan.pdf?</h2>
+        <p>The free planner uses simple rules. The paid Foldora app uses local AI to analyze supported file contents, suggest clearer names and apply the moves you approve.</p>
+      </div>
+      <a class="primary" href="/#pricing">See Foldora pricing →</a>
+    </section>
+    <section class="guide">
+      <h2>Direct answer: what does the file organizer do?</h2>
+      <p>The free file organizer turns a selection of files into a proposed folder tree. Compare paths, change sorting rules and download the result without an account.</p>
+      <h2>Step-by-step workflow for a cleaner folder</h2>
+      <p>Start with your Downloads folder. Group by file type to separate photos from documents. Add modified year as a subfolder to split older work from recent files. Enter a project name to collect matching files across types.</p>
+      <h2>Use-case examples for Downloads and photos</h2>
+      <p>In Downloads, route names containing invoice to Invoices. For a photo archive, group by modified year and month, then by extension to separate JPG and RAW files.</p>
+      <h2>Frequently asked questions</h2>
+      <h3>Which date does the planner use?</h3>
+      <p>It uses the last modified date reported by your browser in your local time zone. Missing dates go into “Unknown date”. A document’s printed date can differ.</p>
+      <h3>Can the planner move or read my files?</h3>
+      <p>It uses names, relative paths and modification dates in this tab. File contents stay unread. Clear the preview or reload to discard your selection. The exported plan includes filenames, so keep it somewhere private.</p>
+      <h2>Related guides</h2>
+      <p>Explore the <a href="/tools/file-organization-planner/">paste-in filename planner</a>, the <a href="/tools/downloads-folder-cleanup-checklist/">Downloads cleanup checklist</a> or <a href="/ai-file-organizer/">how Foldora AI organizes files</a>.</p>
+    </section>
+  </main>
+  <footer class="guide"><a href="/docs/privacy/">Privacy</a> &middot; <button class="link" data-foldora-privacy-open>Privacy settings</button></footer>
+</body>
+</html>

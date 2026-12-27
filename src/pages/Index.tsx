@@ -41,6 +41,20 @@ const Index = () => {
       <HeroSection />
       <ProblemSection />
       <ProductNarrativeSection />
+      <section aria-label="Free file organizer" className="container px-4 py-6">
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-border bg-card p-6 sm:p-8">
+          <div>
+            <h2 className="text-2xl font-bold">Preview a folder cleanup for free</h2>
+            <p className="mt-2 text-muted-foreground">Drop a folder to try sorting rules locally. No uploads or file changes.</p>
+            <a className="mt-4 inline-flex rounded-lg bg-gradient-primary px-5 py-3 font-semibold text-primary-foreground" href="/free-file-organizer/">Open free file organizer &rarr;</a>
+          </div>
+          <div className="grid gap-2 text-sm">
+            <strong>Sample plan</strong>
+            <span>invoice-april.pdf &rarr; <b className="text-primary">Invoices/</b></span>
+            <span>Trail.png &rarr; <b className="text-primary">Images/</b></span>
+          </div>
+        </div>
+      </section>
       <FeaturesSection />
       <HowItWorksSection />
       <SupportedFileTypes />

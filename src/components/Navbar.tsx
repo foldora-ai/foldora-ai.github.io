@@ -30,14 +30,15 @@ const Navbar = ({ showCheckout = true }: NavbarProps) => {
             height="32"
             className="h-8 w-8 object-contain"
           />
-          Foldora AI
+          <span>Foldora<span className="hidden sm:inline"> AI</span></span>
         </a>
-        <div className="hidden items-center gap-5 xl:flex">
+        <div className="hidden items-center gap-4 xl:flex">
           <a href="https://computoraai.com/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Computora AI</a>
           <a href="/#features" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Features</a>
           <a href="/#how-it-works" className="text-sm text-muted-foreground transition-colors hover:text-foreground">How It Works</a>
           <a href="/alternatives/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Comparisons</a>
-          <a href="/tools/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Free Tools</a>
+          <a href="/free-file-organizer/" className="text-sm font-semibold text-foreground">Free Tool</a>
+          <a href="/tools/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">All Tools</a>
           <a href="/#pricing" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Pricing</a>
           <a href="/#faq" className="text-sm text-muted-foreground transition-colors hover:text-foreground">FAQ</a>
         </div>
@@ -51,7 +52,7 @@ const Navbar = ({ showCheckout = true }: NavbarProps) => {
           {lightTheme ? <Moon className="h-4 w-4" aria-hidden="true" /> : <Sun className="h-4 w-4" aria-hidden="true" />}
           <span className="hidden md:inline">{lightTheme ? "Dark" : "Light"}</span>
         </button>
-        <a href="/tools/" className="purchase-free-tools text-sm font-semibold text-foreground md:hidden">Free Tools</a>
+        <a href="/free-file-organizer/" className="whitespace-nowrap text-xs font-semibold text-foreground xl:hidden">Free Tool</a>
         {showCheckout && <a href={checkout} target="_blank" rel="noopener noreferrer" {...checkoutTrackingAttributes("gumroad", "header-mobile")} className="purchase-direct purchase-header-mobile bg-gradient-primary text-primary-foreground">Buy</a>}
         {showCheckout && <a
             href={checkout}
