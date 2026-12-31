@@ -1504,24 +1504,28 @@ export const seoPages: SeoPage[] = [
     route: "blog/clean-desktop-clutter",
     kind: "guide",
     topic: "windows",
-    title: "How to Clean Desktop Clutter Without Hiding Files",
-    h1: "How to Clean Desktop Clutter",
+    title: "AI Desktop Sorter for Windows: Preview File Moves",
+    h1: "How to sort a cluttered Windows desktop with Foldora",
     description:
-      "Clear a crowded Windows desktop by separating shortcuts, active work, temporary captures, and files that belong in permanent project folders.",
+      "Sort loose PDFs and documents on Windows 10 or 11 with Foldora. See what stays on your desktop, how to preview moves and when manual filing is faster.",
     eyebrow: "Desktop cleanup guide",
-    updatedAt,
+    updatedAt: "2026-12-31",
     directAnswer:
-      "Clean desktop clutter by keeping only shortcuts and a small number of active items on the desktop. Move durable documents into project or purpose-based folders, send temporary captures to a review folder, and archive completed work. Avoid solving clutter by placing everything in one miscellaneous folder.",
+      "Foldora AI sorts files in a folder you select. On Windows 10 or 11, put copies of loose documents in a working folder and preview suggested names and destinations. Leave shortcuts and active projects on the desktop. Foldora runs when you start it and costs $14.99 once.",
     problemTitle: "The desktop mixes navigation with storage",
     problem: [
       "A desktop is useful for launching tools and holding a few active files. It becomes difficult to scan when screenshots, downloads, shortcuts, and completed work all share the same visual space.",
       "A folder named Desktop Cleanup only moves the problem. Files need destinations that reflect where you will look for them later.",
     ],
+    contextualLinks: [
+      { before: "For a desktop full of screen captures, see how ", anchor: "Galoria sorts screenshots", href: "https://galoriaai.com/organize-screenshots-automatically/", after: " by reviewing the images themselves." },
+    ],
+    stepsTitle: "Try a small desktop cleanup before moving originals",
     steps: [
-      "Remove broken shortcuts and obvious temporary files.",
-      "Move active work into a single clearly named working folder.",
-      "File durable documents into their project or purpose-based destination.",
-      "Review the working folder weekly and archive completed material.",
+      "Back up the desktop. Leave shortcuts, open files and active project folders in place. Copy a few loose documents into a new local folder outside your desktop.",
+      "Select that folder in Foldora. Turn off recursive search to limit the run to its top level.",
+      "Compare two files named scan.pdf and scan (1).pdf. If one is a bill and the other a project brief, check the proposed names against the actual pages.",
+      "Apply only the moves you want. Open the results and verify each destination before deciding what to do with the desktop originals.",
     ],
     examples: [
       {
@@ -1558,6 +1562,10 @@ export const seoPages: SeoPage[] = [
       ],
     },
     faqs: [
+      {
+        question: "Will Foldora automatically sort every new file on my desktop?",
+        answer: "No. Each run covers up to 1,000 eligible files in the folder you choose. Start another review for new arrivals. If you want icons to stay in groups without moving any files, use the desktop View and Sort by menus instead.",
+      },
       {
         question: "What should stay on a Windows desktop?",
         answer:
