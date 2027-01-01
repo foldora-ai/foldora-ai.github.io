@@ -2185,22 +2185,26 @@ export const seoPages: SeoPage[] = [
     route: "alternatives/hazel",
     kind: "comparison",
     topic: "workflows",
-      title: "Foldora vs Hazel: AI Suggestions or Mac Rules",
-    h1: "Foldora vs Hazel",
-    description:
-        "Compare Foldora and Hazel by platform, setup, preview, automation, recovery, local processing, and current one-time pricing.",
+    title: "Hazel Alternative for Windows: Foldora for Downloads",
+    h1: "A Hazel alternative for sorting Downloads on Windows",
+    description: "Compare Foldora on Windows with Hazel on Mac. See how to review a Downloads cleanup, what needs rules and what the $14.99 lifetime license covers.",
     eyebrow: "File organizer comparison",
-      updatedAt: "2026-10-29",
-    directAnswer:
-        "Choose Foldora for a mixed folder you want to organize now: it uses local AI to propose folders and filenames, shows the complete plan, and waits for approval before applying it. Choose Hazel for recurring Mac automation: it continuously watches selected folders and runs explicit rules you configure. Foldora supports Windows and macOS and costs $14.99 once. Hazel 6 is macOS-only and currently costs $42 for a single-user license.",
-      problemTitle: "Which workflow fits: reviewed cleanup or continuous rules?",
+    updatedAt: "2027-01-01",
+    directAnswer: "Hazel watches folders on a Mac. On Windows 10 or 11, select Downloads in Foldora to get folder and filename suggestions for the files already there. Review where each download will go before approving the moves. If you need every new download filed as it arrives, choose a Windows folder monitor.",
+    decisionLink: {
+      before: "",
+      anchor: "Check Windows requirements",
+      href: "/docs/install/",
+      after: " before buying a $14.99 individual lifetime license. Foldora analyzes files locally. Activation and periodic license checks require internet access."
+    },
+    problemTitle: "Which parts of a Hazel workflow transfer to Windows?",
     problem: [
         "This comparison is published by Foldora AI, not by an independent review site. Hazel facts were checked against Noodlesoft's official product page, store, user guide, and release notes on October 29, 2026.",
         "Foldora is best for a selected folder with mixed or inconsistent files when you want suggestions without building rules. Its limitations are deliberate: it does not continuously watch folders, suggestions need human review, supported content analysis varies by file type, and its in-app undo targets the latest completed organization when the operation log is available.",
         "Hazel is best when you can define repeatable conditions and want them to run automatically on a Mac. It requires rule setup and maintenance. Its preview checks whether rule conditions match a selected item rather than showing a complete action result, and its Revert command covers certain file changes but not actions such as copy, sync, upload, imports, or automations.",
     ],
     contextualLinks: [
-      { before: "To see what happens during a single Windows run, see Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " In the test, invoice.txt moved under organized_folder/Finance/Invoices. Check the proposed name before approving a batch. New arrivals need another run." },
+      { before: "To see what happens during a single Windows run, see Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: ". In the test, invoice.txt moved under organized_folder/Finance/Invoices. Check the proposed name before approving a batch. New arrivals need another run." },
     ],
     steps: [
         "Choose by platform first: use Foldora on Windows or macOS; use current Hazel 6 on macOS 13 or later.",
@@ -2333,13 +2337,19 @@ export const seoPages: SeoPage[] = [
   "route": "alternatives/file-juggler",
   "kind": "comparison",
   "topic": "windows",
-  "title": "Foldora vs File Juggler: Content Rules or AI Filing?",
-  "h1": "Foldora vs File Juggler: Content Rules or AI Filing?",
-  "description": "Compare File Juggler content-based Windows rules with Foldora reviewed AI suggestions. See supported documents, monitoring, previews and when each fits.",
+  "title": "File Juggler Alternative for Mac: Sort PDFs with Foldora",
+  "h1": "A File Juggler alternative for sorting PDFs on Mac",
+  "description": "Compare File Juggler on Windows with Foldora on Mac for searchable PDFs, scanned invoices and local folder suggestions. Check Mac delivery before buying.",
   "eyebrow": "Windows file organizer comparison",
-  "updatedAt": "2026-11-06",
-  "directAnswer": "Choose File Juggler when documents should follow explicit words, dates or pattern-based rules as they arrive on Windows. Choose Foldora for suggested categories and filenames for a mixed batch on Windows or macOS, with review before moving. Both can use document contents: File Juggler is not limited to filenames, and Foldora does not replace an exact rules engine.",
-  "problemTitle": "Do you need a repeatable policy or a proposed folder plan?",
+  "updatedAt": "2027-01-01",
+  "directAnswer": "File Juggler runs on Windows. On a Mac, Foldora can suggest names and destinations for a batch of PDFs locally without a rule for each supplier. Review the proposed paths before moving files. If every invoice must follow a fixed naming pattern on arrival, consider a Mac rule engine such as Hazel.",
+  "decisionLink": {
+    "before": "",
+    "anchor": "Check Mac installation details",
+    "href": "/docs/install/",
+    "after": " and confirm package delivery and license compatibility with support before paying $14.99 once for an individual lifetime license. Activation and periodic checks require internet access."
+  },
+  "problemTitle": "Can you sort invoices without writing a rule for each vendor?",
   "problem": [
     "File Juggler combines monitored folders, conditions and actions. Its editor shows matching files, and configured rules process new or changed files. That suits a known phrase selecting a fixed destination. Inspecting matches is useful, but differs from approving each Foldora batch plan.",
     "File Juggler documents PDF and DOCX content reading; other files are examined as text. Scans need an existing searchable text layer produced by OCR. Its word, date and pattern variables can support specific conventions, not unrestricted extraction of arbitrary business fields.",
@@ -3010,6 +3020,7 @@ if (sortioBase) {
   seoPages.push(
     {
       ...sortioBase,
+      decisionLink: undefined,
       route: "alternatives/sortio",
       title: "Foldora vs Sortio: Local Filing or Recurring Automation?",
       h1: "Foldora vs Sortio",
@@ -3068,6 +3079,7 @@ if (sortioBase) {
     },
     {
       ...sortioBase,
+      decisionLink: undefined,
       route: "alternatives/sortio-alternative",
       title: "Best Sortio Alternative for Windows",
       h1: "Best Sortio Alternative for Windows",
@@ -3113,13 +3125,19 @@ seoPages.push(
   "route": "alternatives/dropit",
   "kind": "comparison",
   "topic": "windows",
-  "title": "Foldora vs DropIt: AI Filing or Rule-Based Actions?",
-  "h1": "Foldora vs DropIt: Which Workflow Do You Need?",
-  "description": "Compare Foldora reviewed AI filing with DropIt Windows rules, profiles and monitoring. See actions, previews, platforms, cost and recovery precautions.",
+  "title": "DropIt Alternative for Windows 11: Sort Without Rules",
+  "h1": "A DropIt alternative for Windows 11 without writing rules",
+  "description": "Compare free DropIt profiles with Foldora for Windows 11. Preview suggested names and folders for mixed downloads before deciding whether to pay $14.99 once.",
   "eyebrow": "DropIt alternative for Windows",
-  "updatedAt": "2026-11-06",
-  "directAnswer": "Choose DropIt when you can define repeatable Windows rules and need copying, archiving or folder monitoring. Choose Foldora on Windows or macOS when you want to review suggested categories and filenames for a mixed backlog before moving files. DropIt also supports content filters and a loaded-file review step: the distinction is the workflow and action set, not content access versus no content access.",
-  "problemTitle": "Are you replacing a rule engine or sorting a backlog?",
+  "updatedAt": "2027-01-01",
+  "directAnswer": "Keep DropIt if your Windows rules already send files to the right place for free. Consider Foldora when the same folder holds receipts, manuals and reports with similar names. For files named download.pdf and download (1).pdf, Foldora can use readable text on your PC to suggest which belongs with receipts and which belongs with manuals. You review the plan before any files move.",
+  "decisionLink": {
+    "before": "",
+    "anchor": "Check Windows 11 compatibility",
+    "href": "/docs/install/",
+    "after": " before buying Foldora. An individual lifetime license costs $14.99 once. Activation and periodic license checks need an internet connection."
+  },
+  "problemTitle": "What does a paid organizer add to a free DropIt profile?",
   "problem": [
     "DropIt associates filters with actions and groups associations into profiles. You can drop files onto it or configure periodic folder scans. Content and regular-expression filters are different from a semantic category suggestion workflow. If an existing profile expresses your policy, AI suggestions may add uncertainty rather than solve a problem.",
     "Foldora provides a selected-folder preview and approval of proposed moves and names. It does not replace a continuous monitor, arbitrary if/then editor, archive extractor or general copy/delete automation. Its separate Type and Date modes suit simple grouping; Date uses filesystem modification time, not dates extracted from document text.",
@@ -3246,21 +3264,25 @@ seoPages.push(
     route: "alternatives/tagspaces",
     kind: "comparison",
     topic: "privacy",
-    title: "Foldora vs TagSpaces: AI Folders or Offline Tags",
-    h1: "Foldora vs TagSpaces",
-    description:
-      "Compare Foldora and TagSpaces for private file organization, including AI folder suggestions, offline tags, search, previews, notes, and platform support.",
+    title: "TagSpaces Alternative for Local Folders Without Tags",
+    h1: "A TagSpaces alternative for organizing files without tags",
+    description: "Compare offline tags with local AI folder sorting. See what a recipient can open in Explorer or Finder and when Foldora needs an internet connection.",
     eyebrow: "TagSpaces alternative comparison",
-    updatedAt: "2026-09-19",
-    directAnswer:
-      "Choose Foldora when the goal is to reorganize supported files into clearer folders and names through a review-first local workflow. Choose TagSpaces when you want an offline file manager centered on tags, search, previews, notes, and browsing without committing each item to only one folder category. TagSpaces Lite is currently presented as free and open source on Windows, macOS, and Linux; Foldora is a paid Windows and macOS organizer.",
-    problemTitle: "Folders and tags answer different retrieval questions",
+    updatedAt: "2027-01-01",
+    directAnswer: "Choose Foldora if you need to hand over a folder someone can browse in Explorer or Finder. It suggests paths and filenames locally on Windows and Mac. Once you approve the moves, the recipient can open the folder tree without Foldora. Keep TagSpaces for offline browsing when one file needs several labels.",
+    decisionLink: {
+      before: "",
+      anchor: "Check installation and activation requirements",
+      href: "/docs/install/",
+      after: " for the $14.99 individual lifetime license. Foldora needs internet for activation and periodic checks. Confirm Mac package delivery with support before buying for macOS."
+    },
+    problemTitle: "Will the next person find the file by its path?",
     problem: [
-      "A folder gives a file one primary location and works in ordinary File Explorer or Finder. That simplicity helps with handoff and archives, but a document that belongs to several topics may fit only one path unless it is duplicated or linked.",
-      "TagSpaces adds color-coded tags, offline search, file previews, notes, and optional local AI chat. Its tags can be appended to filenames or stored in sidecar metadata. That is useful for multi-dimensional browsing, but it introduces a tagging practice and TagSpaces-specific metadata decisions that users should understand before reorganizing a library.",
+      "For example, a contract might belong under both a client name and a renewal year. A folder gives a file one primary location and works in ordinary File Explorer or Finder. That simplicity helps with handoff and archives, but a document that belongs to several topics may fit only one path unless it is duplicated or linked.",
+      "TagSpaces adds color-coded tags, offline search, file previews, notes and optional local AI chat. Its tags can be appended to filenames or stored in sidecar metadata. That is useful for multi-dimensional browsing, but it introduces a tagging practice and TagSpaces-specific metadata decisions that users should understand before reorganizing a library.",
     ],
     contextualLinks: [
-      { before: "For a handoff in File Explorer, see Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " The recipe moved into organized_folder/Personal/Recipes. If you also want to find it by occasion or ingredient, decide whether tags would serve those extra searches better than a single folder path." },
+      { before: "For a handoff in File Explorer, see Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: ". The recipe moved into organized_folder/Personal/Recipes. If you also want to find it by occasion or ingredient, decide whether tags would serve those extra searches better than a single folder path." },
     ],
     steps: [
       "Decide whether other people and ordinary system tools must understand the organization without a dedicated app.",
@@ -3320,6 +3342,10 @@ seoPages.push(
         answer:
           "Folders are portable and simple for a primary hierarchy. Tags are better when the same file needs several independent labels. Many users keep a shallow folder structure and add tags for secondary retrieval.",
       },
+    ],
+    sources: [
+      { label: "TagSpaces FAQ", url: "https://www.tagspaces.org/faq/", note: "Supported systems and how tags are stored." },
+      { label: "TagSpaces features", url: "https://www.tagspaces.org/", note: "Offline search, file previews and tags." },
     ],
     related: [
       "alternatives",
@@ -4069,22 +4095,28 @@ seoPages.push({
   route: "alternatives/filex-ai",
   kind: "comparison",
   topic: "privacy",
-  title: "Foldora vs Filex AI: Local Folders or Cloud Library?",
-  h1: "Foldora vs Filex AI: Which Should You Choose?",
-  description: "Compare Foldora and Filex AI for local folder moves, cloud uploads, review controls, mobile scanning, document search, privacy, and pricing.",
+  title: "Filex AI Alternative Without Uploads: Foldora",
+  h1: "A Filex AI alternative for sorting files without uploads",
+  description: "Compare Filex AI uploads and ZIP exports with local moves on Windows and Mac. Review privacy, sync settings and the $14.99 Foldora lifetime license.",
   eyebrow: "Local organizer and cloud library comparison",
-  updatedAt: "2026-11-11",
-  directAnswer: "Choose Foldora if you want to organize files already on a Windows or Mac computer: select a local folder, review suggested destinations and names, then approve the moves. Its file analysis stays on the device, although activation and periodic license checks require internet. Choose Filex AI if you want to upload copies into a searchable, synced cloud library that you can use on the web and phone, scan documents into, and export as sorted folders. Filex does not automatically rename or move your original local files.",
-  problemTitle: "The deciding question: where should the organized files live?",
+  updatedAt: "2027-01-01",
+  directAnswer: "Choose Foldora to sort documents on your computer without uploading them for analysis. Select a folder outside OneDrive or iCloud if you also want to avoid syncing changes. Review proposed names and folders before approving changes to the originals. Choose Filex AI to upload copies, organize a library across devices or download the sorted folders as a ZIP.",
+  decisionLink: {
+    before: "",
+    anchor: "Check the Windows and Mac installation guide",
+    href: "/docs/install/",
+    after: " before buying the $14.99 individual lifetime license. Confirm Mac delivery with support first. Activation and periodic license checks use the internet."
+  },
+  problemTitle: "Do you want a sorted copy or changes to the originals?",
   problem: [
     "Publisher disclosure: Computora AI publishes Foldora. We reviewed both publishers' public product and documentation pages on November 11, 2026. This is a documented workflow comparison, not a hands-on accuracy, speed, security, or installation test.",
     "Foldora is a desktop organizer for a folder you choose. Its AI Content mode uses filenames and supported file content locally to propose categories and names. You inspect a plan before applying actual moves and possible renames beneath the selected folder. It is a bounded run, not a background watcher or a cloud document library. Its analysis can be limited by file format, size, or unreadable content; review the proposal and keep a separate backup.",
     "Filex AI's web and mobile workflow uploads a copy, analyzes it, gives it a name and folder inside Filex, and syncs that library across devices. Filex says originals on the phone or computer keep their location and original name. You can download sorted folders as a ZIP. That makes Filex useful for retrieving documents from anywhere, but a ZIP export is a separate step if your goal is a new local folder structure.",
-    "Filex says files are encrypted in transit and at rest on Cloudflare cloud storage and are not used for AI training. Those are its published privacy claims, not an independent audit. If documents must stay off a vendor cloud, Foldora's local analysis fits that requirement more directly. Foldora still needs internet to purchase, download, activate, and periodically validate its license. A separate sync client can upload files from a synced folder even when Foldora itself analyzes them locally.",
-    "Foldora costs $14.99 once for an individual license. Filex offers 10 organized files free one time, then monthly or annual Premium subscriptions with file allowances. Foldora's public checkout has shown a Windows-labelled delivery; Mac buyers should confirm the Mac package and license route with support before purchasing. Prices and checkout details can change, so check the linked official pages before paying."
+    "Filex describes encrypted cloud storage and says it does not use documents for AI training. Those are its published privacy claims, not an independent audit. If documents must stay off a vendor cloud, Foldora's local analysis fits that requirement more directly. Foldora still needs internet to purchase, download, activate, and periodically validate its license. A separate sync client can upload files from a synced folder even when Foldora itself analyzes them locally.",
+    "Foldora costs $14.99 once for an individual license. Filex offers 10 organized files free one time, then monthly or annual Premium subscriptions with file allowances. The Gumroad listing mentions both Windows and macOS. Confirm the Mac package and license with Foldora support before buying for a Mac. Prices and checkout details can change, so check the linked official pages before paying."
   ],
   contextualLinks: [
-    { before: "Follow the original files in Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: " After approval, the recipe was under organized_folder/Personal/Recipes on the PC. Its contents matched the original, but a shortcut pointing to the old path may need updating." },
+    { before: "Follow the original files in Foldora's ", anchor: "two-file Windows test and separate video", href: "/ai-file-organizer/", after: ". After approval, the recipe was under organized_folder/Personal/Recipes on the PC. Its contents matched the original, but a shortcut pointing to the old path may need updating." },
     { before: "For the broader choice beyond these two products, use ", anchor: "the local vs cloud AI organizer checklist", href: "/local-vs-cloud-ai-file-organizer/", after: "." },
     { before: "For Foldora's supported formats and content limits, read ", anchor: "the file-type guide", href: "/docs/supported-file-types/", after: "." },
     { before: "For individual purchase terms and the current offer, see ", anchor: "Foldora pricing", href: "/#pricing", after: "." }
