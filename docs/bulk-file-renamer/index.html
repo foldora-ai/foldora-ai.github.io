@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Free Bulk File Renamer Online | Foldora</title>
+  <meta name="description" content="Rename multiple files online with find and replace, prefixes, suffixes or sequential numbers. Preview the names and download a ZIP locally, without uploads.">
+  <meta name="author" content="Foldora AI">
+  <link rel="alternate" hreflang="en" href="https://foldoraai.com/bulk-file-renamer/">
+  <link rel="canonical" href="https://foldoraai.com/bulk-file-renamer/">
+  <link rel="icon" href="/foldora-logo-32.png">
+  <meta property="og:title" content="Free Bulk File Renamer Online | Foldora">
+  <meta property="og:description" content="Rename multiple files online with find and replace, prefixes, suffixes or sequential numbers. Preview the names and download a ZIP locally, without uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://foldoraai.com/bulk-file-renamer/">
+  <meta property="og:image" content="https://foldoraai.com/foldora-social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:url" content="https://foldoraai.com/bulk-file-renamer/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/free-file-organizer/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bulk File Renamer",
+  "url": "https://foldoraai.com/bulk-file-renamer/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Rename multiple files online with find and replace, prefixes, suffixes or sequential numbers. Preview the names and download a ZIP locally, without uploads.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Foldora AI",
+    "url": "https://foldoraai.com/"
+  }
+}</script>
+  <script src="/privacy-consent.js"></script>
+  <script src="/checkout-tracking.js" defer></script>
+  <script type="module" src="/bulk-file-renamer/tool.js"></script>
+  <style>
+    .rules input:disabled { opacity: .55 }
+    [hidden] { display: none !important }
+    .scroll { max-height: 22rem; overflow: auto; margin: 1rem 0 }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .93rem; table-layout: fixed }
+    th, td { padding: .7rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
+    th { background: var(--card); position: sticky; top: 0 }
+    td:nth-child(2) { color: var(--blue) }
+    td:last-child { font-size: .85rem }
+    button:disabled { opacity: .65; cursor: default }
+    #status { overflow-wrap: anywhere }
+    @media(max-width: 600px) { th, td { font-size: .8rem; padding: .5rem .25rem } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <a class="brand" href="/"><img src="/foldora-logo-32.png" width="32" height="32" alt="">Foldora AI</a>
+      <a href="/tools/">Free Tools</a>
+      <a class="primary" href="/#pricing">Get Foldora</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <span class="tag">Free browser tool</span>
+      <h1>Bulk file <span>renamer</span></h1>
+      <p>Rename a batch, check every new name and download the copies in one ZIP.</p>
+    </div>
+    <section id="drop" aria-label="Choose files">
+      <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 17v-7m-3 3 3-3 3 3"/>
+      </svg>
+      <h2>Drop files here</h2>
+      <div class="actions">
+        <input type="file" id="files" multiple hidden>
+        <input type="file" id="folder" webkitdirectory multiple hidden>
+        <button class="primary" id="choose">Choose files</button>
+        <button id="directory">Choose folder</button>
+        <button class="link" id="sample">Try sample files</button>
+      </div>
+      <small>Files stay on this device. Up to 500 files and 200 MiB per batch. Choosing a folder includes subfolders.</small>
+      <noscript>Enable JavaScript to preview the results.</noscript>
+    </section>
+    <section class="panel" aria-labelledby="preview">
+      <h2 id="preview">Filename preview</h2>
+      <form id="settings">
+        <div class="rules">
+          <label>Naming rule<select name="mode"><option value="sequence">Replace with numbers</option><option value="append">Append numbers</option><option value="keep">Keep original base</option></select></label>
+          <label>Start at<input name="start" type="number" min="0" max="999999" value="1"></label>
+          <label>Prefix<input name="prefix" maxlength="80" value="Trip-"></label>
+          <label>Suffix<input name="suffix" maxlength="80" placeholder="e.g. -final"></label>
+          <label>Find in original name<input name="find" maxlength="100" placeholder="e.g. IMG_"></label>
+          <label>Replace with<input name="replace" maxlength="100" placeholder="Leave blank to remove"></label>
+        </div>
+      </form>
+      <p id="status" role="status"></p>
+      <div class="scroll" tabindex="0" aria-label="Preview results">
+        <table><thead><tr><th>Original</th><th>New name</th><th>Notes</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+      <div class="actions">
+        <button class="primary" id="save" disabled>Prepare ZIP</button>
+        <a class="primary" id="download" download="renamed-files.zip" hidden>Download ZIP</a>
+      </div>
+    </section>
+    <section class="upgrade">
+      <div><h2>Need better names for scan.pdf?</h2>
+      <p>Foldora uses readable document text to suggest names and folders on Windows and macOS. Review the proposals before applying changes.</p></div>
+      <a class="primary" href="/#pricing">See Foldora for $14.99</a>
+    </section>
+    <section class="guide">
+      <h2>Direct answer: How do I rename multiple files at once?</h2>
+      <p>Choose the files and type a prefix such as Trip-. The renamer sorts by filename in numeric order, so IMG_2.jpg comes before IMG_10.jpg. The preview shows the names you will get in a single ZIP folder. Your original files stay where they are.</p>
+      <h2>Step-by-step workflow</h2>
+      <p>Pick Replace with numbers for a fresh sequence, Append numbers to keep a reference to each original, or Keep original base for simple replacements. Set the starting number. Check the preview, choose Prepare ZIP and download the result into a new folder.</p>
+      <h2>Use-case examples</h2>
+      <p>To turn draft-01.pdf into client-01.pdf, keep the original base, clear the prefix, find draft and replace it with client. To label the next batch of product shots after Product-024.jpg, use Product- as the prefix and start at 25.</p>
+      <h2>Frequently asked questions</h2>
+      <h3>Can two copies overwrite each other?</h3>
+      <p>The ZIP flattens subfolders and adds a number in parentheses when names collide, including names that differ only in case. Review both source paths before extracting the archive.</p>
+      <h3>Can I change extensions or replace text inside a document?</h3>
+      <p>The last extension stays intact. Find and replace matches literal text with the same capitalization in the original base name. The bytes inside each file stay the same.</p>
+      <h2>Related guides</h2>
+      <p>Design a pattern with the <a href="/tools/file-naming-convention-generator/">file naming generator</a> or see <a href="/rename-files-automatically/">how to rename documents by content</a>.</p>
+    </section>
+  </main>
+  <footer class="guide"><a href="/docs/privacy/">Privacy</a> &middot; <button class="link" data-foldora-privacy-open>Privacy settings</button></footer>
+</body>
+</html>

@@ -19,6 +19,7 @@
 - Safety model: Users preview proposed folders and filenames before applying changes.
 
 ## Core pages
+- [Bulk File Renamer](https://foldoraai.com/bulk-file-renamer/): Rename copies with sequential numbers or text replacements and download a ZIP.
 - [Free File Organizer](https://foldoraai.com/free-file-organizer/) - Local file and folder preview with editable rules and JSON export.
 
 

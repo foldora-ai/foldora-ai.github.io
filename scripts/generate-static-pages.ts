@@ -990,12 +990,13 @@ function renderToolsHub(): string {
   const route = "tools";
   const url = absoluteUrl(route);
   const title = "Free File Organization Tools";
-  const description = "Use five free Foldora resources to plan folders, name files, and review a messy Downloads folder. See what each resource can and cannot do before changing files.";
+  const description = "Use six free Foldora tools to rename files in bulk, plan a folder structure, download a ZIP template and clean up Downloads. Preview changes on your device.";
   const entries = [
     { name: "File Organization Planner", url: absoluteUrl("tools/file-organization-planner") },
     { name: "Folder Structure ZIP Template", url: `${SITE_URL}/downloads/folder-structure-template.zip` },
     { name: "File Naming Convention Generator", url: absoluteUrl("tools/file-naming-convention-generator") },
     { name: "Downloads Folder Cleanup Checklist", url: absoluteUrl("tools/downloads-folder-cleanup-checklist") },
+    { name: "Bulk File Renamer", url: absoluteUrl("bulk-file-renamer") },
     { name: "Free File Organizer", url: absoluteUrl("free-file-organizer") },
   ];
   const schema = JSON.stringify({
@@ -1074,11 +1075,16 @@ ${analyticsHead()}
   <main class="container">
     <section class="answer" aria-labelledby="hub-answer">
       <h2 id="hub-answer">Choose the right free starting point</h2>
-      <p>Use the planner when you have a list of filenames but no folder map. Use the ZIP template when you need empty destination folders. Use the naming generator for a consistent manual pattern, or the Downloads checklist when you need to decide what to keep, archive, or review. The free file organizer uses file metadata locally. These tools leave your files in place.</p>
+      <p>Use the bulk renamer to download renamed copies. Choose the planner when you have a list of filenames but no folder map. Use the ZIP template when you need empty destination folders. Use the naming generator for a consistent manual pattern, or the Downloads checklist when you need to decide what to keep, archive, or review. The free file organizer uses file metadata locally. These tools leave your files in place.</p>
     </section>
     <section aria-labelledby="planning-tools">
       <h2 id="planning-tools">Plan where files belong</h2>
       <div class="tool-cards">
+        <article class="tool-card">
+          <div class="eyebrow">ZIP download</div><h3>Bulk File Renamer</h3>
+          <p>Replace filename text, add a prefix or number a batch in order. Check for collisions before downloading renamed copies.</p>
+          <a href="/bulk-file-renamer/">Rename multiple files</a>
+        </article>
         <article class="tool-card">
           <div class="eyebrow">Local preview</div><h3>Free File Organizer</h3>
           <p>Drop files or a folder to compare paths by name, type and modified date. Customize the rules and export a JSON plan. Files stay on your device.</p>
@@ -1676,6 +1682,7 @@ function writeSitemap(): void {
     { route: "", updatedAt: HOME_UPDATED_AT },
     { route: "tools", updatedAt: HOME_UPDATED_AT },
     { route: "free-file-organizer", updatedAt: "2026-12-27" },
+    { route: "bulk-file-renamer", updatedAt: "2027-01-01" },
     ...seoPages
       .filter((page) => page.indexable !== false)
       .map((page) => ({ route: page.route, updatedAt: page.updatedAt })),
@@ -1762,6 +1769,7 @@ function writeLlmsTxt(): void {
 - Safety model: Users preview proposed folders and filenames before applying changes.
 
 ## Core pages
+- [Bulk File Renamer](https://foldoraai.com/bulk-file-renamer/): Rename copies with sequential numbers or text replacements and download a ZIP.
 - [Free File Organizer](https://foldoraai.com/free-file-organizer/) - Local file and folder preview with editable rules and JSON export.
 
 
